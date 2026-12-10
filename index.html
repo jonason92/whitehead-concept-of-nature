@@ -1,99 +1,528 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Whitehead: The Concept of Nature — Interactive Edition</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sajon Editions — Hub der editionellen Reihen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&family=Figtree:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#faf8f3;--ink:#1b2430;--accent:#6d4aff;--soft:#e8e3d8;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.65}
-.wrap{max-width:860px;margin:0 auto;padding:3rem 1.5rem}
-header{border-bottom:3px double var(--ink);padding-bottom:1.5rem;margin-bottom:2rem}
-h1{font-size:2rem;font-weight:normal;letter-spacing:.02em}
-h1 em{color:var(--accent);font-style:italic}
-.sub{font-style:italic;color:#555;margin-top:.4rem}
-.langtoggle{float:right;font-family:sans-serif;font-size:.85rem}
-.langtoggle button{background:none;border:1px solid var(--ink);padding:.2rem .6rem;cursor:pointer;font:inherit}
-.langtoggle button.active{background:var(--ink);color:var(--paper)}
-.lede{font-size:1.1rem;margin-bottom:2rem}
-ul.modules{list-style:none}
-ul.modules li{border:1px solid var(--soft);background:#fff;margin-bottom:1rem;padding:1.2rem 1.5rem}
-ul.modules li a{color:var(--ink);text-decoration:none;display:block}
-ul.modules li a:hover h2{color:var(--accent)}
-ul.modules h2{font-size:1.25rem;font-weight:normal;margin-bottom:.3rem}
-ul.modules .meta{font-size:.85rem;color:#777;font-family:sans-serif}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--soft);font-size:.8rem;color:#777;font-family:sans-serif}
-footer a{color:var(--accent)}
+:root{
+  --papier:#F7F5F0;--tinte:#10120F;--karte:#ffffff;--schwarz:#0B0B0B;
+  --gruen:#1DA583;--blau:#DCF1F9;--gold:#E5AE5E;--linie:rgba(16,18,15,.14);
+  --vln-basalt:#3A3438;--vln-obsidian:#1B1A1C;--vln-ember:#6B2E17;--vln-lava:#E2542A;
+  --vln-magma:#F2A541;--vln-sulfur:#E8D44F;--vln-ash:#9A938B;--vln-pumice:#F2EAD9;
+  --vln-cinnabar:#D24525;--vln-malachite:#3FA46A;--vln-azurite:#2B5EA7;
+  --vln-amethyst:#7A4B9E;--vln-calcite:#EDE6DA;
+  --radius:14px;
+  --schatten:4px 5px 0 rgba(16,18,15,.22);
+  --font-display:"Playfair Display","Didot",Georgia,serif;
+  --font-buch:"Tinos","Times New Roman","Liberation Serif",Times,serif;
+  --font-ui:Figtree,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);
+  font-family:var(--font-buch);font-size:17.5px;line-height:1.72}
+.seite{max-width:1180px;margin:0 auto;padding:26px clamp(18px,4vw,72px) 90px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.18;margin:0 0 .6rem}
+h1{font-size:clamp(2.4rem,5.4vw,3.8rem);letter-spacing:.01em}
+a{color:var(--gruen);text-underline-offset:.18em}
+strong{font-weight:700}
+em{font-style:italic}
+.vulkan-regel{height:3px;border:0;border-radius:999px;margin:0 0 26px;
+  background:linear-gradient(90deg,var(--gruen),var(--vln-malachite),var(--vln-sulfur),
+  var(--vln-magma),var(--vln-lava),var(--vln-ember),var(--vln-obsidian))}
+.oeko-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:12px 0 22px;border-bottom:1px solid var(--linie);margin-bottom:10px}
+.oeko-marke{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.28em;
+  font-size:.82rem;font-weight:700;color:#10120F;margin-right:auto}
+.oeko-marke .omega{color:var(--gruen)}
+.oeko-nav a.oeko-item{font-family:var(--font-buch);font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;text-decoration:none;color:var(--tinte);
+  border:1px solid rgba(16,18,15,.14);border-radius:999px;padding:.4em 1em;
+  box-shadow:2px 2px 0 rgba(16,18,15,.12)}
+.oeko-nav a.oeko-item:hover{border-color:var(--vln-lava);color:var(--vln-lava)}
+.oeko-nav a.oeko-item.hier{background:var(--gruen);color:#fff;border-color:var(--gruen)}
+.lang-nav{display:flex;gap:8px;justify-content:flex-end;padding:0 0 14px}
+.lang-nav a{font-family:var(--font-buch);font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  color:#6b6154;text-decoration:none;text-transform:uppercase}
+.lang-nav a:hover{color:var(--gruen)}
+.sj-band{background:linear-gradient(150deg,var(--gruen) 0%,#178a6e 58%,#0f6d57 100%);
+  color:#fff;border-radius:var(--radius);
+  padding:clamp(18px,2.4vw,30px) clamp(18px,2.4vw,36px);margin:16px 0 34px;
+  border:1px solid rgba(16,18,15,.2);box-shadow:var(--schatten)}
+.sj-band .sj-marke{color:#d8f3ec}
+.sj-marke{font-family:var(--font-ui);text-transform:uppercase;
+  letter-spacing:.3em;font-size:.78rem;font-weight:600;margin:0}
+.sj-band h1{font-size:clamp(2.4rem,5.4vw,3.8rem);font-weight:900;letter-spacing:.02em}
+.sj-band h1 .omega{font-weight:400}
+.sj-band p.unter{margin:.45rem 0 .8rem;font-size:1.05rem;max-width:34em;line-height:1.6}
+.siegel{display:inline-block;border:2px solid rgba(16,18,15,.7);background:var(--vln-magma);color:var(--tinte);
+  border-radius:999px;padding:.35em 1em;font-family:var(--font-buch);font-size:.72rem;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:2px 3px 0 rgba(16,18,15,.25)}
+.sj-titel{display:inline-block;font-family:var(--font-buch);font-size:.85rem;font-weight:700;
+  line-height:1.15;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  background:var(--gruen);border:2px solid rgba(16,18,15,.7);border-radius:7px;
+  padding:.6em 1em;margin:0 0 .9rem;box-shadow:var(--schatten);
+  transition:transform .12s ease,box-shadow .12s ease;text-decoration:none}
+.sj-titel:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 rgba(16,18,15,.25)}
+.sj-titel.sj-titel-blau{background:var(--blau);color:var(--tinte)}
+.sj-titel.sj-titel-gold{background:var(--gold);color:var(--tinte)}
+.sj-titel.sj-titel-magma{background:var(--vln-magma);color:var(--tinte)}
+.sj-titel.sj-titel-basalt{background:var(--vln-basalt);color:var(--vln-calcite)}
+.sj-titel.sj-titel-karte{background:var(--karte);color:var(--tinte)}
+.sj-kasten{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);
+  padding:clamp(18px,2.2vw,30px)}
+.sj-kasten.sj-tief{box-shadow:var(--schatten);border-color:rgba(16,18,15,.35)}
+.sj-kasten.sj-blau{background:var(--blau);border-color:transparent}
+.sj-kasten.sj-gruen{background:linear-gradient(150deg,#1DA583,#178a6e);color:#fff;border-color:transparent}
+.sj-kasten.sj-gold{background:var(--gold);color:var(--tinte);border-color:transparent}
+.sj-kasten.sj-basalt{background:linear-gradient(155deg,var(--vln-basalt) 0%,var(--vln-obsidian) 100%);
+  color:var(--vln-calcite);border-color:transparent}
+.sj-kasten.sj-vulkan{background:
+  radial-gradient(30% 40% at 85% 15%, rgba(226,84,42,.16) 0, transparent 70%),
+  radial-gradient(40% 50% at 10% 90%, rgba(242,165,65,.10) 0, transparent 70%),
+  linear-gradient(155deg,var(--vln-pumice),#efe7d4 70%,#e9dfc8);
+  border-color:rgba(16,18,15,.18)}
+.sj-kasten > :first-child{margin-top:0}.sj-kasten > :last-child{margin-bottom:0}
+.sj-bricks{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px;align-items:start}
+.sj-kompakt{font-size:15.5px;line-height:1.68}.sj-kompakt p{margin:.35em 0}
+.sj-trenner{border:0;border-top:1px solid var(--linie);margin:clamp(26px,4vw,52px) 0}
+.abschnitt{font-family:var(--font-buch);text-transform:uppercase;letter-spacing:.26em;
+  font-size:.74rem;font-weight:700;color:#6b6154;margin:46px 0 12px;
+  border-top:1px dashed var(--linie);padding-top:12px}
+.reihe{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin-bottom:.8rem}
+.reihe .nr{font-family:var(--font-buch);font-weight:700;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;border:2px solid rgba(16,18,15,.7);border-radius:999px;
+  padding:.3em .95em;box-shadow:2px 3px 0 rgba(16,18,15,.2)}
+.reihe .name{font-family:var(--font-display);font-size:1.75rem;font-weight:700}
+.reihe .funktion{font-size:.95rem;color:#6b6154;font-style:italic}
+.projekt{display:flex;gap:22px;align-items:flex-start;margin-top:26px;padding-top:26px;border-top:1px dashed var(--linie)}
+.projekt:first-of-type{border-top:none;margin-top:18px;padding-top:0}
+.p-emblem{width:62px;height:62px;flex:none;border-radius:50% 46% 52% 48%/48% 52% 46% 52%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 -5px 10px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.14)}
+.p-emblem svg{width:34px;height:34px}
+.p-body{flex:1}
+.p-nr{font-family:var(--font-buch);font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#6b6154;margin-bottom:6px}
+.p-body h3{font-size:1.45rem;margin-bottom:2px;font-weight:700}
+.p-art{font-family:var(--font-buch);font-weight:700;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gruen);display:block;margin-bottom:4px}
+.p-autor{font-size:.95rem;font-style:italic;color:#6b6154;display:block;margin-bottom:8px}
+.p-body p{font-size:.98rem;max-width:40em;margin:.2em 0}
+.p-meta{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status{font-family:var(--font-ui);font-weight:700;font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:.42em 1em;border-radius:999px}
+.status--live{background:var(--gruen);color:#fff}
+.status--wip{border:1px dashed #8a8069;color:#8a8069}
+.status--osc{background:var(--vln-azurite);color:#fff}
+.status--com{background:var(--vln-magma);color:var(--tinte)}
+.status--bald{border:1px solid rgba(16,18,15,.14);color:#6b6154}
+.cta{display:inline-block;font-family:var(--font-buch);font-weight:700;font-size:.78rem;
+  letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--vln-azurite);
+  border-radius:7px;padding:.7em 1.2em;text-decoration:none;border:2px solid rgba(16,18,15,.55);
+  box-shadow:var(--schatten);transition:transform .12s ease,box-shadow .12s ease}
+.cta:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 rgba(16,18,15,.25)}
+.bericht h2{font-size:1.5rem}
+.bericht p{font-size:1rem;max-width:46em;margin:.45em 0}
+.bericht .zw{font-family:var(--font-buch);font-weight:700;font-size:.74rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--vln-ember);margin:1.3em 0 .3em}
+.bericht .zw::before{content:"◆ ";color:var(--vln-lava);font-size:.7rem}
+footer{padding:20px 0 30px;color:#6b6154;font-size:.9rem}
+footer .fuss{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  border-top:1px solid var(--linie);padding-top:16px}
+footer a{color:var(--tinte)}
+@media (max-width:640px){.projekt{flex-direction:column;gap:14px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<span class="langtoggle"><button id="btn-en" class="active">EN</button> <button id="btn-de">DE</button></span>
-<h1>The Concept of <em>Nature</em></h1>
-<div class="sub" data-i18n="subtitle"></div>
-</header>
-<p class="lede" data-i18n="lede"></p>
-<ul class="modules">
-<li><a href="bifurcation.html">
-<h2 data-i18n="m1t"></h2>
-<span class="meta" data-i18n="m1m"></span>
-</a></li>
-<li><a href="passage.html">
-<h2 data-i18n="m2t"></h2>
-<span class="meta" data-i18n="m2m"></span>
-</a></li>
-<li><a href="abstraction.html">
-<h2 data-i18n="m3t"></h2>
-<span class="meta" data-i18n="m3m"></span>
-</a></li>
-<li><a href="congruence.html">
-<h2 data-i18n="m4t"></h2>
-<span class="meta" data-i18n="m4m"></span>
-</a></li>
-<li><a href="ingression.html">
-<h2 data-i18n="m5t"></h2>
-<span class="meta" data-i18n="m5m"></span>
-</a></li>
-<li><a href="graph.html">
-<h2 data-i18n="gt"></h2>
-<span class="meta" data-i18n="gm"></span>
-</a></li>
-<li><a href="reader.html">
-<h2 data-i18n="rt"></h2>
-<span class="meta" data-i18n="rm"></span>
-</a></li>
-</ul>
-<footer><span data-i18n="foot"></span>
-<a href="https://github.com/jonason92/whitehead-concept-of-nature">GitHub</a> ·
-<span style="font-size:.75rem">MIT + CC BY 4.0 · Text: Public Domain (PG #18835)</span></footer>
+<div class="seite">
+
+  <nav class="oeko-nav">
+    <span class="oeko-marke">SAJ<span class="omega">Ω</span>N Ökosystem</span>
+    <a class="oeko-item" href="https://jonason92.github.io/sajon-platform/">Sajon Platform</a>
+    <a class="oeko-item hier" href="/">Sajon Editions</a>
+    <a class="oeko-item" href="https://jonason92.github.io/sajon-design/">Sajon Design</a>
+    <a class="oeko-item" href="https://jonason92.github.io/sajon-publishing/">Sajon Publishing</a>
+    <a class="oeko-item" href="#" style="border-style:dashed;">Sajon Docs</a>
+  </nav>
+
+  <div class="lang-nav">
+    <a href="/" style="color:var(--gruen);">DE</a>
+    <a href="index.en.html">EN</a>
+    <a href="index.ru.html">RU</a>
+    <a href="index.zh.html">中文</a>
+  </div>
+
+  <hr class="vulkan-regel">
+
+  <div class="sj-band">
+    <p class="sj-marke">Sajon GmbH · Sparte · Editioneller Hub</p>
+    <h1>SAJ<span class="omega">Ω</span>N Editions</h1>
+    <p class="unter">Der Hub und Übersichtsplatz aller Webauftritte und Projekte, die innerhalb des
+    Sajon Ökosystems aktiv ediert werden — zum Anzeigen, Studieren und Finden.</p>
+    <span class="siegel">Sechs Reihen · Ein Ökosystem · Lebendig</span>
+  </div>
+
+  <div class="sj-kasten sj-blau">
+    <h2 class="sj-titel sj-titel-basalt">Rolle im Ökosystem</h2>
+    <p class="sj-kompakt">Sajon Editions ist eine eigenständige Sparte unter fünf gleichrangigen —
+    <strong>Sajon Platform</strong>, <strong>Sajon Editions</strong>, <strong>Sajon Design</strong>,
+    <strong>Sajon Publishing</strong>, <strong>Sajon Docs</strong>. Das Sajon Ökosystem ist kein
+    klassischer Unternehmensbau, sondern ein dynamisches Geflecht: Sparten können untereinander
+    präsent sein, ineinander fruchtbar werden. Editions bündelt, was aktiv ediert wird; jede
+    <em>Reihe</em> folgt ihrer eigenen Zweckbestimmung und Wirtschaftsweise — von Open Science bis
+    zum kommerziellen Collectible. Als sechste eigenständige Sparte gehört ferner die
+    <strong>Sajon Foundation</strong> zum Geflecht, deren gegenwärtiger Webauftritt vom
+    <a href="https://jonason92.github.io/foundational-ethics-sovereignty/">Foundational Ethics Codex</a>
+    samt GitHub-Arbeitsbereich getragen wird. Das System wird über die Zeit wesentlich komplexer
+    wachsen; dieser Atlas ordnet den gegenwärtigen Stand.</p>
+  </div>
+
+  <p class="abschnitt">Reihe I</p>
+  <div class="reihe">
+    <span class="nr" style="background:var(--gruen);color:#fff;">Reihe I</span>
+    <span class="name">WebBooks</span>
+    <span class="funktion">Bücher als lebendige Online-Editionen · Open Science</span>
+  </div>
+  <div class="sj-kasten">
+    <p class="sj-kompakt" style="margin:0 0 6px">Interaktive Web-Editionen von Werken — offen, kollaborativ,
+    informationswissenschaftlich fundiert. Diese Reihe zeigt, welche online-editorischen Möglichkeiten
+    Buch-Editionen heute bieten und wie Bücher für Datenwissenschaft und Digital Humanities fruchtbar
+    gemacht werden. Kein Beitrag zum kapitalistischen Buch-, E-Book- oder Interactive-Documents-Markt,
+    sondern Open-Source- und Open-Science-Webdesign: professionelle Datenpräsentation und
+    Visualisierungen von Buchinhalten für Forschende, Lesende und kollaborative Informationswissenschaft.</p>
+
+    <div class="projekt">
+      <div class="p-emblem" style="background:linear-gradient(135deg,#DCF1F9,#1DA583)">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#10120F" stroke-width="2" stroke-linecap="round">
+          <path d="M17 8 C13 5, 8 5, 5 7 L5 26 C8 24, 13 24, 17 27"/>
+          <path d="M17 8 C21 5, 26 5, 29 7 L29 26 C26 24, 21 24, 17 27"/>
+          <line x1="17" y1="8" x2="17" y2="27"/>
+        </svg>
+      </div>
+      <div class="p-body">
+        <div class="p-nr">WebBook № 1</div>
+        <h3>The Concept of Nature</h3>
+        <span class="p-art">Interaktive Werkausgabe &amp; Forschungsplattform</span>
+        <span class="p-autor">Alfred North Whitehead · Tarner Lectures 1919 · Cambridge 1920</span>
+        <p>Interaktive Erschliessung und Visualisierung von Whiteheads Naturphilosophie: eigene
+        Darstellungsform der digitalen Textanzeige und Sortierung, strukturiert und logischen Prinzipien
+        folgend — funktional für digitale Forschungsprozesse und dafür, die Aussagen des Textes zu
+        anderen Theorien und Ontologien der Wissenschaftstheorie ins Verhältnis zu setzen.</p>
+        <div class="p-meta">
+          <span class="status status--live">Veröffentlicht</span>
+          <span class="status status--osc">Open Science</span>
+          <a class="cta" href="whitehead-concept-of-nature/">Edition lesen ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="projekt">
+      <div class="p-emblem" style="background:linear-gradient(135deg,#1DA583,#0B4A5A)">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#F7F5F0" stroke-width="2" stroke-linecap="round">
+          <path d="M4 12 C9 6, 13 6, 17 11 C21 16, 25 16, 30 10"/>
+          <path d="M4 19 C9 13, 13 13, 17 18 C21 23, 25 23, 30 17"/>
+          <path d="M4 26 C9 20, 13 20, 17 25 C21 30, 25 30, 30 24"/>
+        </svg>
+      </div>
+      <div class="p-body">
+        <div class="p-nr">WebBook № 2</div>
+        <h3>The Invisible Landscape</h3>
+        <span class="p-art">Interaktives Begleitdokument &amp; Machbarkeits-Studie</span>
+        <span class="p-autor">Terence &amp; Dennis McKenna · 1975</span>
+        <p>Interaktives Begleitdokument zum Werk der McKenna-Brüder: zeigt exemplarisch, welche
+        online-editorischen Möglichkeiten Buch-Editionen heute haben und wie sich Buchinhalte für
+        Datenwissenschaft und Digital Humanities umsetzen lassen. In diesem Fall dient der Webauftritt
+        dazu, eine Diskussion anzustupsen — bewusst als Provisorium und Visualisierungsexperiment
+        direkt aus dem Chat publiziert.</p>
+        <div class="p-meta">
+          <span class="status status--live">Veröffentlicht</span>
+          <span class="status status--osc">Open Science</span>
+          <a class="cta" href="https://invisible-lanscape.kimi.page/">Begleitdokument öffnen ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="abschnitt">Reihe II</p>
+  <div class="reihe">
+    <span class="nr" style="background:var(--vln-magma);color:var(--tinte);">Reihe II</span>
+    <span class="name">BibLioSum</span>
+    <span class="funktion">Bibliothekskartensystem · Kommerziell · © &amp; ™</span>
+  </div>
+  <div class="sj-kasten sj-vulkan">
+    <p class="sj-kompakt" style="margin:0 0 6px">Das grosse Bibliothekskarten-Projekt der Sajon GmbH —
+    noch in den Kinderschuhen. Teil des kapitalistischen Marktes: mit Copyright und Trademark, mit
+    Erlösen aus dem Verkauf physischer Kartensets im Buchhandel sowie im Spielwaren- und
+    Collectibles-Markt. Aufeinanderfolgende Sets erscheinen saisonal — ganz wie bei den Booster-Packs
+    etablierter Sammelkartensysteme.</p>
+
+    <div class="projekt" style="border-top:1px dashed rgba(16,18,15,.25);">
+      <div class="p-emblem" style="background:linear-gradient(135deg,var(--vln-magma),var(--vln-lava))">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#10120F" stroke-width="2" stroke-linecap="round">
+          <rect x="9" y="5" width="16" height="22" rx="2.5"/>
+          <line x1="13" y1="11" x2="21" y2="11"/>
+          <line x1="13" y1="15" x2="19" y2="15"/>
+          <circle cx="17" cy="21" r="2.4"/>
+        </svg>
+      </div>
+      <div class="p-body" style="flex:1">
+        <div class="p-nr">Kartenset № 1</div>
+        <h3>BibLioSum v1.0</h3>
+        <span class="p-art" style="color:var(--vln-ember);">Erstes Kartenset · Buchkarten als Erschliessungssystem</span>
+        <p>Sammelbare Buchkarten, die bibliografische Erschliessung, wissenschaftliche
+        Kuratierung und gestalterische Form verbinden — mit programmatischem Aufbau- und Ordnungsrahmen.
+        Bibliografisch überprüfte Angaben, kunstsensible Illustration, sprachsensible Kategorisierung
+        im Sinne von Säule VII des Ethics Codex.</p>
+        <div class="p-meta">
+          <span class="status status--wip">Aktives Development</span>
+          <span class="status status--com">Kommerziell · © ™</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="abschnitt">Reihe III</p>
+  <div class="reihe">
+    <span class="nr" style="background:var(--vln-amethyst);color:#fff;">Reihe III</span>
+    <span class="name">Enzyklopädistik</span>
+    <span class="funktion">Forschung als offenes Erzählen · Open Science · Magischer Idealismus</span>
+  </div>
+  <div class="sj-kasten sj-basalt">
+    <p class="sj-kompakt" style="margin:0 0 6px;color:var(--vln-calcite)">Verschiedenste Forschung zum Thema
+    Wissen und Ordnung — unter Open-Science-Flagge und verpflichtet dem utopiestrebenden, offenen
+    Märchen-Geist des magischen Idealismus. Hier wird erprobt, wie digitales Archiv- und Sammlungsgut
+    durchsucht, angeordnet und in Beziehung gesetzt werden kann; Grenzen zwischen Archiv, Enzyklopädie
+    und Edition werden neu vermessen.</p>
+
+    <div class="projekt" style="border-top:1px dashed rgba(237,230,218,.28);">
+      <div class="p-emblem" style="background:linear-gradient(135deg,var(--vln-amethyst),var(--vln-obsidian))">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#EDE6DA" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="10" cy="10" r="2" fill="#EDE6DA" stroke="none"/>
+          <circle cx="24" cy="8" r="1.6" fill="#F2A541" stroke="none"/>
+          <circle cx="17" cy="20" r="2.4" fill="#EDE6DA" stroke="none"/>
+          <circle cx="26" cy="26" r="1.6" fill="#EDE6DA" stroke="none"/>
+          <circle cx="7" cy="25" r="1.4" fill="#E2542A" stroke="none"/>
+          <line x1="11.6" y1="10.8" x2="15.4" y2="18.2"/>
+          <line x1="18.8" y1="18.6" x2="24.4" y2="25.2"/>
+          <line x1="22.5" y1="9.2" x2="17.8" y2="17.8"/>
+          <line x1="8.2" y1="24.2" x2="15" y2="20.8"/>
+        </svg>
+      </div>
+      <div class="p-body" style="flex:1">
+        <div class="p-nr" style="color:#b9b0a0;">Unternehmen № 1</div>
+        <h3 style="color:var(--vln-calcite);">Der Brouillon-Browser</h3>
+        <span class="p-art" style="color:var(--vln-magma);">Archiv- &amp; Enzyklopädistik-Experiment des Lebendigen Archivs</span>
+        <span class="p-autor" style="color:#b9b0a0;">Sajon Archiv · Quellensammlung «Brouillon»</span>
+        <p style="color:#ddd5c4">Ein experimentelles enzyklopädistisches Unterfangen: der Brouillon-Browser
+        erschliesst die Quellensammlung des Sajon Archivs als futuristisches Web-, Bibliotheks- und
+        Editierprojekt — ein offenes Forschungsinstrument für alle, die in Archiven nicht nur
+        Vergangenheit lagern, sondern Möglichkeit sehen.</p>
+        <div class="p-meta">
+          <span class="status status--live">Experimentell · Live</span>
+          <span class="status status--osc">Open Science</span>
+          <a class="cta" style="background:var(--vln-magma);color:var(--tinte);" href="https://archiv.sajon.shop/quellen/brouillon/">Zum Brouillon-Browser ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="abschnitt">Reihe IV</p>
+  <div class="reihe">
+    <span class="nr" style="background:var(--vln-ember);color:var(--vln-pumice);">Reihe IV</span>
+    <span class="name">Aufsätze</span>
+    <span class="funktion">Studienarbeit wird Buchprofession · Gewachsene Texte</span>
+  </div>
+  <div class="sj-kasten">
+    <p class="sj-kompakt" style="margin:0 0 6px">Professionelle Gestaltung, Ergänzung und Überarbeitung
+    früher Studienarbeiten — Texte, die im Verborgenen gereift sind und zu buchprofessionellen
+    Produkten ausgebaut werden: redigiert, formal überarbeitet, in der reihen-eigenen Sorgfalt ediert.</p>
+
+    <div class="projekt">
+      <div class="p-emblem" style="background:linear-gradient(135deg,var(--vln-lava),var(--vln-ember))">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#F7F5F0" stroke-width="2" stroke-linecap="round">
+          <path d="M7 27 C11 20, 17 12, 26 6"/>
+          <path d="M7 27 C13 25, 20 20, 26 6"/>
+          <path d="M11 22 C14 21, 17 19, 20 16" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="p-body">
+        <div class="p-nr">Projekt № 1</div>
+        <h3>Erste Aufsätze</h3>
+        <span class="p-art" style="color:var(--vln-ember);">Überarbeitung früher Studienarbeiten</span>
+        <span class="p-autor">Auswahl in Kuratierung · Ankündigung folgt</span>
+        <p>Details zur ersten Veröffentlichung werden über sajon.net und den Ethics Codex bekannt
+        gegeben. Vorschläge und Kollaborationen willkommen.</p>
+        <div class="p-meta">
+          <span class="status status--wip">In Planung</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="abschnitt">Reihe V</p>
+  <div class="reihe">
+    <span class="nr" style="background:var(--vln-azurite);color:#fff;">Reihe V</span>
+    <span class="name">Sajon Design</span>
+    <span class="funktion">Gleichzeitig eigene Sparte und Reihe — das Ökosystem erlaubt es</span>
+  </div>
+  <div class="sj-kasten sj-tief">
+    <p class="sj-kompakt" style="margin:0 0 6px">Der Grafik- und Design-Hub des Hauses: Design Tokens,
+    Farbatlanten (Jungle, Vulkan, Anthroposophia), Templates und Komponenten — im eigenen Webauftritt
+    studierbar. In der Sprache des Ökosystems ist Sajon Design eine eigenständige Sparte, die hier
+    zugleich als Reihe erscheint — kein Widerspruch, sondern Fruchtbarkeit. Auch dieser Atlas selbst
+    ist ein Kind der Reihe: Satz und Farbsystem folgen den Haus-Tokens, die Vulkan-Tupfer dieser Seite
+    stammen aus dem Expeditionsatlas Vulkan (Glut, Lava, Magma-Gold, Schwefel, Basalt).</p>
+
+    <div class="projekt">
+      <div class="p-emblem" style="background:linear-gradient(135deg,var(--vln-azurite),var(--vln-obsidian))">
+        <svg viewBox="0 0 34 34" fill="none" stroke-width="0">
+          <circle cx="12" cy="12" r="3.4" fill="#3FA46A"/>
+          <circle cx="22" cy="10" r="3" fill="#E8D44F"/>
+          <circle cx="24" cy="20" r="3.2" fill="#D24525"/>
+          <circle cx="10" cy="23" r="2.8" fill="#2B5EA7"/>
+          <path d="M16 16 C18 18, 19 20, 18 23" stroke="#F7F5F0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="p-body">
+        <div class="p-nr">Auftritt · Haus-Atlas</div>
+        <h3>Der Farbatlas des Hauses</h3>
+        <span class="p-art" style="color:var(--vln-azurite);">Tokens, Expeditionen, Atelier</span>
+        <p>Haus-Atlas der Design-Tokens samt der Expeditionsatlanten Jungle, Vulkan und
+        Anthroposophia — digitale Grafik-Referenz des gesamten Ökosystems.</p>
+        <div class="p-meta">
+          <span class="status status--live">Veröffentlicht</span>
+          <a class="cta" href="https://jonason92.github.io/sajon-design/">Zum Design-Hub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="abschnitt">Reihe VI</p>
+  <div class="reihe">
+    <span class="nr" style="background:var(--vln-pumice);color:var(--tinte);">Reihe VI</span>
+    <span class="name">Sajon Docs</span>
+    <span class="funktion">Prospektiv · Was es werden könnte</span>
+  </div>
+  <div class="sj-kasten" style="border-style:dashed;">
+    <div class="projekt">
+      <div class="p-emblem" style="background:linear-gradient(135deg,var(--vln-ash),var(--vln-pumice));box-shadow:inset 0 -5px 10px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.12)">
+        <svg viewBox="0 0 34 34" fill="none" stroke="#10120F" stroke-width="1.8" stroke-linecap="round">
+          <rect x="7" y="9" width="18" height="14" rx="2" fill="#F2EAD9"/>
+          <path d="M10 13 h12 M10 16 h8" stroke-width="1.2"/>
+          <path d="M9 9 L13 5 h12 a2 2 0 0 1 2 2 v12" fill="none"/>
+        </svg>
+      </div>
+      <div class="p-body" style="flex:1">
+        <p class="sj-kompakt" style="margin:0 0 6px">Die künftige sechste Sparte des Ökosystems: elektronische
+        Dokumenten- und Datenbank-Bildung. Detaillierte Pläne gibt es noch nicht — bisher existiert nur ein
+        Platzhalter, der vereinzelt Blogbeiträge zum Firmenaufbau teilt. Vorgesehen sind: neutrale
+        Dokumenten-Aufbewahrungs-Praktiken, Dokumenten-Datenwissenschaft im Sinne von Dokumentenaufbereitung
+        und deren Strukturierung für andere Prozesse innerhalb des Ökosystems und der Sajon Platform —
+        möglicherweise auch Heimat für systemarchitektonische Fragestellungen.</p>
+        <div class="p-meta">
+          <span class="status status--bald">Prospektiv · In Gründung</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sj-trenner">
+
+  <div class="sj-kasten sj-tief bericht">
+    <h2 class="sj-titel sj-titel-magma">Bericht · Der Atlas im Werden</h2>
+    <p>Ein objektiver Standpunktbericht über Struktur, Absichten und offene Fragen des
+    Sajon Ökosystems — festgehalten, wie es sich in der laufenden Planung zeigt.</p>
+
+    <p class="zw">Struktur: Sparten statt Hierarchie</p>
+    <p>Das Sajon Ökosystem versteht sich ausdrücklich nicht als klassische Unternehmenspyramide,
+    sondern als dynamisches Geflecht gleichrangiger Sparten. Derzeit bestehen fünf operative
+    Sparten — Sajon Platform, Sajon Editions, Sajon Design, Sajon Publishing, Sajon Docs — sowie
+    die eigenständige Sajon Foundation, deren öffentliches Gesicht gegenwärtig vom Foundational
+    Ethics &amp; Sovereignty Framework gebildet wird: ein siebensäuliger, viersprachiger,
+    bebildelter und zitatrein verifizierter Kodex, der als verbindlicher ethischer Kompass über
+    allen Sparten liegt und über GitHub Pages publiziert wird. Die Besonderheit des Geflechts
+    liegt in seinen erlaubten Überlappungen: Eine Sparte kann gleichzeitig als Reihe innerhalb
+    einer anderen erscheinen, ohne dass ein formaler Widerspruch entsteht — Sajon Design macht
+    dies als eigenständige Sparte und Reihe V unter Editions sichtbar vor.</p>
+
+    <p class="zw">Funktion: Editions als Hub</p>
+    <p>Innerhalb dieses Geflechts übernimmt Sajon Editions gegenwärtig die Rolle des zentralen
+    Hubs: Es versammelt alle Webauftritte und Projekte, die innerhalb des Ökosystems aktiv
+    ediert werden, macht sie auffindbar, studierbar und in ihrer Eigenart vergleichbar. Sechs
+    Reihen sind gegenwärtig unterscheidbar — WebBooks, BibLioSum, Enzyklopädistik, Aufsätze,
+    Sajon Design, Sajon Docs —, wobei sich die Reihen weniger durch ihre Form als durch ihre
+    Zweckbestimmung und Wirtschaftsweise unterscheiden: Die WebBooks-Reihe operiert ausdrücklich
+    ausserhalb des kapitalistischen Buch- und E-Book-Markts als Open-Science-Webdesign; BibLioSum
+    hingegen ist als kommerzielle Reihe mit Copyright, Trademark und physischen Verkaufskanälen
+    (Buchhandel, Spielwaren- und Collectibles-Markt) angelegt; die Enzyklopädistik verfolgt
+    als dritte Weise Forschung unter Open-Science-Flagge im Geist des magischen Idealismus;
+    und die Aufsätze-Reihe widmet sich der buchprofessionellen Überarbeitung gewachsener
+    Studienarbeiten.</p>
+
+    <p class="zw">Projekte: zwei WebBooks, ein Kartensystem, ein Archiv-Experiment</p>
+    <p>Das erste WebBook — Whiteheads «The Concept of Nature» als interaktive
+    Forschungsplattform mit pid-adressiertem Korpus und Begriffsgraph — zeigt den technischen
+    Anspruch der Reihe; das zweite, das interaktive Begleitdokument zu den McKenna-Brüdern
+    («The Invisible Landscape»), entstand bewusst als improvisiertes Visualisierungsexperiment
+    in wenigen Stunden und wurde direkt aus einem KI-Chat heraus publiziert — ein Provisorium,
+    das als Wortspiel im Titel sogar auf seine eigene Flüchtigkeit verweist. BibLioSum befindet
+    sich in aktiver Entwicklung: sammelbare Buchkarten, verifizierte bibliografische Angaben,
+    kuratierte Illustration, und ein saisonal angelegtes Set-System nach dem Vorbild etablierter
+    Sammelkartenserien. Der Brouillon-Browser wiederum erprobt als Enzyklopädistik-Unternehmen,
+    wie sich Archivgut als navigierbares, in Beziehung setzbares Gefüge erschliessen lässt.</p>
+
+    <p class="zw">Technik: Pfade, Provenance, Design-Konvergenz</p>
+    <p>Technisch folgt der Hub der Konvention, dass der Unterpfad jeweils dem Projektnamen
+    entspricht — Kollisionsfreiheit zwischen Projekten und Pfaden ist damit konstruktiv
+    gewährleistet. Die Whitehead-Studie ist vom Domain-Root in ihren eigenen Unterpfad
+    gewandert; diese Übersicht ist die neue Startseite von editions.sajon.net. Das
+    satztechnische Erscheinungsbild dieses Atlas folgt dem klassischen Druckhaus-Format des
+    Hauses (Didone-Titelsatz, akademischer Zeitsatz), kombiniert mit Farbtupfern aus dem
+    Vulkan-Expeditionsatlas des Design-Hubs. Alle maschinengestützten Anteile unterliegen dem
+    Provenance-Gebot des Ethics Codex: was maschinell entstand, wird als solches erkennbar bleiben.</p>
+
+    <p class="zw">Ausblick: was bewusst offen bleibt</p>
+    <p>Der Atlas hält mehrere Fragen bewusst offen. Eine siebte und weitere Reihen werden nicht
+    vorab vergeben; natürliche Kandidaten der Zukunft — etwa die Schreibwerkstatt als
+    literarische Produktionsstätte oder Sajon Education als quervernetzende Vermittlungssparte —
+    finden ihren Platz, sobald sie reif sind. Grossprojekte und Infrastrukturen wie Sajon GaiaOS
+    (Naturinformatik im aktiven Forschungsstadium), Sajon Payments (E-Commerce und Fundraising
+    für die künftigen Editions-Produkte), der Sajon Shop, die Sajon Bridge als kulturverbindendem
+    Netzwerk oder das Nomad Project liegen auf anderen Ebenen des Ökosystems und werden erst
+    dann mit dem Hub verbunden, wenn erste Editions-Produkte den Markt erreichen. Diese
+    Zurückhaltung ist Programm: Das Geflecht wächst organisch, nicht nach Planungstabelle —
+    und jeder Einsatz dieser Seite dokumentiert zugleich, wie das Haus über sich selbst
+    sprechen will: sachlich, provenance-bewusst und in der Zuversicht, dass die beste Struktur
+    die ist, die noch Platz für die nächste lässt.</p>
+  </div>
+
+  <div class="sj-bricks" style="margin-top:26px">
+    <div class="sj-kasten sj-gruen">
+      <h3 class="sj-titel sj-titel-karte">Editionsgrundsätze</h3>
+      <p class="sj-kompakt">Keine Edition ist ein Denkmal — jede ist ein Angebot, ein Werk, ein System
+      oder ein Experiment in lebendiger Form zu halten, mit dokumentiertem Weg von der Quelle bis zum
+      Bildschirm. Provenance, Quellenkritik und maschinelle Anteile werden nach dem
+      <a href="https://jonason92.github.io/foundational-ethics-sovereignty/" style="color:#fff;text-decoration:underline;">Ethics Codex</a> ausgewiesen.</p>
+    </div>
+    <div class="sj-kasten sj-blau">
+      <h3 class="sj-titel sj-titel-basalt">Reihe VII &amp; darüber hinaus</h3>
+      <p class="sj-kompakt">Der Atlas endet nicht — er wächst organisch mit dem Ökosystem. Künftige
+      Reihen finden ihren Platz hier, sobald sie reif sind; weitreichende Expeditionen wie Sajon GaiaOS,
+      Sajon Education oder das Nomad Project liegen auf anderen Ebenen des Ökosystems und werden
+      verbunden, sobald erste Editions-Produkte entstehen.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fuss">
+      <span>Sajon Editions · Sparte der Sajon GmbH · Reihen I–VI</span>
+      <span>Satz: Playfair Display &amp; Tinos · Vulkan-Tupfer: sajon-design v1.5 · MMXXVI</span>
+    </div>
+  </footer>
+
 </div>
-<script>
-const I18N={
-en:{subtitle:"Alfred North Whitehead · Tarner Lectures 1919 · An interactive, source-reproducible edition",
-lede:"Each interactive module is built on a three-layer data model: every claim traces back to a concept record, and every record traces back to a numbered paragraph of the original 1920 text. Click any quotation mark to verify.",
-m1t:"I · The Bifurcation Explorer",m1m:"apparent vs. causal nature · the fire problem as pivot — READY",
-m2t:"II · Passage of Nature",m2m:"durations, moments, time-systems, Scholem marginalia — READY",
-m3t:"III · Extensive Abstraction",m3m:"the zoom from events to points, Greek point note — READY",
-m4t:"IV · Congruence",m4m:"Poincaré vs. Russell, axioms — READY",
-m5t:"V · Object Ingression",m5m:"the blue coat: roles, ingression, mirror test — READY",
-foot:"Open science edition · ",rt:"VI \u00b7 Corpus Reader",rm:"all nine chapters, 464 paragraphs, pid-addressable \u2014 READY",gt:"VII \u00b7 Concept Graph",gm:"58 records, 55 nodes, documented edges \u2014 READY"},
-de:{subtitle:"Alfred North Whitehead · Tarner-Vorlesungen 1919 · Eine interaktive, quellenreproduzierbare Edition",
-lede:"Jedes interaktive Modul baut auf einem dreischichtigen Datenmodell auf: Jeder Claim verweist auf einen Konzept-Record, jeder Record auf einen nummerierten Absatz des Originaltexts von 1920. Klicke auf ein Anführungszeichen, um es zu prüfen.",
-m1t:"I · Der Bifurkations-Explorer",m1m:"apparent vs. causal nature · das Feuer-Problem als Kippstelle — BEREIT",
-m2t:"II · Passage of Nature",m2m:"Dauern, Momente, Zeitsysteme, Scholem-Randnotiz — BEREIT",
-m3t:"III · Extensive Abstraction",m3m:"der Zoom vom Ereignis zum Punkt, Greek-Point-Notiz — BEREIT",
-m4t:"IV · Kongruenz",m4m:"Poincaré vs. Russell, Axiome — BEREIT",
-m5t:"V · Objekt-Ingression",m5m:"der blaue Mantel: Rollen, Ingression, Spiegeltest — BEREIT",
-foot:"Open-Science-Edition · ",rt:"VI · Korpus-Lesemodus",rm:"alle neun Kapitel, 464 Absätze, pid-adressierbar — BEREIT",gt:"VII · Konzeptgraph",gm:"58 Records, 55 Knoten, dokumentierte Kanten — BEREIT"}};
-function setLang(l){document.documentElement.lang=l;
-document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=I18N[l][el.dataset.i18n]});
-document.querySelectorAll('.langtoggle button').forEach(b=>b.classList.toggle('active',b.id==='btn-'+l));
-localStorage.setItem('wcn-lang',l);}
-document.getElementById('btn-en').onclick=()=>setLang('en');
-document.getElementById('btn-de').onclick=()=>setLang('de');
-setLang(localStorage.getItem('wcn-lang')||'en');
-</script>
 </body>
 </html>

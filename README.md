@@ -50,3 +50,12 @@ src/     - website (to be built)
 This project deliberately embraces temporal non-consolidiation: naming
 conventions emerge from the material instead of being fixed upfront.
 The git history is the honest time-trail of that process.
+
+---
+
+## Sajon Editions Hub (2026-12-10)
+
+This repository now serves as the umbrella for `editions.sajon.net`:
+- `/` — the Sajon Editions hub page (series overview: WebBooks, BibLioSum, Enzyklopädistik, Aufsätze, Sajon Design, Sajon Docs)
+- `/whitehead-concept-of-nature/` — Edition No. 1 (formerly site root)
+Path convention: each edition lives in a subfolder matching its project name.
