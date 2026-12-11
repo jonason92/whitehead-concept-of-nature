@@ -5,7 +5,7 @@ An open-science transformation of Alfred North Whitehead's
 November 1919; Cambridge University Press 1920) into an interactive,
 source-reproducible knowledge landscape of philosophical natural-informatics.
 
-Repository: https://github.com/jonason92/whitehead-concept-of-nature
+Homepage: https://editions.sajon.net
 Maintainer: Jonas Haessig (Sajon GmbH, Bern) - https://sajon.net
 
 ## Core principles
