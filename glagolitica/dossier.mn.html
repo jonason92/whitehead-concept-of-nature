@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глаголиц бичиг — түүх, хэл шинжлэл, соёл судлалын баримт бичиг · Sajon Editions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&family=Figtree:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#F7F5F0;--tinte:#10120F;--karte:#ffffff;
+  --gruen:#1DA583;--blau:#DCF1F9;--gold:#E5AE5E;--linie:rgba(16,18,15,.14);
+  --vln-basalt:#3A3438;--vln-obsidian:#1B1A1C;--vln-ember:#6B2E17;--vln-lava:#E2542A;
+  --vln-magma:#F2A541;--vln-sulfur:#E8D44F;--vln-ash:#9A938B;--vln-pumice:#F2EAD9;
+  --vln-azurite:#2B5EA7;--vln-amethyst:#7A4B9E;--vln-calcite:#EDE6DA;
+  --radius:14px;
+  --schatten:4px 5px 0 rgba(16,18,15,.22);
+  --font-display:"Playfair Display","Didot",Georgia,serif;
+  --font-buch:"Tinos","Times New Roman","Liberation Serif",Times,serif;
+  --font-ui:Figtree,"Segoe UI",system-ui,sans-serif;
+}
+@font-face{
+  font-family:"Noto Sans Glagolitic";
+  src:url("../fonts/NotoSansGlagolitic-Regular.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);
+  font-family:var(--font-buch);font-size:17.5px;line-height:1.74}
+.seite{max-width:960px;margin:0 auto;padding:26px clamp(18px,4vw,72px) 90px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.18;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,4.8vw,3.2rem);letter-spacing:.01em}
+a{color:var(--gruen);text-underline-offset:.18em}
+strong{font-weight:700}
+em{font-style:italic}
+.glag{font-family:"Noto Sans Glagolitic",var(--font-buch);font-size:1.35em;color:var(--vln-ember);line-height:1}
+.vulkan-regel{height:3px;border:0;border-radius:999px;margin:0 0 26px;
+  background:linear-gradient(90deg,var(--gruen),var(--vln-malachite,#3FA46A),var(--vln-sulfur),
+  var(--vln-magma),var(--vln-lava),var(--vln-ember),var(--vln-obsidian))}
+.zurueck{display:inline-block;font-family:var(--font-buch);font-size:.78rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--vln-azurite);
+  border-radius:7px;padding:.7em 1.2em;text-decoration:none;border:2px solid rgba(16,18,15,.55);
+  box-shadow:var(--schatten);margin-bottom:10px}
+.zurueck:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 rgba(16,18,15,.25)}
+.lang-nav{display:flex;gap:8px;justify-content:flex-end;padding:0 0 14px}
+.lang-nav a{font-family:var(--font-buch);font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  color:#6b6154;text-decoration:none;text-transform:uppercase}
+.lang-nav a:hover{color:var(--gruen)}
+.sj-band{background:linear-gradient(150deg,var(--gruen) 0%,#178a6e 58%,#0f6d57 100%);
+  color:#fff;border-radius:var(--radius);
+  padding:clamp(18px,2.4vw,30px) clamp(18px,2.4vw,36px);margin:16px 0 34px;
+  border:1px solid rgba(16,18,15,.2);box-shadow:var(--schatten)}
+.sj-band .marke{font-family:var(--font-ui);text-transform:uppercase;
+  letter-spacing:.3em;font-size:.78rem;font-weight:600;margin:0;color:#d8f3ec}
+.sj-band h1{font-size:clamp(2rem,4.8vw,3rem);font-weight:900;letter-spacing:.02em}
+.sj-band p.unter{margin:.45rem 0 .8rem;font-size:1.05rem;max-width:34em;line-height:1.6}
+.siegel{display:inline-block;border:2px solid rgba(16,18,15,.7);background:var(--vln-magma);color:var(--tinte);
+  border-radius:999px;padding:.35em 1em;font-family:var(--font-buch);font-size:.72rem;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:2px 3px 0 rgba(16,18,15,.25)}
+.sj-kasten{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);
+  padding:clamp(18px,2.2vw,30px);margin:0 0 22px}
+.sj-kasten.tief{box-shadow:var(--schatten);border-color:rgba(16,18,15,.35)}
+.sj-kasten.blau{background:var(--blau);border-color:transparent}
+.sj-kasten.basalt{background:linear-gradient(155deg,var(--vln-basalt),var(--vln-obsidian));
+  color:var(--vln-calcite);border-color:transparent}
+.sj-kasten > :first-child{margin-top:0}.sj-kasten > :last-child{margin-bottom:0}
+.abschnitt{font-family:var(--font-buch);text-transform:uppercase;letter-spacing:.26em;
+  font-size:.74rem;font-weight:700;color:#6b6154;margin:42px 0 12px;
+  border-top:1px dashed var(--linie);padding-top:12px}
+h2.gk{font-size:1.55rem;margin-bottom:.4rem}
+p.fliesstext{max-width:44em;margin:.5em 0}
+blockquote{margin:1.2em 0;padding:14px 22px;border-left:4px solid var(--vln-magma);
+  background:var(--vln-pumice);border-radius:0 10px 10px 0;font-style:italic;max-width:40em}
+blockquote .glag{font-style:normal}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.95rem}
+th,td{border:1px solid var(--linie);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--blau);font-family:var(--font-buch);letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+.lit{max-width:46em;padding-left:1.2em;margin:.45em 0;font-size:.97rem}
+.lit .doi{font-size:.85em}
+.hinweis-klein{font-size:.9rem;color:#6b6154;margin-top:1em;font-style:italic}
+.cta{display:inline-block;font-family:var(--font-buch);font-weight:700;font-size:.78rem;
+  letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--vln-azurite);
+  border-radius:7px;padding:.7em 1.2em;text-decoration:none;border:2px solid rgba(16,18,15,.55);
+  box-shadow:var(--schatten);transition:transform .12s ease,box-shadow .12s ease}
+.cta:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 rgba(16,18,15,.25)}
+footer{padding:20px 0 30px;color:#6b6154;font-size:.9rem}
+footer .fuss{border-top:1px solid var(--linie);padding-top:16px;display:flex;
+  justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<div class="seite">
+
+  <a class="zurueck" href="../index.glagolitic.html">← Туршилтын хувилбар руу буцах</a>
+
+  <div class="lang-nav">
+    <a href="dossier.html">Русская версия</a>
+    <a href="dossier.mn.html" style="color:var(--gruen);">Монгол хэлээр</a>
+  </div>
+
+  <hr class="vulkan-regel">
+
+  <div class="sj-band">
+    <p class="marke">Sajon Editions · Шинжлэх ухааны баримт бичиг · Энциклопедистик</p>
+    <h1>Глаголиц бичиг: санаагаар бүтээгдсэн цагаан толгой</h1>
+    <p class="unter">Sajon Editions хуудасны туршилтын глаголиц хувилбарт зориулсан түүх, хэл
+    шинжлэлийн болон соёл судлалын баримт бичиг — хамгийн эртний слав цагаан толгойн
+    тухай өгүүлэмж.</p>
+    <span class="siegel">Open Science · Provenance disclosed</span>
+  </div>
+
+  <!-- ============ I. ОРШИЛ ============ -->
+  <p class="abschnitt">I · Оршил</p>
+  <div class="sj-kasten blau">
+    <p class="fliesstext">Sajon Editions-ийн хуудас герман, англи хэлээр байдаг ба нэгэн
+    туршилтын хувилбар нь бүхэлдээ <strong>Глаголиц</strong>
+    (<span class="glag">ⰳⰾⰰⰳⱁⰾⰻⱌⰰ</span>) хэмээх хамгийн эртний слав цагаан толгойгоор
+    бичигдсэн байдаг. Тухайн баримт бичиг нь энэ бичгийн юу болох, хаанаас үүссэн, соёлын
+    түүхэд ямар үүрэг гүйцэтгэсэн, мөн жижиг Швейцарын хэвлэлийн газар яагаад бүхэл нэг
+    вэб хуудсыг есдүгээр зууны энэ дүрслэлд оруулахаар шийдсэнийг тайлбарлана.</p>
+    <p class="fliesstext">Ерөнхийд нь авч үзвэл: манай глаголиц хувилбар нь англи хэлнээс
+    <strong>фонетик транскрипц</strong> хийсэн бичвэр бөгөөд эртний слав хэлний текст биш юм.
+    Энэ нь машин орчуулга ба палеографийн зааг дээрх ухамсарт авангард туршилт бөгөөд Sajon-ы
+    этикийн кодексын Долоо дугаар баганын санааны дагуу — автоматаар хэл боловсруулахын
+    өмнө хэлний олон янз байдлын тогтворгүй байдлын тухай. Дэлгэрэнгүйг VI, VII хэсгээс үзнэ үү.</p>
+  </div>
+
+  <!-- ============ II. ТҮҮХ ============ -->
+  <p class="abschnitt">II · Түүх: Солунигийн ах дүү нар</p>
+  <div class="sj-kasten">
+    <h2 class="gk">Моравын 863 оны мисс</h2>
+    <p class="fliesstext">Эрдэм шинжилгээнд зонхилдох үзэл бодлоор бол Глаголц бичгийг
+    <strong>Философ Константин</strong> — Солунигийн ах дүү хоёрын бага нь, хожим Кирилл
+    гэдэг номын нэрийг авсан хүн — 863 оны орчимд, Их Моравид хийх миссийг бэлтгэж байх
+    үедээ зохиожээ. Моравын ван Ростислав Византиас слав хэлээр номлож чадах багш нарыг
+    илгээхийг хүссэн нь шууд улс төрийн үр дагавартай хүсэлт байлаа: эх хэл дээрхи шүтлэгийн
+    ёслол Моравыг франк-латин санваартнуудын хүрээнээс гаргаж байв. Константин, түүний ах
+    <strong>Мефодий</strong> хоёрын хийсэн Евангели ба литургийн номын орчуулга нь хэл
+    шинжлэлийн гарамгай амжилт төдийгүй соёлын бүрэн эрхт байдлын үйл явдал байсан: хэл
+    өөртөө бичгийн дүрсийг олж, түүнтэй хамт санаагаа хадгалах боломжийг олов.</p>
+    <p class="fliesstext">Глаголцын онцлог нь аль нэг байгаа бичгийн дүрслэлийг
+    <em>зохиомлоор аваагүй</em> байхад оршино: энэ нь <strong>чөлөөтөөр зохион бүтээсэн
+    цагаан толгой</strong> юм — эгшиг болон гийгүүлэгч үсгүүд нь бодолцсон цогц бүтэц
+    болж, хэлбэрүүд нь грек үндсэн бичиг эсвэл өөр ямар ч дүрслэлийн эх үүсвэрээс механикаар
+    гаралтай биш ажээ. Бичгийн боломжит эх үүсвэр, үсгийн бүтцийн логикийн асуудал одоо
+    ч судалгааны амьд сэдэг бүхийн хувьд хэвээрээ байна: саяханы бүтээлүүд үсгийн нэрс, тэдгээрийн бэлгэдлийн хөтөлбөрийг дахин хэлэлцсээр байна (Mathiesen 2020; Ilieva 2026).</p>
+    <p class="fliesstext">Мефодий 885 онд нас барсны дараа Моравын туршилт дуусгавгүй
+    болов: ах дүү нарын шавь нар Их Мораваас хөөгдсөн. Тэр хөөлт нь цагаан толгойг
+    аврагсан болов: Климент, Наум, Ангеларий нарыг авч явсан слав бичиг зүүн өмнө зүгт
+    Болгар руу очиж, IX зууны төгсгөл — X зууны эхээр Охрид, Преслав хотод грек цагаан
+    толгойноос гаралтай, Климент Охридскийн нэртэй холбоотой хоёр дахь слав цагаан толгой
+    болох <strong>Кирилл бичиг</strong> үүссэн билээ.</p>
+  </div>
+
+  <!-- ============ III. ХОЁР ЦАГААН ТОЛГОЙН ХУВИЛЗЛАА ============ -->
+  <p class="abschnitt">III · Хоёр цагаан толгойн хувь заяа</p>
+  <div class="sj-kasten">
+    <p class="fliesstext">Хоёр цагаан толгойн хувь заяа нь сургамжтайгаар салжээ. Грек
+    дүрслэлээс илүү дөхөм Кирилл бичиг дорно слав, мөн өмнө слав ертөнцийн ихэнх хэсэгт
+    ялагч болж, Глаголц Болгар, Серби дэх зарим төвүүдэд хадгалагдсан боловч түүний жинхэнэ
+    гэр нь <strong>Хорват</strong> — ялангуяа далайн эргийн бүс (Истри, Далмаци, Кварнер)
+    байв. Тэндээ тэр зуун бус, мянган жилийн турш амьдарсан: XI зууны эртний дурсгалуудаас
+    — алдарт <strong>Башча чулуу хөшөө</strong> (~1100 он, Крк арал) — хэвлэлийн ном
+    хүртэл.</p>
+    <p class="fliesstext">Онцлох үе шат нь Пап Инносент IV-ийн (1248) Хорват газар
+    глаголц ёслол хийхийг зөвшөөрсөн явдал бөгөөд латин Европт бараг давтагдашгүй тохиолдол
+    байв: латин биш дүрслэл ба слав хэл католик литургид албан ёсны байр суурь авав. Анхны
+    хэвлэгдсэн <strong>Глаголц Миссал</strong> 1483 онд гарчээ — Гутенбергийн дараа
+    удалгүй, Европт үндэсний бичгээр хэвлэгдсэн анхдагчдын нэг ( тоймыг Дьюрова 2007-оос
+    үзнэ үү). Глаголц хэвлэл Сен, Венеци хотуудад XVII зуун хүртэл үргэлжилж, Далмацийн
+    францискийн хийдүүдийн гар бичмэлийн уламжлал XX зууны эхээр хүртэл амьд үлдсэн
+    билээ. Өмнө славчуудын шинэчлэлийн мэтгэжсэн яриа Глаголцыг мөн хөндөж байсан (Bonazza 1984).</p>
+    <p class="fliesstext">Глаголц номын соёлын агуулах нь дундад зуун бүхий л төрлийн
+    бүтээлийг хамарсан: миссал, залбирлын ном, бревиари, маргааны трактат, түүхийн
+    бичиглэл. Номын түүхийн хувьд Глаголц нь <em>ямар дүрслэл сонгох нь зэрэгцээ ямар соёлын
+    харьяалал сонгох мөн</em> гэдгийн эрт бөгөөд бүрэн жишээ юм.</p>
+  </div>
+
+  <!-- ============ IV. БИЧГИЙН ДҮРС ============ -->
+  <p class="abschnitt">IV · Дүрслэл ба бүтэц</p>
+  <div class="sj-kasten basalt">
+    <h2 class="gk" style="color:var(--vln-calcite)">Аз, буки, веде</h2>
+    <p class="fliesstext" style="color:#ddd5c4">Глаголц үсгүүдийн нэрс — «азъ», «букы»,
+    «веде», «глаголи», «добро»... — тэдгээрийн акростих нь өөрөө
+    <span class="glag">ⰰⰸⰱⱆⰲⰵⰴⰵ</span>-гэж уншигдах үндэс болж өгдөг: «азъ букы веде»
+    гэдэг нь «би үсэг мэднэ» гэсэн өгүүлбэр болж уншигдах ажээ. Үсгийн нэрс утга
+    бүхий дараалал үүсгэдэг бөгөөд судлаачид үүнийг янз бүрээр тайлбарласан —
+    цээжлэх техникээс шашны хөтөлбөр хүртэл; энэ маргааны одоогийн байдалыг Mathiesen
+    (2020), Ilieva (2026)-оос үзнэ үү. <em>Глаголъ</em> гэдэг үгийн утга нь «үг, яриа» —
+    цагаан толгойн дөрөв дэх үсэг нь цагаан толгойн үйлчилдэг зүйлийг нэрлэдэг билээ.</p>
+    <p class="fliesstext" style="color:#ddd5c4">Глаголцын дүрслэлийг нэг хармагц таних
+    боломжтой: дугуй, гурвалжин, нүхэн сүлжээ нь эртний антик шугамаас хол байрлах
+    тэмдгүүдийг бүтээдэг. Зарим зоригтой зүйрлэлийг эртнээс хэлсээр ирсэн — тухайлбал
+    Сотиров (1970) Глаголцыг Линей Б бичгийн хажууд харьцуулан, харьцуулалтан бичгийн
+    судалгааны хүрээнд слав дүрслэлийн өөрийн гэсэн байдлыг өгүүлсэн. Эртний слав хэл,
+    бичгийн тогтолцооны системтэй сурах бичигүүдийг Лунт (Lunt 2001, бичгийн тогтолцооны
+    бүлэг), Трубецкой (Trubetzkoy 1968) нарын сонгод грамматикшууд өгдөг.</p>
+  </div>
+
+  <!-- ============ V. СОЁЛЫН АЧ ХОЛБООГДОЛ ============ -->
+  <p class="abschnitt">V · Бичгийн соёл судлал</p>
+  <div class="sj-kasten">
+    <p class="fliesstext">Соёл судлалын хувьд Глаголц нь ховор цэвэр жишээ: бид бичгийн
+    <strong>төрсөн цагийг</strong>, түүний зохиогчдын нэрийг, үүсгэсэн шалтгааныг, хэрэглээний
+    эхэн зуунуудыг мэддэг. Ихэвчлэн бичгийн түүх нэргүй хувьслуудаас бүрддэг бол энд бидэнд
+    санаат үйл явдал өрнөж байна: орчуулгын төлөө нэг хүний зохиосон цагаан толгой бүхэл
+    үндэстнүүдийн өөрчлөгдөөгүй байдлын тэмдэг болж, зохиогчдоо мянган жилээр давж амьдарчээ.
+    Глаголцын Хорват дахь урт насралт бичиг дүрслэлийн ашиг тусаар бус нийгмийн түүнийг
+    амьдруулах хүсэл эрмэлзлээр амьдардаг гэдгийг харуулж байна: Хорватын санваартан,
+    бичигчид «байхгүй тохиромжтой» цагаан толгойг өөрсдийн уламжлалын тэмдэг болгон зөвхөн
+    хэвлэлийн хүртэл бус, дахин дахин сонгож байсан билээ.</p>
+    <p class="fliesstext">Эндээс орчин үед шууд гүүр баригдана: Юникод Глаголцын
+    блокийг (<strong>U+2C00–U+2C5F</strong>) 4.1 хувилбартаа (2005) стандартчилж, бичгийг
+    дэлхийн мэдээллийн дэд бүтцийн эргэн тойронд буцаан авчрав; Noto Sans Glagolitic
+    шиг фонтууд түүнийг ямар ч хөтөчид хялбар болгож байна. Үхсэн үү? Харин ч эсрэг:
+    хэдэн зууны дараа Глаголцоор дахин бичиж — энэ хуудсыг харуулсанчлан вэб хуудас
+    ч хэвлэж болно.</p>
+  </div>
+
+  <!-- ============ VI. SAJON EDITIONS-Д ЯАГААД ============ -->
+  <p class="abschnitt">VI · Яагаад Sajon Editions-д хэрэгтэй вэ</p>
+  <div class="sj-kasten tief">
+    <h2 class="gk">Машин ба бичгийн зааг дээрх туршилт</h2>
+    <p class="fliesstext">Sajon Editions хуудасны глаголц хувилбар машин орчуулгын хязгаарын
+    тухай ярианаас төржээ. Sajon-ы этикийн кодекс (Долоо дугаар багана) хэлний олон янз
+    байдал нь чимэглэл бус, өндөр соёл амьд үлдэх нөхцөл гэж үздэг: машин регистр, аялгууг
+    тэгшитгэдэг газар бүр хүн ярих хэлбэрийн орон зайг үлдээх ёстой. Хэрэв энэ санааг
+    туйлшруулбал юу болох вэ — амьд текстийг машинд хамгийн «байхгүй тохиромжтой» даалгавар:
+    өөрт нь корпус, загвар, статистик байхгүй дүрслэл рүү фонетик транскрипц хийхийг даатгавал?</p>
+    <p class="fliesstext">Үр дүн нь танд харагдаж байна: ямар ч машин орчуулгын тогтолцоонд
+    энэ хуудсыг эхлээд юу вэ гэдгийг шийдвэрлэх хэрэгтэй болно: мартагдсан хэл үү, шифр үү,
+    урлагийн бүтээл үү. Хариулт — гуравванг нь ч хамгаад; учир нь бүгдэнд нь оршино.
+    Хувилбар нь шашны слав филологид нэхэл биш: энэ нь англитай фонетик транскрипц бөгөөд
+    түүний шийдвэр бүрийг (жишээ нь англи /w/-г <span class="glag">ⰲ</span> «веде» тэмдгээр,
+    /θ/ ба /ʃ/-г <span class="glag">ⱄⱎⰰ</span> тэмдгээр илэрхийлсэн) баримтжуулсан бөгөөд
+    Sajon Editions-ийн бүх цувралд хэрэгждэг нээлттэй шинжлэх ухааны сүнсэнд нийцүүлэн шүүмжлэлд
+    нээлттэй байна.</p>
+    <p class="hinweis-klein">Программтай тодорхойлолт: глаголц хувилбар машинаар англи
+    текстээс фонетик транскрипцийн аргаар үүсгэгдсэн; баримт бичиг нь хүн ба машины
+    хамтарсан бүтээл; бүх библиографийн DOI-г CrossRef 2026-12-11-ээр баталгаажуулсан.</p>
+  </div>
+
+  <!-- ============ VII. НОМ ЗҮЙ ============ -->
+  <p class="abschnitt">VII · Ном зүй ба эх сурвалжууд</p>
+  <div class="sj-kasten">
+    <p>Сэтгүүл, бүлгийн бүтээлүүд (DOI нь CrossRef-ээр 2026-12-11-нд шалгагдсан):</p>
+    <ul>
+      <li class="lit">Mathiesen, R. (2020). «The Characters (Χαρακτῆρες) of the Glagolitic Alphabet:
+        New Light on an Old Puzzle». <em>Slavistica Vilnensis</em> 65(2), 10–25.
+        <span class="doi">DOI:
+        <a href="https://doi.org/10.15388/slavviln.2020.65(2).44" target="_blank" rel="noopener">10.15388/slavviln.2020.65(2).44</a></span></li>
+      <li class="lit">Ilieva, T. (2026). «Once more on the Symbolic Meaning of the Glagolitic Alphabet».
+        <em>DIPTYCH</em> 1(2), 43–73.
+        <span class="doi">DOI:
+        <a href="https://doi.org/10.54664/uhtq2180" target="_blank" rel="noopener">10.54664/uhtq2180</a></span></li>
+      <li class="lit">Bonazza, S. (1984). «The Protestant Movement and the Question of the Glagolitic
+        Alphabet in the South Slavic Cultural Sphere». <em>Slovene Studies Journal</em> 6(1).
+        <span class="doi">DOI:
+        <a href="https://doi.org/10.7152/ssj.v6i1.3575" target="_blank" rel="noopener">10.7152/ssj.v6i1.3575</a></span></li>
+      <li class="lit">Sotiroff, G. (1970). «Glagolitic Script and Linear B». <em>Canadian Slavonic
+        Papers</em> 12(3), 303–331.
+        <span class="doi">DOI:
+        <a href="https://doi.org/10.1080/00085006.1970.11091205" target="_blank" rel="noopener">10.1080/00085006.1970.11091205</a></span></li>
+      <li class="lit">Lunt, H. G. (2001). <em>Old Church Slavonic Grammar</em>. 7-р хэвлэл.
+        Berlin: Mouton de Gruyter.
+        <span class="doi">DOI:
+        <a href="https://doi.org/10.1515/9783110876888" target="_blank" rel="noopener">10.1515/9783110876888</a>;
+        ялангуяа «The Old Church Slavonic Writing Systems» бүлэг,
+        <a href="https://doi.org/10.1515/9783110876888.15" target="_blank" rel="noopener">10.1515/9783110876888.15</a></span></li>
+      <li class="lit">Džurova, A. (2007). <em>The History of Slavonic Cyrillic and Glagolitic
+        Manuscripts</em>. Budapest: Central European University Press.
+        <span class="doi">DOI:
+        <a href="https://doi.org/10.1515/9786155211959-003" target="_blank" rel="noopener">10.1515/9786155211959-003</a></span></li>
+    </ul>
+    <p style="margin-top:1em">Сонгодог судрууд:</p>
+    <ul>
+      <li class="lit">Трубецкой, Н. С. (1968). <em>Altkirchenslawische Grammatik</em> (эртний
+        шашны слав грамматик). 2-р хэвлэл. Graz: Akademische Druck- und Verlagsanstalt.</li>
+      <li class="lit">Vaillant, A. (1948). <em>Manuel du vieux slave</em>. Paris: Institut d'études slaves.</li>
+    </ul>
+    <p style="margin-top:1em">Стандарт, техник хангамж:</p>
+    <ul>
+      <li class="lit">The Unicode Consortium. <em>The Unicode Standard</em>, «Glagolitic» хэсэг
+        (U+2C00–U+2C5F блок, 4.1 хувилбар 2005 онд нэвтэрсэн) —
+        <a href="https://unicode.org/charts/PDF/U2C00.pdf" target="_blank" rel="noopener">unicode.org/charts/PDF/U2C00.pdf</a></li>
+      <li class="lit">Noto Sans Glagolitic. Google Noto Fonts, SIL Open Font License ашиглах
+        эрхийн заалт.
+        <a href="https://www.google.com/get/noto/help/glagolitic/" target="_blank" rel="noopener">google.com/get/noto</a></li>
+    </ul>
+    <p class="hinweis-klein">Тайлбар: ном зүйн бүртгэлүүд нь олон улсын эрдэм шинжилгээний
+    уламжлалын дагуу эх хэл дээрээ хэвээр үлдсэн болно.</p>
+  </div>
+
+  <div class="sj-kasten blau" style="margin-top:26px">
+    <h3 class="gk">Холбоотой хуудсууд</h3>
+    <p class="fliesstext">
+      <a class="cta" href="../index.glagolitic.html">Глаголц хувилбар ⰳⰾⰰⰳⱁⰾⰻⱌⰰ</a>&nbsp;&nbsp;
+      <a class="cta" href="../index.en.html">Англи хувилбар</a>&nbsp;&nbsp;
+      <a class="cta" href="../">Герман үндсэн хуудас</a>&nbsp;&nbsp;
+      <a class="cta" href="https://jonason92.github.io/foundational-ethics-sovereignty/">Этикийн кодекс · Долоо дугаар багана</a>
+    </p>
+  </div>
+
+  <footer>
+    <div class="fuss">
+      <span>Sajon Editions · Энциклопедистик · Шинжлэх ухааны баримт бичиг</span>
+      <span>Satz: Playfair Display &amp; Tinos · Vulkan: sajon-design v1.5 · MMXXVI</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
