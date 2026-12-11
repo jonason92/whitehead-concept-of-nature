@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>格拉哥里字母研究档案 · Sajon Editions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#F7F5F0;--tinte:#10120F;--karte:#ffffff;
+  --gruen:#1DA583;--blau:#DCF1F9;--gold:#E5AE5E;--linie:rgba(16,18,15,.14);
+  --vln-basalt:#3A3438;--vln-obsidian:#1B1A1C;--vln-ember:#6B2E17;--vln-lava:#E2542A;
+  --vln-magma:#F2A541;--vln-sulfur:#E8D44F;--vln-ash:#9A938B;--vln-pumice:#F2EAD9;
+  --vln-azurite:#2B5EA7;--vln-amethyst:#7A4B9E;--vln-calcite:#EDE6DA;
+  --zhu:#C3272B; /* 朱砂 */
+  --radius:14px;
+  --schatten:4px 5px 0 rgba(16,18,15,.22);
+  --font-display:"Playfair Display","Noto Serif SC",Georgia,serif;
+  --font-buch:"Noto Serif SC","Tinos","Times New Roman",serif;
+  --font-ui:"Noto Serif SC",serif;
+}
+@font-face{
+  font-family:"Noto Sans Glagolitic";
+  src:url("../fonts/NotoSansGlagolitic-Regular.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);
+  font-family:var(--font-buch);font-size:17px;line-height:1.95}
+.seite{max-width:960px;margin:0 auto;padding:26px clamp(18px,4vw,72px) 90px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:900;line-height:1.35;margin:0 0 .6rem}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);letter-spacing:.04em}
+a{color:var(--gruen);text-underline-offset:.18em}
+strong{font-weight:700}
+em{font-style:italic}
+.glag{font-family:"Noto Sans Glagolitic",var(--font-buch);font-size:1.35em;color:var(--vln-ember);line-height:1}
+.vulkan-regel{height:3px;border:0;border-radius:999px;margin:0 0 26px;
+  background:linear-gradient(90deg,var(--gruen),var(--zhu),var(--vln-magma),var(--vln-ember),var(--vln-obsidian))}
+.zurueck{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.28em;
+  color:#fff;background:var(--vln-azurite);border-radius:4px;padding:.7em 1.2em;
+  text-decoration:none;border:2px solid rgba(16,18,15,.55);box-shadow:var(--schatten);margin-bottom:10px}
+.zurueck:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 rgba(16,18,15,.25)}
+.lang-nav{display:flex;gap:8px;justify-content:flex-end;padding:0 0 14px}
+.lang-nav a{font-size:.78rem;font-weight:600;letter-spacing:.1em;color:#6b6154;text-decoration:none}
+.lang-nav a:hover{color:var(--gruen)}
+/* 朱印 */
+.yin{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;
+  background:var(--zhu);color:#fff;font-family:var(--font-buch);font-weight:900;font-size:1.28rem;
+  border-radius:6px;box-shadow:2px 3px 0 rgba(16,18,15,.3);letter-spacing:.1em;
+  writing-mode:vertical-rl;line-height:1.05;transform:rotate(-3deg);flex:none}
+.yin-row{display:flex;align-items:center;gap:22px;margin:0 0 26px}
+.sj-band{background:linear-gradient(150deg,var(--gruen) 0%,#178a6e 58%,#0f6d57 100%);
+  color:#fff;border-radius:var(--radius);
+  padding:clamp(18px,2.4vw,30px) clamp(18px,2.4vw,36px);margin:16px 0 34px;
+  border:1px solid rgba(16,18,15,.2);box-shadow:var(--schatten)}
+.sj-band .marke{font-size:.78rem;font-weight:600;letter-spacing:.42em;margin:0;color:#d8f3ec}
+.sj-band h1{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:900;letter-spacing:.06em}
+.sj-band p.unter{margin:.45rem 0 .8rem;font-size:1.02rem;max-width:34em;line-height:1.8}
+.siegel{display:inline-block;border:2px solid rgba(16,18,15,.7);background:var(--vln-magma);color:var(--tinte);
+  border-radius:999px;padding:.35em 1em;font-size:.76rem;font-weight:700;
+  letter-spacing:.22em;box-shadow:2px 3px 0 rgba(16,18,15,.25)}
+.sj-kasten{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);
+  padding:clamp(18px,2.2vw,30px);margin:0 0 22px}
+.sj-kasten.tief{box-shadow:var(--schatten);border-color:rgba(16,18,15,.35)}
+.sj-kasten.blau{background:var(--blau);border-color:transparent}
+.sj-kasten.basalt{background:linear-gradient(155deg,var(--vln-basalt),var(--vln-obsidian));
+  color:var(--vln-calcite);border-color:transparent}
+.sj-kasten > :first-child{margin-top:0}.sj-kasten > :last-child{margin-bottom:0}
+.abschnitt{font-size:.86rem;font-weight:900;letter-spacing:.5em;color:#6b6154;
+  margin:42px 0 12px;border-top:1px dashed var(--linie);padding-top:12px;
+  display:flex;align-items:center;gap:14px}
+.abschnitt::before{content:"§";color:var(--zhu);font-size:1rem;letter-spacing:0}
+h2.gk{font-size:1.5rem;margin-bottom:.4rem;letter-spacing:.06em}
+p.fliesstext{max-width:42em;margin:.55em 0}
+blockquote{margin:1.2em 0;padding:14px 22px;border-left:4px solid var(--zhu);
+  background:var(--vln-pumice);border-radius:0 10px 10px 0;max-width:40em}
+.lit{max-width:46em;padding-left:1.2em;margin:.5em 0;font-size:.95rem;line-height:1.8}
+.lit .doi{font-size:.85em}
+.hinweis-klein{font-size:.88rem;color:#6b6154;margin-top:1em;font-style:italic}
+.cta{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.18em;
+  color:#fff;background:var(--vln-azurite);border-radius:4px;padding:.7em 1.2em;
+  text-decoration:none;border:2px solid rgba(16,18,15,.55);box-shadow:var(--schatten);
+  transition:transform .12s ease,box-shadow .12s ease}
+.cta:hover{transform:translate(2px,2px);box-shadow:1px 2px 0 rgba(16,18,15,.25)}
+footer{padding:20px 0 30px;color:#6b6154;font-size:.9rem}
+footer .fuss{border-top:1px solid var(--linie);padding-top:16px;display:flex;
+  justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<div class="seite">
+
+  <a class="zurueck" href="../index.glagolitic.html">← 返回实验版页面</a>
+
+  <div class="lang-nav">
+    <a href="dossier.html">Русская версия</a>
+    <a href="dossier.mn.html">Монгол хэлээр</a>
+    <a href="dossier.mn-classical.html" title="传统蒙文">ᠮᠣᠨᠭᠣᠯ ᠪᠢᠴᠢᠭ</a>
+    <a href="dossier.zh.html" style="color:var(--gruen);">中文版</a>
+  </div>
+
+  <hr class="vulkan-regel">
+
+  <div class="sj-band">
+    <p class="marke">SAJON EDITIONS · 学术档案 · 百科编纂学</p>
+    <h1>格拉哥里字母:作为自觉创造行为的文字</h1>
+    <p class="unter">关于 Sajon Editions 页面格拉哥里文实验版的历史语言学与文化学档案
+    —— 论最古老的斯拉夫字母的来源、结构与命运。</p>
+    <span class="siegel">开放科学 · 来源披露</span>
+  </div>
+
+  <div class="yin-row">
+    <span class="yin">溯源</span>
+    <p style="margin:0;font-size:.95rem;max-width:38em">「溯源」者,追其所自也。本档案循文字之流变,
+    自九世纪萨洛尼卡至于今日之万国码;凡所引据,皆注出处,以合开放科学之义。</p>
+  </div>
+
+  <!-- ============ I · 引言 ============ -->
+  <p class="abschnitt">一 · 引言</p>
+  <div class="sj-kasten blau">
+    <p class="fliesstext">Sajon Editions 页面现有德文、英文两种通行版本,另有一实验版,
+    通篇以<strong>格拉哥里字母</strong>(<span class="glag">ⰳⰾⰰⰳⱁⰾⰻⱌⰰ</span>)写成——
+    此乃现存最古老的斯拉夫字母系统。本档案旨在说明:此种文字为何物,源于何处,于文化史上承担了何种角色;
+    以及一家瑞士小型出版机构,何以决意将整页网站纳入这一九世纪的字形体系之中。</p>
+    <p class="fliesstext">首先须申明:本站的格拉哥里文版本系由英文原文<strong>按音位转写</strong>而成,
+    并非教会斯拉夫语文本。这是一项自觉的先锋实验,位于机器翻译与古文字学的交界地带,
+    秉承 Sajon 伦理法典第七支柱之精神——探讨语言多样性面对自动化语言处理时的脆弱处境。
+    详见第六、七节。</p>
+  </div>
+
+  <!-- ============ II · 历史 ============ -->
+  <p class="abschnitt">二 · 历史:萨洛尼卡兄弟</p>
+  <div class="sj-kasten">
+    <h2 class="gk">八六三年大摩拉维亚传教</h2>
+    <p class="fliesstext">依学界主流观点,格拉哥里字母为<strong>君士坦丁-哲学家</strong>
+    (Constantinus Philosophus)所创。他是萨洛尼卡兄弟中之弟,后入修院,得名西里尔(Cyril)。
+    八六三年前后,他在筹备大摩拉维亚传教之际创制此字母。摩拉维亚王公罗斯提斯拉夫(Rostislav)
+    请求拜占庭遣派能以斯拉夫语布道的教师——此一请求具有直接的政治后果:以母语行礼拜,
+    使摩拉维亚得以脱离法兰克-拉丁教士的势力范围。君士坦丁与其兄<strong>美多德</strong>(Methodius)
+    所完成的福音书与礼仪书翻译,不仅是语言学的伟绩,更是文化主权的宣示:
+    语言由此获得书写形式,并借文字而得以持存思想。</p>
+    <p class="fliesstext">尤须注意:格拉哥里字母并非对既有文字系统的<em>改编</em>,而是一种
+    <strong>自由构造的字母</strong>:辅音与元音符号构成深思熟虑的整体,其字形不能由希腊安色尔体
+    或其他任何图形来源机械推得。字母的可能来源及其结构性逻辑,至今仍是活跃的研究课题;
+    近年论著再次审视字母名称及其象征方案(Mathiesen 2020;Ilieva 2026)。</p>
+    <p class="fliesstext">美多德于八八五年去世后,摩拉维亚实验旋即终结:兄弟的门徒被逐出大摩拉维亚。
+    然而这次流放恰成为字母的救赎——克莱门特(Clement)、瑙姆(Naum)与安格拉里(Angelarius)
+    携斯拉夫文字东行,至保加利亚;九世纪末十世纪初,于奥赫里德与普雷斯拉夫,
+    第二种斯拉夫字母即<strong>西里尔字母</strong>随之兴起。西里尔字母源于希腊字母,
+    传统上归于奥赫里德的克莱门特之名下。</p>
+  </div>
+
+  <!-- ============ III · 两种字母的命运 ============ -->
+  <p class="abschnitt">三 · 两种字母之命运</p>
+  <div class="sj-kasten">
+    <p class="fliesstext">两种字母的命运分歧,颇具警示意味。西里尔字母因更近于习见的希腊字形,
+    几乎全面取胜于东斯拉夫世界及南斯拉夫大部;格拉哥里字母则在保加利亚、塞尔维亚的若干中心延续一时,
+    然其真正的故乡是<strong>克罗地亚</strong>,尤在滨海地区(伊斯特拉、达尔马提亚、克瓦尔内尔)。
+    在那里,它所存续者非数百年,而是一千年:自十一世纪早期文献——如著名的<strong>《巴什卡碑铭》</strong>
+    (约一一〇〇年,克尔克岛)——直至印刷书籍。</p>
+    <p class="fliesstext">标志性的节点是教宗英诺森四世(Innocentius IV,一二四八年)批准在克罗地亚土地
+    上行格拉哥里文礼拜——这在拉丁欧洲几乎是无先例可循的:非拉丁字形与斯拉夫语言,
+    由此在天主教礼仪中获得正式地位。第一部刊印的<strong>《格拉哥里弥撒书》</strong>迟至一四八三年问世,
+    仅晚于古腾堡数十年,属欧洲最早的一批民族文字印刷品之一(综述见 Džurova 2007)。
+    格拉哥里文印刷在锡尼与威尼斯延续至十七世纪;达尔马提亚方济各会的手写传统,
+    更存续至二十世纪初叶。宗教改革时期南斯拉夫诸地的论辩亦曾触及格拉哥里字母问题(Bonazza 1984)。</p>
+    <p class="fliesstext">格拉哥里书面文化的载体涵盖中世纪全部文体:弥撒书、诗篇集、日课经、
+    论辩著作、编年史。就书籍史而言,格拉哥里字母提供了一个早熟而完备的范例:
+    <em>字形的选择,同时即是文化归属的选择。</em></p>
+  </div>
+
+  <!-- ============ IV · 字形与结构 ============ -->
+  <p class="abschnitt">四 · 字形与结构</p>
+  <div class="sj-kasten basalt">
+    <h2 class="gk" style="color:var(--vln-calcite)">azъ · buky · vede</h2>
+    <p class="fliesstext" style="color:#ddd5c4">格拉哥里字母之名——azъ、buky、vede、glagoli、dobro……
+    ——为人称道者,在其字母名称的首音连缀自成可诵之句:
+    <span class="glag">ⰰⰸⰱⱆⰲⰵⰴⰵ</span>读作「azъ buky vede」,义即<strong>「我识字母」</strong>。
+    字母名称构成有意义的序列,历代学者的诠释自记忆术以至神学纲领不一而足;
+    此一讨论的最新状况见 Mathiesen(2020)与 Ilieva(2026)。
+    而 <em>glagolъ</em> 一词本义为「言、语」——字母表之第四字,恰以其所服务之物为名。</p>
+    <p class="fliesstext" style="color:#ddd5c4">格拉哥里字形一望可辨:圆形、三角与环结组合成远离古典线条的符号。
+    某些大胆的文字比较由来已久——如索蒂罗夫(Sotiroff 1970)曾将格拉哥里文字与线形文字B并列讨论,
+    在比较文字学脉络中论证斯拉夫字形的自主性。教会斯拉夫语书写系统的系统性教学描述,
+    可参伦特(Lunt 2001,论书写系统章)与特鲁别茨柯依(Trubetzkoy 1968)的经典语法。</p>
+  </div>
+
+  <!-- ============ V · 文化的考察 ============ -->
+  <p class="abschnitt">五 · 文字的文化学考察</p>
+  <div class="sj-kasten">
+    <p class="fliesstext">就文化学而言,格拉哥里字母提供了一个罕见而纯粹的案例:我们确知一种文字的
+    <strong>诞生时刻</strong>、其创始者之名、创制的动机及其最初数百年的使用情形。通常的文字史
+    由无名演化累积而成;此处呈现于我们面前的,却是一次意图性行动:一种为翻译而由一人设计的字母,
+    成为整个族群身份认同的标记,并在其创造者身后延续千年。格拉哥里字母在克罗地亚的长寿现象表明:
+    文字的存活并不依赖字形效率,而依赖共同体使其存活的意志——克罗地亚的教士与抄书人屡屡选择
+    这一「不便的」字母作为自身传统的印记,直至印刷机时代。</p>
+    <p class="fliesstext">由此直通当代:万国码(Unicode)自四点一版(二〇〇五年)起将格拉哥里区块
+    (<strong>U+2C00–U+2C5F</strong>)标准化,使此种文字重归全球信息基础设施;
+    Noto Sans Glagolitic 等字体使任何浏览器皆可显示之。死文字?恰恰相反:
+    数百年来,人们第一次又可以<strong>用</strong>格拉哥里字母写字——正如本页所示,
+    甚至可以用它发布网站。</p>
+  </div>
+
+  <!-- ============ VI · 何以为此 ============ -->
+  <p class="abschnitt">六 · Sajon Editions 何以为此</p>
+  <div class="sj-kasten tief">
+    <h2 class="gk">机器与文字交界处的实验</h2>
+    <p class="fliesstext">Sajon Editions 页面的格拉哥里文版本,诞生于一场关于机器翻译边界的讨论。
+    Sajon 伦理法典(第七支柱)断言:语言多样性不是装饰,而是高度文化赖以存续的条件;
+    在机器抹平语域与方言之处,人必须为言说方式保留位置。倘若将此论推至极处——
+    将一段活的语言文本交付机器执行一项对其而言最为「不便」的任务:
+    转写为一种既无语料、又无模型、亦无统计可言的字形,其结果为何?</p>
+    <p class="fliesstext">答案即在眼前:任何机器翻译系统面对此页,都必须先行裁决——
+    它所见者是遗忘的语言、密码,抑或艺术品。答案是三者皆是,而这正是要义所在。
+    本版本并不自居为教会斯拉夫语文献学:它是英语文本的音位转写,
+    其每一项决策(如英语 /w/ 以 <span class="glag">ⰲ</span>「vede」对译,
+    /θ/ 与 /ʃ/ 以 <span class="glag">ⱄⱎⰰ</span> 对译)皆已记录在案,
+    并秉持 Sajon Editions 诸系列所践行之开放科学精神,公开接受批评。</p>
+    <p class="hinweis-klein">来源声明:格拉哥里文版本由机器自英文文本以音位转写方式生成;
+    本档案由人与机器协作撰写;全部书目 DOI 已经 CrossRef 核验(2026-12-11)。</p>
+  </div>
+
+  <!-- ============ VII · 参考文献 ============ -->
+  <p class="abschnitt">七 · 参考文献与链接</p>
+  <div class="sj-kasten">
+    <p>期刊论文与专章(DOI 均经 CrossRef 核验,2026-12-11):</p>
+    <ul>
+      <li class="lit">Mathiesen, R. (2020). “The Characters (Χαρακτῆρες) of the Glagolitic Alphabet:
+        New Light on an Old Puzzle”(格拉哥里字母的「字符」:旧谜新解).
+        <em>Slavistica Vilnensis</em>, 65(2), 10–25.
+        DOI: <a href="https://doi.org/10.15388/slavviln.2020.65(2).44" target="_blank" rel="noopener">10.15388/slavviln.2020.65(2).44</a></li>
+      <li class="lit">Ilieva, T. (2026). “Once more on the Symbolic Meaning of the Glagolitic Alphabet”
+        (再论格拉哥里字母的象征意义). <em>DIPTYCH</em>, 1(2), 43–73.
+        DOI: <a href="https://doi.org/10.54664/uhtq2180" target="_blank" rel="noopener">10.54664/uhtq2180</a></li>
+      <li class="lit">Bonazza, S. (1984). “The Protestant Movement and the Question of the Glagolitic
+        Alphabet in the South Slavic Cultural Sphere”. <em>Slovene Studies Journal</em>, 6(1).
+        DOI: <a href="https://doi.org/10.7152/ssj.v6i1.3575" target="_blank" rel="noopener">10.7152/ssj.v6i1.3575</a></li>
+      <li class="lit">Sotiroff, G. (1970). “Glagolitic Script and Linear B”(格拉哥里文字与线形文字B).
+        <em>Canadian Slavonic Papers</em>, 12(3), 303–331.
+        DOI: <a href="https://doi.org/10.1080/00085006.1970.11091205" target="_blank" rel="noopener">10.1080/00085006.1970.11091205</a></li>
+      <li class="lit">Lunt, H. G. (2001). <em>Old Church Slavonic Grammar</em>(教会斯拉夫语语法,
+        第七版). Berlin: Mouton de Gruyter.
+        DOI: <a href="https://doi.org/10.1515/9783110876888" target="_blank" rel="noopener">10.1515/9783110876888</a>;
+        尤见 “The Old Church Slavonic Writing Systems” 章,
+        <a href="https://doi.org/10.1515/9783110876888.15" target="_blank" rel="noopener">10.1515/9783110876888.15</a></li>
+      <li class="lit">Džurova, A. (2007). <em>The History of Slavonic Cyrillic and Glagolitic Manuscripts</em>
+        (斯拉夫西里尔与格拉哥里写本史). Budapest: Central European University Press.
+        DOI: <a href="https://doi.org/10.1515/9786155211959-003" target="_blank" rel="noopener">10.1515/9786155211959-003</a></li>
+    </ul>
+    <p style="margin-top:1em">经典专著:</p>
+    <ul>
+      <li class="lit">特鲁别茨柯依, Н. С. (1968). <em>Altkirchenslawische Grammatik</em>
+        (古教会斯拉夫语语法,第二版). Graz: Akademische Druck- und Verlagsanstalt.</li>
+      <li class="lit">Vaillant, A. (1948). <em>Manuel du vieux slave</em>(古斯拉夫语手册).
+        Paris: Institut d’études slaves.</li>
+    </ul>
+    <p style="margin-top:1em">标准与技术文献:</p>
+    <ul>
+      <li class="lit">The Unicode Consortium. <em>The Unicode Standard</em>, “Glagolitic” 章
+        (U+2C00–U+2C5F 区块,四点一版,2005 年收录)——
+        <a href="https://unicode.org/charts/PDF/U2C00.pdf" target="_blank" rel="noopener">unicode.org/charts/PDF/U2C00.pdf</a></li>
+      <li class="lit">Noto Sans Glagolitic. Google Noto Fonts,SIL 开放字体许可证——
+        <a href="https://www.google.com/get/noto/help/glagolitic/" target="_blank" rel="noopener">google.com/get/noto</a></li>
+    </ul>
+    <p class="hinweis-klein">说明:书目条目按国际学术惯例保留原语言。</p>
+  </div>
+
+  <div class="sj-kasten blau" style="margin-top:26px">
+    <h3 class="gk">相关页面</h3>
+    <p class="fliesstext">
+      <a class="cta" href="../index.glagolitic.html">格拉哥里文实验版 <span class="glag">ⰳⰾⰰⰳⱁⰾⰻⱌⰰ</span></a>&nbsp;&nbsp;
+      <a class="cta" href="../index.en.html">英文版</a>&nbsp;&nbsp;
+      <a class="cta" href="../">德文主页</a>&nbsp;&nbsp;
+      <a class="cta" href="https://jonason92.github.io/foundational-ethics-sovereignty/">伦理法典 · 第七支柱</a>
+    </p>
+  </div>
+
+  <footer>
+    <div class="fuss">
+      <span>Sajon Editions · 百科编纂学 · 学术档案</span>
+      <span>Satz: Noto Serif SC &amp; Playfair Display · Vulkan: sajon-design v1.5 · 二〇二六年</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
