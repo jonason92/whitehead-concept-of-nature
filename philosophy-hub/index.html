@@ -81,6 +81,16 @@
   .dirlink .dircard .dlang a{display:inline;border:none;background:none;box-shadow:none;padding:0;
     color:#a13a1f;text-decoration:underline;font-size:.78rem}
   .dirlink .dircard .dlang a:hover{transform:none;box-shadow:none}
+  /* --- 紋章学 --- */
+  .herbox{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;
+    border:1.5px solid #c9b377;border-radius:12px;background:#fffcf1;padding:18px 20px;
+    box-shadow:5px 5px 0 rgba(150,120,60,.14);max-width:780px}
+  .herbox img{display:block;width:100%;height:auto;border-radius:6px}
+  .herbox p{margin:0 0 8px;font-size:.92rem}
+  .herbox .sig{display:block;font-size:1.6rem;letter-spacing:.35em;color:#5c4a1e;margin-bottom:6px}
+  .herbox .cap{font-size:.78rem;color:var(--brown);font-style:italic}
+  .herbox .baeru{color:#9a7418;font-size:1.1em;letter-spacing:.06em}
+  @media(max-width:560px){.herbox{grid-template-columns:1fr}}
 
   /* --- インフォグラフィック --- */
   .infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:26px 0}
@@ -189,6 +199,7 @@
   <a href="#e2">作業台</a>
   <a href="#e3">鏡</a>
   <a href="#erklaerung">不完全宣言</a>
+  <a href="#heraldik">紋章学</a>
   <a class="lang" href="commons.html" title="サジョン共有広場 — みんなの投稿">🕊 共有広場</a>
   <a class="lang" href="charta-de.html" title="旗は…もの珍しいが、じつはドイツ語版へ"><svg width="20" height="13" viewBox="0 0 40 26" aria-hidden="true" style="vertical-align:-1px;margin-right:5px;border:1px solid #ffd9c4"><rect width="40" height="26" fill="#f7f3ec"/><rect width="40" height="4" fill="#a3251c"/><rect y="22" width="40" height="4" fill="#a3251c"/><g stroke="#5c4a1e" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M9 21 L29 6"/><path d="M31 21 L11 6"/></g><path d="M25 4 L32 3 L31 10 Z" fill="#b8860b" stroke="#5c4a1e" stroke-width="1"/><path d="M15 4 L8 3 L9 10 Z" fill="#b8860b" stroke="#5c4a1e" stroke-width="1"/></svg>ドイツ語版</a>
 </nav>
@@ -302,6 +313,24 @@
         <span class="u">editions.sajon.net/index.glagolitic.html</span>
       </a>
     </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 紋章学 ==================== -->
+<section id="heraldik">
+  <h2 class="sec">紋章学 — Heraldik</h2>
+  <div class="secline"></div>
+  <div class="herbox">
+    <img src="heraldik/baaruu_wappen.svg" alt="べーるー（Bääru）の紋章 — 屋根の下に 熊・酉・金" loading="lazy">
+    <div>
+      <span class="sig">熊 · 酉 · 金</span>
+      <p>ページのすみにいる <span class="baeru">べーるー（Bääru）</span> は、ひとつだけ紋章をもっている。
+      屋根の下に <strong>熊</strong>（クマ）、<strong>酉</strong>（トリ）、<strong>金</strong>（キン）。
+      三字そのままでは辞書の言葉にならない——<em class="stern">作られた紋</em>である。</p>
+      <p class="cap">印（シール）には四字「舎熊酉金」を配し、これを「べーる」と読む。
+      紋章学はむずかしい。この紋は、屋根・熊・酒壺・金という四つの要素から組んだ
+      <em class="stern">創作漢字の紋</em>であって、それ以上のものではない。</p>
     </div>
   </div>
 </section>

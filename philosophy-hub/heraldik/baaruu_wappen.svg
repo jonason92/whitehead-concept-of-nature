@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <style>
+      .ink   { fill: #17110C; }
+      .jam   { font-family: "Noto Serif CJK JP", "Noto Serif CJK SC", serif; font-weight: 700; }
+      .roof  { fill: none; stroke: #17110C; stroke-linecap: round; stroke-linejoin: round; }
+      .cap   { font-family: "Noto Serif CJK JP", "Noto Serif CJK SC", serif; font-weight: 400; fill: #5A4A3A; }
+      .red   { fill: #B4362C; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1000" fill="#F6F1E7"/>
+
+  <!-- Kopfzeile -->
+  <text class="cap" x="60" y="70" font-size="30">べーる  ·  Bääru  ·  ein erfundenes Kanji-Wappen</text>
+
+  <!-- Panel A : das Bildzeichen (合字) -->
+  <!-- Dach der Scheune (屋根, wie der Kopf von 舎/倉) -->
+  <path class="roof" d="M 150 330 L 430 150 L 710 330" stroke-width="36"/>
+  <path class="roof" d="M 235 330 L 430 205 L 625 330" stroke-width="22"/>
+  <line class="roof" x1="200" y1="345" x2="660" y2="345" stroke-width="22"/>
+
+  <!-- Bär -->
+  <text class="jam ink" x="430" y="607" font-size="286" text-anchor="middle">熊</text>
+
+  <!-- Krug (Bar) und Gold (Geld) als Füsse -->
+  <text class="jam ink" x="270" y="880" font-size="230" text-anchor="middle">酉</text>
+  <text class="jam ink" x="590" y="880" font-size="230" text-anchor="middle">金</text>
+
+  <text class="cap" x="430" y="960" font-size="24" text-anchor="middle">A · 合字 — Dach, Bär, Krug, Gold</text>
+
+  <!-- Panel B : Siegel (印) -->
+  <rect class="red" x="920" y="240" width="460" height="460" rx="26" ry="26"/>
+  <rect x="936" y="256" width="428" height="428" rx="16" ry="16" fill="none" stroke="#F6F1E7" stroke-width="4" opacity="0.85"/>
+  <text class="jam" x="1257" y="434" font-size="186" text-anchor="middle" fill="#F6F1E7">舎</text>
+  <text class="jam" x="1257" y="648" font-size="186" text-anchor="middle" fill="#F6F1E7">熊</text>
+  <text class="jam" x="1043" y="434" font-size="186" text-anchor="middle" fill="#F6F1E7">酉</text>
+  <text class="jam" x="1043" y="648" font-size="186" text-anchor="middle" fill="#F6F1E7">金</text>
+  <text class="cap" x="1150" y="760" font-size="24" text-anchor="middle">B · 印 — Siegel: 舎熊酉金, gelesen べーる</text>
+
+</svg>
