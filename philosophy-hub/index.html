@@ -82,15 +82,17 @@
     color:#a13a1f;text-decoration:underline;font-size:.78rem}
   .dirlink .dircard .dlang a:hover{transform:none;box-shadow:none}
   /* --- 紋章学 --- */
-  .herbox{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;
-    border:1.5px solid #c9b377;border-radius:12px;background:#fffcf1;padding:18px 20px;
-    box-shadow:5px 5px 0 rgba(150,120,60,.14);max-width:780px}
-  .herbox img{display:block;width:100%;height:auto;border-radius:6px}
+  .hergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:24px 0 8px}
+  .herbox{border:1.5px solid #c9b377;border-radius:12px;background:#fffcf1;padding:18px 20px;
+    box-shadow:5px 5px 0 rgba(150,120,60,.14);margin:0}
+  .herbox img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 14px}
+  .herbox .sig{display:block;font-size:1.4rem;letter-spacing:.3em;color:#5c4a1e;margin-bottom:6px}
   .herbox p{margin:0 0 8px;font-size:.92rem}
-  .herbox .sig{display:block;font-size:1.6rem;letter-spacing:.35em;color:#5c4a1e;margin-bottom:6px}
   .herbox .cap{font-size:.78rem;color:var(--brown);font-style:italic}
   .herbox .baeru{color:#9a7418;font-size:1.1em;letter-spacing:.06em}
-  @media(max-width:560px){.herbox{grid-template-columns:1fr}}
+  .herpick{margin-top:26px}
+  .herpick h4{font-weight:normal;font-size:.86rem;letter-spacing:.1em;color:#8a7440;
+    border-bottom:1px dashed #d8c58a;padding-bottom:5px;margin-bottom:12px}
 
   /* --- インフォグラフィック --- */
   .infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:26px 0}
@@ -212,7 +214,8 @@
   <div class="secline"></div>
   <div class="dirbox">
     <h3>⟡ 連合の近くにある場所たち</h3>
-    <p class="lead">このページは哲学ハブ（Philosophy Hub）。下のリンクはすべて実際に公開されているサジョンの入口です。どうぞ、気軽に立ち寄ってください。</p>
+    <p class="lead">このページは哲学ハブ（Philosophy Hub）。下のリンクはすべて実際に公開されているサジョンの入口です。どうぞ、気軽に立ち寄ってください。<br>
+    なかでも <a href="#heraldik">紋章学（Heraldik）</a> の小節は、盾・旗・紋章という古い記号の世界への小さな跳躍板です。</p>
     <div class="dirlink">
       <h4 class="dgrp">◈ この哲学ハブから</h4>
       <div class="dircard voc">
@@ -230,6 +233,11 @@
         <span class="t">🛡 憲章・ドイツ語版</span>
         <small>このページのドイツ語版（Charta der Freien Verbund-Bibliotheken）</small>
         <span class="u">editions.sajon.net/philosophy-hub/charta-de.html</span>
+      </a>
+      <a class="vo" href="#heraldik">
+        <span class="t">🏵 紋章学 — 盾・旗・紋章の世界</span>
+        <small>シールド、旗、紋章、そして記号で由緒を示す古い技。べーるーの紋「熊・酉・金」。</small>
+        <span class="u">editions.sajon.net/philosophy-hub/index.html#heraldik</span>
       </a>
 
       <h4 class="dgrp">📚 エディションズ — 書物とアーカイブ</h4>
@@ -321,16 +329,64 @@
 <section id="heraldik">
   <h2 class="sec">紋章学 — Heraldik</h2>
   <div class="secline"></div>
-  <div class="herbox">
-    <img src="heraldik/baaruu_wappen.svg" alt="べーるー（Bääru）の紋章 — 屋根の下に 熊・酉・金" loading="lazy">
-    <div>
-      <span class="sig">熊 · 酉 · 金</span>
-      <p>ページのすみにいる <span class="baeru">べーるー（Bääru）</span> は、ひとつだけ紋章をもっている。
-      屋根の下に <strong>熊</strong>（クマ）、<strong>酉</strong>（トリ）、<strong>金</strong>（キン）。
-      三字そのままでは辞書の言葉にならない——<em class="stern">作られた紋</em>である。</p>
-      <p class="cap">印（シール）には四字「舎熊酉金」を配し、これを「べーる」と読む。
-      紋章学はむずかしい。この紋は、屋根・熊・酒壺・金という四つの要素から組んだ
-      <em class="stern">創作漢字の紋</em>であって、それ以上のものではない。</p>
+  <p>盾、旗、紋章。それは「自分のしるし」を掲げる、いちばん古い記号の技術です。
+  血筋や家や町が、言葉より先に紋で自己を名乗った。紋章学はその規則を扱う学問で、
+  じつはとても硬い、むずかしい分野です。それでも——ここでは、その硬さを畏れずに、
+  小さな入口をひとつひらきます。</p>
+
+  <div class="hergrid">
+
+    <figure class="herbox">
+      <img src="heraldik/baaruu_wappen.svg" alt="べーるー（Bääru）の紋章 — 屋根の下に 熊・酉・金" loading="lazy">
+      <figcaption>
+        <span class="sig">熊 · 酉 · 金</span>
+        <p>ページのすみにいる <span class="baeru">べーるー（Bääru）</span> の紋。
+        屋根の下に <strong>熊</strong>（クマ）、<strong>酉</strong>（トリ）、<strong>金</strong>（キン）。
+        印には四字「舎熊酉金」を配して「べーる」と読む。</p>
+        <p class="cap">屋根・熊・酒壺・金の四要素から組んだ創作漢字の紋。
+        紋章学の正式な文法からすれば、これは遊びに近い。</p>
+      </figcaption>
+    </figure>
+
+    <figure class="herbox">
+      <img src="heraldik/haessig_wappen.svg" alt="ヘッシヒ家の紋章 — 黒地に金の百合一、三" loading="lazy">
+      <figcaption>
+        <span class="sig">金の百合 · 黒地</span>
+        <p>ヨナスの家（Hässig）の紋。黒い盾に、金の<strong>ユリ</strong>（fleur-de-lis）を
+        大きいものをひとつ、小さいものをふたつ。紋章語で書くなら
+        <em class="stern">sable, trois fleurs de lys d'or</em>（黒地に金の百合三つ）。
+        ユリの紋はフランスの王家の紋として知られ、いまも世界中の旗と紋に生き残っている。</p>
+        <p class="cap">金の百合（or）を黒地（sable）に。単純で、少しだけ威圧的——
+        それがこの家の紋の、率直な印象である。名字の由来には暗い事情もまじる。
+        はじまりの記憶は、いつも晴れやかとはかぎらない。</p>
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="herpick">
+    <h4>シールド・旗・紋章の世界へ — 扉としてのリンク</h4>
+    <div class="dirlink">
+      <a href="https://ja.wikipedia.org/wiki/%E7%B4%8B%E7%AB%A0%E5%AD%A6" target="_blank" rel="noopener">
+        <span class="t">🌐 紋章学 — Wikipedia（日本語）</span>
+        <small>紋章学への入口。シールド、紋地、クレスト、ブラゾン。</small>
+        <span class="u">ja.wikipedia.org › 紋章学</span>
+      </a>
+      <a href="https://www.college-of-arms.gov.uk/" target="_blank" rel="noopener">
+        <span class="t">👑 College of Arms</span>
+        <small>イングランドの紋章院（1484年）。紋章の権威と記録。</small>
+        <span class="u">college-of-arms.gov.uk</span>
+      </a>
+      <a href="https://www.theheraldrysociety.com/" target="_blank" rel="noopener">
+        <span class="t">🛡 The Heraldry Society</span>
+        <small>紋章学の国際社会。学習・研究・出版物。</small>
+        <span class="u">theheraldrysociety.com</span>
+      </a>
+      <a href="https://de.wikipedia.org/wiki/Heraldik" target="_blank" rel="noopener">
+        <span class="t">🇩🇪 Heraldik — Wikipedia（ドイツ語）</span>
+        <small>ドイツ語圏の紋章学。厳密な用語と規約。</small>
+        <span class="u">de.wikipedia.org › Heraldik</span>
+      </a>
     </div>
   </div>
 </section>

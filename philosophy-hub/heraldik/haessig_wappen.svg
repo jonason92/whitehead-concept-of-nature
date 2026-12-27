@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="440" height="560" viewBox="0 0 220 280">
+  <defs>
+    <g id="lis">
+      <!-- fleur-de-lis, gold, centered on x=50, top at y=4 -->
+      <path d="M50 4 C 60 26, 62 48, 54 70 L 46 70 C 38 48, 40 26, 50 4 Z"/>
+      <path d="M46 68 C 36 50, 16 44, 10 58 C 6 68, 12 80, 26 82 C 20 74, 24 64, 46 68 Z"/>
+      <path d="M54 68 C 64 50, 84 44, 90 58 C 94 68, 88 80, 74 82 C 80 74, 76 64, 54 68 Z"/>
+      <rect x="22" y="78" width="56" height="12" rx="3"/>
+      <path d="M44 90 C 44 102, 36 108, 28 112 C 40 112, 48 106, 50 96 C 52 106, 60 112, 72 112 C 64 108, 56 102, 56 90 Z"/>
+    </g>
+    <clipPath id="sh">
+      <path d="M10 10 H210 V130 C210 200 160 240 110 258 C60 240 10 200 10 130 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- field: sable -->
+  <path d="M10 10 H210 V130 C210 200 160 240 110 258 C60 240 10 200 10 130 Z" fill="#17110C"/>
+  <!-- border: or -->
+  <path d="M10 10 H210 V130 C210 200 160 240 110 258 C60 240 10 200 10 130 Z"
+        fill="none" stroke="#C9A227" stroke-width="6"/>
+
+  <g fill="#D4A72C" clip-path="url(#sh)">
+    <use xlink:href="#lis" transform="translate(30,20) scale(0.55)"/>
+    <use xlink:href="#lis" transform="translate(135,20) scale(0.55)"/>
+    <use xlink:href="#lis" transform="translate(55,100) scale(1.10)"/>
+  </g>
+</svg>
