@@ -151,13 +151,8 @@
         </select>
       </div>
     </div>
-    <div class="actions" style="margin-top:12px">
-      <button class="btn" id="exportBtn" style="margin-top:0">書き出し (JSON)</button>
-      <label class="btn" style="margin-top:0;cursor:pointer">読み込み<input type="file" id="importFile" accept="application/json" class="hidden"></label>
-      <button class="btn" id="clearBtn" style="margin-top:0">自分の投稿を消す</button>
-    </div>
-    <p class="hint">この広場は「ローカル・ファースト」です。あなたの投稿はまずあなたのブラウザに保存され、
-    上のタブ「新しく投稿する」で書き、下の「広場へ公開」を押すと、承認後に誰でも読めるようになります。</p>
+    <p class="hint">投稿はブラウザに保存されません。上のタブ「新しく投稿する」で書き、「広場へ公開」を押すと送信され、
+    承認後に誰でも読めるようになります。</p>
   </div>
 
   <div class="feed" id="feed"></div>
@@ -213,7 +208,7 @@
     <div id="imageFields" class="hidden">
       <label for="pimg">スクリーンショット（PNG・JPG）</label>
       <input type="file" id="pimg" accept="image/*">
-      <p class="hint">その場で縮小して保存します（横幅 900px まで）。</p>
+      <p class="hint">画像はそのまま送信されます（3MB まで）。</p>
     </div>
 
     <div id="docFields" class="hidden">
@@ -221,7 +216,7 @@
       <input type="file" id="pdoc" accept=".pdf,.epub,.txt,.md,text/plain,application/pdf,application/epub+zip">
       <label for="pdocurl">または外部リンク（任意）</label>
       <input type="url" id="pdocurl" placeholder="https://…">
-      <p class="hint">添付は 1.8 MB までこの端末内に保存されます。それ以上は外部リンクを使ってください。</p>
+      <p class="hint">添付は 3MB まで送信できます。それ以上は外部リンクを使ってください。</p>
     </div>
 
     <div id="argFields" class="hidden">
@@ -232,7 +227,7 @@
     </div>
 
     <div class="actions" style="margin-top:16px">
-      <button class="btn dark" id="saveBtn">投稿を保存（この端末）</button>
+      <button class="btn dark" id="saveBtn">広場へ公開</button>
     </div>
     <p class="hint" id="composeMsg"></p>
   </div>
@@ -285,11 +280,9 @@
       <li><strong>電子文書・電子書籍</strong> — PDF、EPUB、テキスト、Markdown（1.8 MB まで、または外部リンク）。</li>
       <li><strong>議論の線</strong> — 前提と結論を分けて、美しい線として見せる。</li>
     </ul>
-    <p class="note"><strong>公開の仕組み：</strong>投稿はまずあなたのブラウザに保存されます（local-first）。
-    広場へ出したいときは「広場へ公開」を押してください。内容は sajon.shop のサーバーに送られ、
-    承認後に他の人にも見えるようになります。公開するかどうかはあなたが決めます。</p>
-    <p class="hint">このページは静的ファイル1枚です。サーバーやデータベースはありません。
-    下の「書き出し」を使えば投稿を JSON として保存でき、「読み込み」で別の端末に持っていけます。</p>
+    <p class="note"><strong>公開の仕組み：</strong>「広場へ公開」を押すと、内容が sajon.shop のサーバーに送られ、
+    承認後に他の人にも見えるようになります。ブラウザには何も保存されません。</p>
+    <p class="hint">このページは静的ファイル1枚です。サーバーやデータベースはありません。</p>
   </div>
 </section>
 
@@ -302,16 +295,10 @@
 
 <script>
 (function(){
-  const KEY = 'sajon-commons-v1';
+  const SC_API = 'https://sajon.shop/wp-json/sajon-commons/v1';
   const $ = id => document.getElementById(id);
 
-  // ---------- storage ----------
-  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
-  function save(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); return true; }catch(e){ return false; } }
-  let posts = load();
   let remotePosts = [];
-  let remoteLoaded = false;
-
 
   // ---------- tabs ----------
   const tabMap = {feed:'tab-feed', compose:'tab-compose', inquiry:'tab-inquiry', about:'tab-about'};
@@ -330,7 +317,8 @@
     const f = kindFields[$('pkind').value];
     if(f) $(f).classList.remove('hidden');
   };
-    // ---------- mini markdown ----------
+
+  // ---------- mini markdown ----------
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function md(s){
     let t = esc(s);
@@ -349,179 +337,58 @@
   function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
   function initialOf(u){ const h = hostOf(u); return (h[0]||'?').toUpperCase(); }
   const hue = h => { let x = 0; for(const c of h) x = (x*31 + c.charCodeAt(0)) % 360; return x; };
-  const fave = h => 'https://icons.duckduckgo.com/ip3/' + h + '.ico';
 
-  // ---------- render ----------
   function kindLabel(k){
     return {text:'テキスト', link:'リンク', image:'スクリーンショット', doc:'電子文書', md:'Markdown', arg:'議論の線'}[k] || k;
   }
+
+  // ---------- render ----------
   function render(){
     const q = $('q').value.trim().toLowerCase();
     const kf = $('kf').value;
     const feed = $('feed'); feed.innerHTML = '';
     let n = 0;
-    posts.slice().reverse().forEach(p => {
-      if(kf && p.kind !== kf) return;
-      if(q && !(p.text + ' ' + (p.name||'') + ' ' + (p.link||'') + ' ').toLowerCase().includes(q)) return;
+    remotePosts.forEach(r => {
+      if(kf && r.kind !== kf) return;
+      if(q && !((r.text||'') + ' ' + (r.name||'') + ' ' + (r.link||'')).toLowerCase().includes(q)) return;
       n++;
       const d = document.createElement('article'); d.className = 'post';
-      const dt = new Date(p.ts).toLocaleString('ja-JP');
-      let html = `<div class="head">
-        <span class="chip k">${kindLabel(p.kind)}</span>
-        <span class="chip">${esc(p.lang||'ja')}</span>
-        <span>${esc(p.name||'匿名')} · ${dt}</span></div>`;
-
-      if(p.text && p.kind !== 'arg'){
-        html += `<div class="body">${md(p.text)}</div>`;
+      const dt = new Date(r.date).toLocaleString('ja-JP');
+      let html = `<div class="head"><span class="chip k">${kindLabel(r.kind)}</span>
+        <span class="chip">${esc(r.lang||'ja')}</span>
+        <span>${esc(r.name||'匿名')} · ${dt}</span></div>`;
+      if(r.text && r.kind !== 'arg') html += `<div class="body">${md(r.text)}</div>`;
+      if(r.kind === 'link' && r.link){
+        const hh = hostOf(r.link);
+        html += `<a class="lp" href="${esc(r.link)}" target="_blank" rel="noopener">
+          <span class="thumb" style="background:hsl(${hue(hh)} 55% 55%)">${initialOf(r.link)}</span>
+          <span><span class="t">${esc(r.link_title||hh)}</span><span class="u">${esc(r.link)}</span>
+          ${r.link_desc ? `<span class="d">${esc(r.link_desc)}</span>` : ''}</span></a>`;
       }
-      if(p.kind === 'link' && p.link){
-        const h = hostOf(p.link);
-        html += `<a class="lp" href="${esc(p.link)}" target="_blank" rel="noopener">
-          <span class="thumb" style="background:hsl(${hue(h)} 55% 55%)">${initialOf(p.link)}</span>
-          <span><span class="t">${esc(p.linkTitle || h)}</span>
-          <span class="u">${esc(p.link)}</span>
-          ${p.linkDesc ? `<span class="d">${esc(p.linkDesc)}</span>` : ''}</span></a>`;
-      }
-      if(p.kind === 'image' && p.img){
-        html += `<img class="shot" src="${p.img}" alt="screenshot">`;
-      }
-      if(p.kind === 'doc' && p.docName){
-        html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#c9a24a">📄</span>
-          <span><span class="t">${esc(p.docName)}</span><span class="d">${esc(p.docType||'')}</span></span></div>`;
-        if(p.doc){
-          const link = document.createElement('a');
-          link.href = p.doc; link.download = p.docName; link.className = 'btn'; link.textContent = 'ダウンロード';
-          link.style.marginTop = '10px';
-          html += '<div id="dl-' + p.ts + '"></div>';
-        }
-        if(p.docUrl){ html += `<div class="u"><a href="${esc(p.docUrl)}" target="_blank" rel="noopener">${esc(p.docUrl)}</a></div>`; }
-      }
-      if(p.kind === 'arg'){
-        const steps = (p.argSteps||'').split('\n').filter(x=>x.trim());
+      if(r.kind === 'image' && r.file_url) html += `<img class="shot" src="${esc(r.file_url)}" alt="screenshot">`;
+      if(r.kind === 'doc' && r.file_url) html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#c9a24a">📄</span>
+        <span><span class="t">${esc(r.file_name||'document')}</span></span></div>`;
+      if(r.kind === 'arg'){
+        const steps = (r.arg_steps||'').split('\n').filter(x=>x.trim());
         html += '<div class="chain">';
         steps.forEach((s,i) => { html += `<div class="step"><b>前提 ${i+1}</b>${esc(s)}</div>${i<steps.length-1?'<div class="arrow">↓</div>':''}`; });
-        if(p.argConcl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a6024;display:block">結論</b>${esc(p.argConcl)}</div>`;
+        if(r.arg_concl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a6024;display:block">結論</b>${esc(r.arg_concl)}</div>`;
         html += '</div>';
       }
-      html += `<div class="actions">
-        <button data-copy="${p.ts}">本文をコピー</button>
-        <button data-pub="${p.ts}">広場へ公開</button>
-        <button data-del="${p.ts}">削除</button></div>`;
+      html += `<div class="actions"><a href="${esc(r.url)}" target="_blank" rel="noopener">sajon.shop で見る</a></div>`;
       d.innerHTML = html;
       feed.appendChild(d);
-      // doc download link
-      if(p.kind === 'doc' && p.doc){
-        const holder = d.querySelector('#dl-' + p.ts);
-        if(holder){ const a = document.createElement('a'); a.href=p.doc; a.download=p.docName; a.className='btn'; a.textContent='ダウンロード'; a.style.marginTop='10px'; holder.appendChild(a); }
-      }
     });
-
-    // ----- public feed from sajon.shop (approved posts) -----
-    if(remoteLoaded){
-      remotePosts.forEach(r => {
-        if(kf && r.kind !== kf) return;
-        if(q && !((r.text||'') + ' ' + (r.name||'') + ' ' + (r.link||'')).toLowerCase().includes(q)) return;
-        n++;
-        const d = document.createElement('article'); d.className = 'post';
-        const dt = new Date(r.date).toLocaleString('ja-JP');
-        let html = `<div class="head"><span class="chip k">${kindLabel(r.kind)}</span>
-          <span class="chip">${esc(r.lang||'ja')}</span>
-          <span class="chip">広場より</span>
-          <span>${esc(r.name||'匿名')} · ${dt}</span></div>`;
-        if(r.text && r.kind !== 'arg') html += `<div class="body">${md(r.text)}</div>`;
-        if(r.kind === 'link' && r.link){
-          const hh = hostOf(r.link);
-          html += `<a class="lp" href="${esc(r.link)}" target="_blank" rel="noopener">
-            <span class="thumb" style="background:hsl(${hue(hh)} 55% 55%)">${initialOf(r.link)}</span>
-            <span><span class="t">${esc(r.link_title||hh)}</span><span class="u">${esc(r.link)}</span></span></a>`;
-        }
-        if(r.kind === 'arg'){
-          const steps = (r.arg_steps||'').split('\n').filter(x=>x.trim());
-          html += '<div class="chain">';
-          steps.forEach((s,i) => { html += `<div class="step"><b>前提 ${i+1}</b>${esc(s)}</div>${i<steps.length-1?'<div class="arrow">↓</div>':''}`; });
-          if(r.arg_concl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a6024;display:block">結論</b>${esc(r.arg_concl)}</div>`;
-          html += '</div>';
-        }
-        if(r.file_url && r.kind === 'image') html += `<img class="shot" src="${esc(r.file_url)}" alt="screenshot">`;
-        if(r.file_url && r.kind === 'doc') html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#c9a24a">📄</span>
-            <span><span class="t">${esc(r.file_name||'document')}</span></span></div>`;
-        html += `<div class="actions"><a href="${esc(r.url)}" target="_blank" rel="noopener">sajon.shop で見る</a></div>`;
-        d.innerHTML = html;
-        feed.appendChild(d);
-      });
-    }
     $('emptyMsg').style.display = n ? 'none' : 'block';
   }
 
-  // ---------- resize image ----------
-  function resizeImage(file, cb){
-    const r = new FileReader();
-    r.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        const max = 900;
-        const s = Math.min(1, max / img.width);
-        const c = document.createElement('canvas');
-        c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        cb(c.toDataURL('image/jpeg', 0.72));
-      };
-      img.src = e.target.result;
-    };
-    r.readAsDataURL(file);
-  }
-
-  function readAsDataURL(file, cb){ const r = new FileReader(); r.onload = e => cb(e.target.result); r.readAsDataURL(file); }
-
-  // ---------- save ----------
-  $('saveBtn').onclick = () => {
-    const kind = $('pkind').value;
-    const p = { ts: Date.now(), kind, lang: $('plang').value, name: $('pname').value.trim(),
-                text: $('ptext').value.trim() };
-    const msg = $('composeMsg');
-    if(kind === 'link'){ p.link = $('plink').value.trim(); p.linkTitle = $('plinktitle').value.trim(); p.linkDesc = $('plinkdesc').value.trim();
-      if(!p.link){ msg.textContent = 'URL を入れてください。'; return; } }
-    if(kind === 'arg'){ p.argSteps = $('argSteps').value.trim(); p.argConcl = $('argConcl').value.trim();
-      if(!p.argSteps && !p.argConcl){ msg.textContent = '前提か結論を入れてください。'; return; } }
-    if(kind === 'doc'){ p.docUrl = $('pdocurl').value.trim(); }
-
-    const finish = () => {
-      posts.push(p);
-      if(!save(posts)){ alert('保存できませんでした（容量オーバーの可能性）。画像や添付を小さくしてください。'); posts.pop(); return; }
-      msg.textContent = '保存しました。上のタブ「投稿を読む」でどうぞ。';
-      $('ptext').value = ''; $('plink').value=''; $('plinktitle').value=''; $('plinkdesc').value='';
-      $('argSteps').value=''; $('argConcl').value='';
-      $('pimg').value=''; $('pdoc').value='';
-      render();
-    };
-
-    if(kind === 'image'){
-      const f = $('pimg').files[0];
-      if(!f){ msg.textContent = '画像を選んでください。'; return; }
-      resizeImage(f, dataUrl => { p.img = dataUrl; finish(); });
-      return;
-    }
-    if(kind === 'doc'){
-      const f = $('pdoc').files[0];
-      if(f){
-        if(f.size > 1.8*1024*1024){ msg.textContent = 'ファイルが大きすぎます（1.8MB まで）。外部リンクを使ってください。'; return; }
-        p.docName = f.name; p.docType = f.type || '';
-        readAsDataURL(f, dataUrl => { p.doc = dataUrl; finish(); });
-      } else { finish(); }
-      return;
-    }
-    finish();
-  };
-
-
-  // ---------- Sajon Commons API (sajon.shop) ----------
-  const SC_API = 'https://sajon.shop/wp-json/sajon-commons/v1';
-
+  // ---------- API ----------
   async function scSubmit(p){
     const body = {
       kind: p.kind, lang: p.lang || 'ja', name: p.name || '', text: p.text || '',
       link: p.link || '', link_title: p.linkTitle || '', link_desc: p.linkDesc || '',
-      arg_steps: p.argSteps || '', arg_concl: p.argConcl || ''
+      arg_steps: p.argSteps || '', arg_concl: p.argConcl || '',
+      doc_url: p.docUrl || ''
     };
     const r = await fetch(SC_API + '/submit', {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
@@ -539,74 +406,46 @@
     return await r.json();
   }
 
-  async function scLoadFeed(){
+  async function loadFeed(){
     try{
       const r = await fetch(SC_API + '/feed');
-      if(!r.ok) return [];
-      const d = await r.json();
-      return Array.isArray(d.items) ? d.items : [];
-    }catch(e){ return []; }
-  }
-
-  async function publishPost(p, btn){
-    const old = btn ? btn.textContent : '';
-    if(btn){ btn.textContent = '送信中…'; btn.disabled = true; }
-    try{
-      const res = await scSubmit(p);
-      if((p.kind === 'image' && p.img) || (p.kind === 'doc' && p.doc)){
-        try{
-          const blob = await (await fetch(p.img || p.doc)).blob();
-          await scUpload(res.id, blob, p.docName || 'screenshot.jpg');
-        }catch(e){ console.warn(e); }
-      }
-      p.published = res.id;
-      save(posts);
-      if(btn){ btn.textContent = '✓ ' + '広場へ公開'; btn.disabled = true; }
-      alert('送信しました。承認後に広場へ掲載されます。');
-    }catch(e){
-      console.warn(e);
-      alert('送信できませんでした（時間をおいてもう一度お試しください）。');
-      if(btn){ btn.textContent = old; btn.disabled = false; }
-    }
-  }
-
-  async function loadRemote(){
-    remotePosts = await scLoadFeed();
-    remoteLoaded = true;
+      if(r.ok){ const d = await r.json(); remotePosts = Array.isArray(d.items) ? d.items : []; }
+    }catch(e){ remotePosts = []; }
     render();
   }
 
-  // ---------- feed actions ----------
-  $('feed').addEventListener('click', e => {
-    const t = e.target;
-    if(t.dataset.copy){
-      const p = posts.find(x => x.ts == t.dataset.copy);
-      if(p){ navigator.clipboard.writeText(p.text || p.argConcl || p.link || ''); t.textContent = 'コピーしました'; setTimeout(()=>t.textContent='本文をコピー', 1500); }
-    }
-    if(t.dataset.pub){
-      const p = posts.find(x => x.ts == t.dataset.pub);
-      if(p) publishPost(p, t);
-    }
-    if(t.dataset.del){
-      if(confirm('この投稿をこの端末から消しますか？')){ posts = posts.filter(x => x.ts != t.dataset.del); save(posts); render(); }
-    }
-  });
+  // ---------- publish ----------
+  $('saveBtn').onclick = async () => {
+    const kind = $('pkind').value;
+    const p = { kind, lang: $('plang').value, name: $('pname').value.trim(), text: $('ptext').value.trim() };
+    const msg = $('composeMsg');
+    if(kind === 'link'){ p.link = $('plink').value.trim(); p.linkTitle = $('plinktitle').value.trim(); p.linkDesc = $('plinkdesc').value.trim();
+      if(!p.link){ msg.textContent = 'URL を入れてください。'; return; } }
+    if(kind === 'arg'){ p.argSteps = $('argSteps').value.trim(); p.argConcl = $('argConcl').value.trim();
+      if(!p.argSteps && !p.argConcl){ msg.textContent = '前提か結論を入れてください。'; return; } }
+    if(kind === 'doc'){ p.docUrl = $('pdocurl').value.trim(); }
 
-  // ---------- export / import / clear ----------
-  $('exportBtn').onclick = () => {
-    const blob = new Blob([JSON.stringify(posts, null, 2)], {type:'application/json'});
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'sajon-commons-export.json'; a.click();
+    const file = (kind === 'image' && $('pimg').files[0]) || (kind === 'doc' && $('pdoc').files[0]) || null;
+    if(file && file.size > 3*1024*1024){ msg.textContent = 'ファイルが大きすぎます（3MB まで）。外部リンクを使ってください。'; return; }
+    if(kind === 'image' && !file){ msg.textContent = '画像を選んでください。'; return; }
+
+    const btn = $('saveBtn');
+    btn.disabled = true; btn.textContent = '送信中…';
+    try{
+      const res = await scSubmit(p);
+      if(file){ await scUpload(res.id, file, file.name); }
+      msg.textContent = '送信しました。承認後に広場へ掲載されます。';
+      $('ptext').value = ''; $('plink').value=''; $('plinktitle').value=''; $('plinkdesc').value='';
+      $('argSteps').value=''; $('argConcl').value=''; $('pdocurl').value='';
+      $('pimg').value=''; $('pdoc').value='';
+      await loadFeed();
+      document.querySelector('#tabs button[data-tab="feed"]').click();
+    }catch(e){
+      console.warn(e);
+      msg.textContent = '送信できませんでした（時間をおいてもう一度お試しください）。';
+    }
+    btn.disabled = false; btn.textContent = '広場へ公開';
   };
-  $('importFile').onchange = e => {
-    const f = e.target.files[0]; if(!f) return;
-    const r = new FileReader();
-    r.onload = ev => {
-      try { const arr = JSON.parse(ev.target.result); if(Array.isArray(arr)){ posts = posts.concat(arr); save(posts); render(); } } catch(err){ alert('読み込めませんでした'); }
-    };
-    r.readAsText(f);
-  };
-  $('clearBtn').onclick = () => { if(confirm('この端末の投稿をすべて消します。よろしいですか？')){ posts = []; save(posts); render(); } };
 
   // ---------- inquiry ----------
   $('iqSend').onclick = () => {
@@ -619,12 +458,12 @@
     $('iqMsg').textContent = 'メールソフトが開きます。内容は公開されません。';
   };
 
-  // ---------- filter events ----------
+  // ---------- filter ----------
   $('q').oninput = render;
   $('kf').onchange = render;
 
   render();
-  loadRemote();
+  loadFeed();
 })();
 </script>
 </body>

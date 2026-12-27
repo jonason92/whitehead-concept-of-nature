@@ -151,13 +151,8 @@
         </select>
       </div>
     </div>
-    <div class="actions" style="margin-top:12px">
-      <button class="btn" id="exportBtn" style="margin-top:0">Esporta (JSON)</button>
-      <label class="btn" style="margin-top:0;cursor:pointer">Importa<input type="file" id="importFile" accept="application/json" class="hidden"></label>
-      <button class="btn" id="clearBtn" style="margin-top:0">Elimina i miei post</button>
-    </div>
-    <p class="hint">Questa piazza è local-first: i tuoi post restano prima nel browser.
-    Scrivi un post nella scheda qui sopra, poi premi «Pubblica nella piazza»: dopo la moderazione diventa leggibile a tutti.</p>
+    <p class="hint">I post non vengono salvati nel browser. Scrivi un post nella scheda qui sopra e premi
+    «Pubblica nella piazza»: viene inviato e diventa leggibile a tutti dopo la moderazione.</p>
   </div>
 
   <div class="feed" id="feed"></div>
@@ -213,7 +208,7 @@
     <div id="imageFields" class="hidden">
       <label for="pimg">Screenshot (PNG · JPG)</label>
       <input type="file" id="pimg" accept="image/*">
-      <p class="hint">Ridimensionato e salvato sul posto (larghezza max 900 px).</p>
+      <p class="hint">L’immagine viene inviata così com’è (fino a 3 MB).</p>
     </div>
 
     <div id="docFields" class="hidden">
@@ -221,7 +216,7 @@
       <input type="file" id="pdoc" accept=".pdf,.epub,.txt,.md,text/plain,application/pdf,application/epub+zip">
       <label for="pdocurl">oppure un link esterno (facoltativo)</label>
       <input type="url" id="pdocurl" placeholder="https://…">
-      <p class="hint">Gli allegati fino a 1,8 MB restano su questo dispositivo. Per file più grandi usa un link esterno.</p>
+      <p class="hint">Gli allegati fino a 3 MB possono essere inviati. Per file più grandi usa un link esterno.</p>
     </div>
 
     <div id="argFields" class="hidden">
@@ -232,7 +227,7 @@
     </div>
 
     <div class="actions" style="margin-top:16px">
-      <button class="btn dark" id="saveBtn">Salva il post (questo dispositivo)</button>
+      <button class="btn dark" id="saveBtn">Pubblica nella piazza</button>
     </div>
     <p class="hint" id="composeMsg"></p>
   </div>
@@ -285,11 +280,9 @@
       <li><strong>Documento · e-book</strong> — PDF, EPUB, testo, Markdown (fino a 1,8 MB, o link esterno).</li>
       <li><strong>Linea argomentativa</strong> — premesse e conclusione, mostrate come una linea chiara.</li>
     </ul>
-    <p class="note"><strong>Come funziona la pubblicazione:</strong> i post restano prima nel tuo browser (local-first).
-    Per mostrarli, premi «Pubblica nella piazza»: il contenuto va al server sajon.shop
-    e diventa visibile agli altri dopo la moderazione. Quindi decidi tu se qualcosa è pubblico.</p>
-    <p class="hint">Questa pagina è un unico file statico. Nessun server, nessun database.
-    Con «Esporta» salvi i post in JSON, con «Importa» li porti su un altro dispositivo.</p>
+    <p class="note"><strong>Come funziona la pubblicazione:</strong> premi «Pubblica nella piazza» e il contenuto va al
+    server sajon.shop; dopo la moderazione diventa visibile agli altri. Nel browser non viene salvato nulla.</p>
+    <p class="hint">Questa pagina è un unico file statico. Nessun server, nessun database.</p>
   </div>
 </section>
 
@@ -302,16 +295,10 @@
 
 <script>
 (function(){
-  const KEY = 'sajon-commons-v1';
+  const SC_API = 'https://sajon.shop/wp-json/sajon-commons/v1';
   const $ = id => document.getElementById(id);
 
-  // ---------- storage ----------
-  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
-  function save(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); return true; }catch(e){ return false; } }
-  let posts = load();
   let remotePosts = [];
-  let remoteLoaded = false;
-
 
   // ---------- tabs ----------
   const tabMap = {feed:'tab-feed', compose:'tab-compose', inquiry:'tab-inquiry', about:'tab-about'};
@@ -330,7 +317,8 @@
     const f = kindFields[$('pkind').value];
     if(f) $(f).classList.remove('hidden');
   };
-    // ---------- mini markdown ----------
+
+  // ---------- mini markdown ----------
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function md(s){
     let t = esc(s);
@@ -349,179 +337,58 @@
   function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
   function initialOf(u){ const h = hostOf(u); return (h[0]||'?').toUpperCase(); }
   const hue = h => { let x = 0; for(const c of h) x = (x*31 + c.charCodeAt(0)) % 360; return x; };
-  const fave = h => 'https://icons.duckduckgo.com/ip3/' + h + '.ico';
 
-  // ---------- render ----------
   function kindLabel(k){
     return {text:'Testo', link:'Link', image:'Screenshot', doc:'Documento', md:'Markdown', arg:'Linea argomentativa'}[k] || k;
   }
+
+  // ---------- render ----------
   function render(){
     const q = $('q').value.trim().toLowerCase();
     const kf = $('kf').value;
     const feed = $('feed'); feed.innerHTML = '';
     let n = 0;
-    posts.slice().reverse().forEach(p => {
-      if(kf && p.kind !== kf) return;
-      if(q && !(p.text + ' ' + (p.name||'') + ' ' + (p.link||'') + ' ').toLowerCase().includes(q)) return;
+    remotePosts.forEach(r => {
+      if(kf && r.kind !== kf) return;
+      if(q && !((r.text||'') + ' ' + (r.name||'') + ' ' + (r.link||'')).toLowerCase().includes(q)) return;
       n++;
       const d = document.createElement('article'); d.className = 'post';
-      const dt = new Date(p.ts).toLocaleString('it-IT');
-      let html = `<div class="head">
-        <span class="chip k">${kindLabel(p.kind)}</span>
-        <span class="chip">${esc(p.lang||'ja')}</span>
-        <span>${esc(p.name||'anonimo')} · ${dt}</span></div>`;
-
-      if(p.text && p.kind !== 'arg'){
-        html += `<div class="body">${md(p.text)}</div>`;
+      const dt = new Date(r.date).toLocaleString('it-IT');
+      let html = `<div class="head"><span class="chip k">${kindLabel(r.kind)}</span>
+        <span class="chip">${esc(r.lang||'ja')}</span>
+        <span>${esc(r.name||'anonimo')} · ${dt}</span></div>`;
+      if(r.text && r.kind !== 'arg') html += `<div class="body">${md(r.text)}</div>`;
+      if(r.kind === 'link' && r.link){
+        const hh = hostOf(r.link);
+        html += `<a class="lp" href="${esc(r.link)}" target="_blank" rel="noopener">
+          <span class="thumb" style="background:hsl(${hue(hh)} 55% 55%)">${initialOf(r.link)}</span>
+          <span><span class="t">${esc(r.link_title||hh)}</span><span class="u">${esc(r.link)}</span>
+          ${r.link_desc ? `<span class="d">${esc(r.link_desc)}</span>` : ''}</span></a>`;
       }
-      if(p.kind === 'link' && p.link){
-        const h = hostOf(p.link);
-        html += `<a class="lp" href="${esc(p.link)}" target="_blank" rel="noopener">
-          <span class="thumb" style="background:hsl(${hue(h)} 55% 55%)">${initialOf(p.link)}</span>
-          <span><span class="t">${esc(p.linkTitle || h)}</span>
-          <span class="u">${esc(p.link)}</span>
-          ${p.linkDesc ? `<span class="d">${esc(p.linkDesc)}</span>` : ''}</span></a>`;
-      }
-      if(p.kind === 'image' && p.img){
-        html += `<img class="shot" src="${p.img}" alt="screenshot">`;
-      }
-      if(p.kind === 'doc' && p.docName){
-        html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#c9a24a">📄</span>
-          <span><span class="t">${esc(p.docName)}</span><span class="d">${esc(p.docType||'')}</span></span></div>`;
-        if(p.doc){
-          const link = document.createElement('a');
-          link.href = p.doc; link.download = p.docName; link.className = 'btn'; link.textContent = 'Scarica';
-          link.style.marginTop = '10px';
-          html += '<div id="dl-' + p.ts + '"></div>';
-        }
-        if(p.docUrl){ html += `<div class="u"><a href="${esc(p.docUrl)}" target="_blank" rel="noopener">${esc(p.docUrl)}</a></div>`; }
-      }
-      if(p.kind === 'arg'){
-        const steps = (p.argSteps||'').split('\n').filter(x=>x.trim());
+      if(r.kind === 'image' && r.file_url) html += `<img class="shot" src="${esc(r.file_url)}" alt="screenshot">`;
+      if(r.kind === 'doc' && r.file_url) html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#c9a24a">📄</span>
+        <span><span class="t">${esc(r.file_name||'document')}</span></span></div>`;
+      if(r.kind === 'arg'){
+        const steps = (r.arg_steps||'').split('\n').filter(x=>x.trim());
         html += '<div class="chain">';
         steps.forEach((s,i) => { html += `<div class="step"><b>Premessa ${i+1}</b>${esc(s)}</div>${i<steps.length-1?'<div class="arrow">↓</div>':''}`; });
-        if(p.argConcl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a5e2a;display:block">Conclusione</b>${esc(p.argConcl)}</div>`;
+        if(r.arg_concl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a6024;display:block">Conclusione</b>${esc(r.arg_concl)}</div>`;
         html += '</div>';
       }
-      html += `<div class="actions">
-        <button data-copy="${p.ts}">Copia il testo</button>
-        <button data-pub="${p.ts}">Pubblica nella piazza</button>
-        <button data-del="${p.ts}">Elimina</button></div>`;
+      html += `<div class="actions"><a href="${esc(r.url)}" target="_blank" rel="noopener">vedi su sajon.shop</a></div>`;
       d.innerHTML = html;
       feed.appendChild(d);
-      // doc download link
-      if(p.kind === 'doc' && p.doc){
-        const holder = d.querySelector('#dl-' + p.ts);
-        if(holder){ const a = document.createElement('a'); a.href=p.doc; a.download=p.docName; a.className='btn'; a.textContent='Scarica'; a.style.marginTop='10px'; holder.appendChild(a); }
-      }
     });
-
-    // ----- public feed from sajon.shop (approved posts) -----
-    if(remoteLoaded){
-      remotePosts.forEach(r => {
-        if(kf && r.kind !== kf) return;
-        if(q && !((r.text||'') + ' ' + (r.name||'') + ' ' + (r.link||'')).toLowerCase().includes(q)) return;
-        n++;
-        const d = document.createElement('article'); d.className = 'post';
-        const dt = new Date(r.date).toLocaleString('ja-JP');
-        let html = `<div class="head"><span class="chip k">${kindLabel(r.kind)}</span>
-          <span class="chip">${esc(r.lang||'ja')}</span>
-          <span class="chip">dalla piazza</span>
-          <span>${esc(r.name||'匿名')} · ${dt}</span></div>`;
-        if(r.text && r.kind !== 'arg') html += `<div class="body">${md(r.text)}</div>`;
-        if(r.kind === 'link' && r.link){
-          const hh = hostOf(r.link);
-          html += `<a class="lp" href="${esc(r.link)}" target="_blank" rel="noopener">
-            <span class="thumb" style="background:hsl(${hue(hh)} 55% 55%)">${initialOf(r.link)}</span>
-            <span><span class="t">${esc(r.link_title||hh)}</span><span class="u">${esc(r.link)}</span></span></a>`;
-        }
-        if(r.kind === 'arg'){
-          const steps = (r.arg_steps||'').split('\n').filter(x=>x.trim());
-          html += '<div class="chain">';
-          steps.forEach((s,i) => { html += `<div class="step"><b>前提 ${i+1}</b>${esc(s)}</div>${i<steps.length-1?'<div class="arrow">↓</div>':''}`; });
-          if(r.arg_concl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a6024;display:block">結論</b>${esc(r.arg_concl)}</div>`;
-          html += '</div>';
-        }
-        if(r.file_url && r.kind === 'image') html += `<img class="shot" src="${esc(r.file_url)}" alt="screenshot">`;
-        if(r.file_url && r.kind === 'doc') html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#c9a24a">📄</span>
-            <span><span class="t">${esc(r.file_name||'document')}</span></span></div>`;
-        html += `<div class="actions"><a href="${esc(r.url)}" target="_blank" rel="noopener">vedi su sajon.shop</a></div>`;
-        d.innerHTML = html;
-        feed.appendChild(d);
-      });
-    }
     $('emptyMsg').style.display = n ? 'none' : 'block';
   }
 
-  // ---------- resize image ----------
-  function resizeImage(file, cb){
-    const r = new FileReader();
-    r.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        const max = 900;
-        const s = Math.min(1, max / img.width);
-        const c = document.createElement('canvas');
-        c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        cb(c.toDataURL('image/jpeg', 0.72));
-      };
-      img.src = e.target.result;
-    };
-    r.readAsDataURL(file);
-  }
-
-  function readAsDataURL(file, cb){ const r = new FileReader(); r.onload = e => cb(e.target.result); r.readAsDataURL(file); }
-
-  // ---------- save ----------
-  $('saveBtn').onclick = () => {
-    const kind = $('pkind').value;
-    const p = { ts: Date.now(), kind, lang: $('plang').value, name: $('pname').value.trim(),
-                text: $('ptext').value.trim() };
-    const msg = $('composeMsg');
-    if(kind === 'link'){ p.link = $('plink').value.trim(); p.linkTitle = $('plinktitle').value.trim(); p.linkDesc = $('plinkdesc').value.trim();
-      if(!p.link){ msg.textContent = 'Inserisci un URL.'; return; } }
-    if(kind === 'arg'){ p.argSteps = $('argSteps').value.trim(); p.argConcl = $('argConcl').value.trim();
-      if(!p.argSteps && !p.argConcl){ msg.textContent = 'Inserisci una premessa o una conclusione.'; return; } }
-    if(kind === 'doc'){ p.docUrl = $('pdocurl').value.trim(); }
-
-    const finish = () => {
-      posts.push(p);
-      if(!save(posts)){ alert('Salvataggio non riuscito (spazio forse esaurito). Usa immagini o allegati più piccoli.'); posts.pop(); return; }
-      msg.textContent = 'Salvato. Vedi la scheda «Leggi i post».';
-      $('ptext').value = ''; $('plink').value=''; $('plinktitle').value=''; $('plinkdesc').value='';
-      $('argSteps').value=''; $('argConcl').value='';
-      $('pimg').value=''; $('pdoc').value='';
-      render();
-    };
-
-    if(kind === 'image'){
-      const f = $('pimg').files[0];
-      if(!f){ msg.textContent = "Scegli un'immagine."; return; }
-      resizeImage(f, dataUrl => { p.img = dataUrl; finish(); });
-      return;
-    }
-    if(kind === 'doc'){
-      const f = $('pdoc').files[0];
-      if(f){
-        if(f.size > 1.8*1024*1024){ msg.textContent = 'File troppo grande (max 1,8 MB). Usa un link esterno.'; return; }
-        p.docName = f.name; p.docType = f.type || '';
-        readAsDataURL(f, dataUrl => { p.doc = dataUrl; finish(); });
-      } else { finish(); }
-      return;
-    }
-    finish();
-  };
-
-
-  // ---------- Sajon Commons API (sajon.shop) ----------
-  const SC_API = 'https://sajon.shop/wp-json/sajon-commons/v1';
-
+  // ---------- API ----------
   async function scSubmit(p){
     const body = {
       kind: p.kind, lang: p.lang || 'ja', name: p.name || '', text: p.text || '',
       link: p.link || '', link_title: p.linkTitle || '', link_desc: p.linkDesc || '',
-      arg_steps: p.argSteps || '', arg_concl: p.argConcl || ''
+      arg_steps: p.argSteps || '', arg_concl: p.argConcl || '',
+      doc_url: p.docUrl || ''
     };
     const r = await fetch(SC_API + '/submit', {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
@@ -539,74 +406,46 @@
     return await r.json();
   }
 
-  async function scLoadFeed(){
+  async function loadFeed(){
     try{
       const r = await fetch(SC_API + '/feed');
-      if(!r.ok) return [];
-      const d = await r.json();
-      return Array.isArray(d.items) ? d.items : [];
-    }catch(e){ return []; }
-  }
-
-  async function publishPost(p, btn){
-    const old = btn ? btn.textContent : '';
-    if(btn){ btn.textContent = 'Invio…'; btn.disabled = true; }
-    try{
-      const res = await scSubmit(p);
-      if((p.kind === 'image' && p.img) || (p.kind === 'doc' && p.doc)){
-        try{
-          const blob = await (await fetch(p.img || p.doc)).blob();
-          await scUpload(res.id, blob, p.docName || 'screenshot.jpg');
-        }catch(e){ console.warn(e); }
-      }
-      p.published = res.id;
-      save(posts);
-      if(btn){ btn.textContent = '✓ ' + 'Pubblica nella piazza'; btn.disabled = true; }
-      alert('Inviato. Apparirà dopo la moderazione.');
-    }catch(e){
-      console.warn(e);
-      alert('Invio non riuscito (riprova più tardi).');
-      if(btn){ btn.textContent = old; btn.disabled = false; }
-    }
-  }
-
-  async function loadRemote(){
-    remotePosts = await scLoadFeed();
-    remoteLoaded = true;
+      if(r.ok){ const d = await r.json(); remotePosts = Array.isArray(d.items) ? d.items : []; }
+    }catch(e){ remotePosts = []; }
     render();
   }
 
-  // ---------- feed actions ----------
-  $('feed').addEventListener('click', e => {
-    const t = e.target;
-    if(t.dataset.copy){
-      const p = posts.find(x => x.ts == t.dataset.copy);
-      if(p){ navigator.clipboard.writeText(p.text || p.argConcl || p.link || ''); t.textContent = 'Copiato'; setTimeout(()=>t.textContent='Copia il testo', 1500); }
-    }
-    if(t.dataset.pub){
-      const p = posts.find(x => x.ts == t.dataset.pub);
-      if(p) publishPost(p, t);
-    }
-    if(t.dataset.del){
-      if(confirm('Eliminare questo post da questo dispositivo?')){ posts = posts.filter(x => x.ts != t.dataset.del); save(posts); render(); }
-    }
-  });
+  // ---------- publish ----------
+  $('saveBtn').onclick = async () => {
+    const kind = $('pkind').value;
+    const p = { kind, lang: $('plang').value, name: $('pname').value.trim(), text: $('ptext').value.trim() };
+    const msg = $('composeMsg');
+    if(kind === 'link'){ p.link = $('plink').value.trim(); p.linkTitle = $('plinktitle').value.trim(); p.linkDesc = $('plinkdesc').value.trim();
+      if(!p.link){ msg.textContent = 'Inserisci un URL.'; return; } }
+    if(kind === 'arg'){ p.argSteps = $('argSteps').value.trim(); p.argConcl = $('argConcl').value.trim();
+      if(!p.argSteps && !p.argConcl){ msg.textContent = 'Inserisci una premessa o una conclusione.'; return; } }
+    if(kind === 'doc'){ p.docUrl = $('pdocurl').value.trim(); }
 
-  // ---------- export / import / clear ----------
-  $('exportBtn').onclick = () => {
-    const blob = new Blob([JSON.stringify(posts, null, 2)], {type:'application/json'});
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'sajon-commons-export.json'; a.click();
+    const file = (kind === 'image' && $('pimg').files[0]) || (kind === 'doc' && $('pdoc').files[0]) || null;
+    if(file && file.size > 3*1024*1024){ msg.textContent = 'File troppo grande (max 3 MB). Usa un link esterno.'; return; }
+    if(kind === 'image' && !file){ msg.textContent = "Scegli un’immagine."; return; }
+
+    const btn = $('saveBtn');
+    btn.disabled = true; btn.textContent = 'Invio…';
+    try{
+      const res = await scSubmit(p);
+      if(file){ await scUpload(res.id, file, file.name); }
+      msg.textContent = 'Inviato. Apparirà dopo la moderazione.';
+      $('ptext').value = ''; $('plink').value=''; $('plinktitle').value=''; $('plinkdesc').value='';
+      $('argSteps').value=''; $('argConcl').value=''; $('pdocurl').value='';
+      $('pimg').value=''; $('pdoc').value='';
+      await loadFeed();
+      document.querySelector('#tabs button[data-tab="feed"]').click();
+    }catch(e){
+      console.warn(e);
+      msg.textContent = 'Invio non riuscito (riprova più tardi).';
+    }
+    btn.disabled = false; btn.textContent = 'Pubblica nella piazza';
   };
-  $('importFile').onchange = e => {
-    const f = e.target.files[0]; if(!f) return;
-    const r = new FileReader();
-    r.onload = ev => {
-      try { const arr = JSON.parse(ev.target.result); if(Array.isArray(arr)){ posts = posts.concat(arr); save(posts); render(); } } catch(err){ alert('Importazione non riuscita'); }
-    };
-    r.readAsText(f);
-  };
-  $('clearBtn').onclick = () => { if(confirm('Eliminare tutti i post su questo dispositivo. Sicuro?')){ posts = []; save(posts); render(); } };
 
   // ---------- inquiry ----------
   $('iqSend').onclick = () => {
@@ -614,17 +453,17 @@
     const type = $('iqType').value, text = $('iqText').value.trim();
     if(!text){ $('iqMsg').textContent = 'Scrivi qualcosa.'; return; }
     const subj = `[Sajon Commons] ${type} — ${name || 'richiesta'}`;
-    const body = `Tipo: ${type}\nNome: ${name}\nRispondi a: ${mail}\n\n${text}\n\n— inviata: ${new Date().toLocaleString('it-IT')}`;
+    const body = `Tipo: ${type}\nNome: ${name}\nRispondi a: ${mail}\n\n${text}\n\n— inviato: ${new Date().toLocaleString('it-IT')}`;
     window.location.href = `mailto:jonason@protonmail.ch?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
     $('iqMsg').textContent = 'Si aprirà il programma di posta. La richiesta non viene pubblicata.';
   };
 
-  // ---------- filter events ----------
+  // ---------- filter ----------
   $('q').oninput = render;
   $('kf').onchange = render;
 
   render();
-  loadRemote();
+  loadFeed();
 })();
 </script>
 </body>

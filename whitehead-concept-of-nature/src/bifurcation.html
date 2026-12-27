@@ -140,9 +140,10 @@ v2a:"Die Substrat-Gewohnheit: unter dem Gegebenen nach seiner Substanz suchen.",
 v2b2:"Die Geschichte: Erde, Wasser, Luft, Feuer, Materie, Äther — eine kontinuierliche Tradition.",
 v2c:"Die Diagnose: der falsche Weg liegt darin, Raum und Zeit als äußere Existenzbedingungen zu behandeln."}};
 
+function langFromQuery(){try{const m=new URLSearchParams(location.search).get('lang');return (m==='en'||m==='de')?m:''}catch(e){return ''}}
 function setLang(l){document.documentElement.lang=l;
 document.querySelectorAll('[data-i18n]').forEach(el=>{if(I18N[l][el.dataset.i18n])el.textContent=I18N[l][el.dataset.i18n]});
-localStorage.setItem('wcn-lang',l);}
+}
 
 // Drag & Drop
 document.querySelectorAll('.card').forEach(c=>{
@@ -178,7 +179,7 @@ document.getElementById('mclose').onclick=()=>modal.style.display='none';
 modal.onclick=e=>{if(e.target===modal)modal.style.display='none'};
 
 // init language
-let l=localStorage.getItem('wcn-lang')||'en';setLang(l);
+let l=langFromQuery()||'en';setLang(l);
 </script>
 </body>
 </html>

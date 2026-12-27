@@ -87,13 +87,14 @@ m3t:"III · Extensive Abstraction",m3m:"der Zoom vom Ereignis zum Punkt, Greek-P
 m4t:"IV · Kongruenz",m4m:"Poincaré vs. Russell, Axiome — BEREIT",
 m5t:"V · Objekt-Ingression",m5m:"der blaue Mantel: Rollen, Ingression, Spiegeltest — BEREIT",
 foot:"Open-Science-Edition · ",rt:"VI · Korpus-Lesemodus",rm:"alle neun Kapitel, 464 Absätze, pid-adressierbar — BEREIT",gt:"VII · Konzeptgraph",gm:"58 Records, 55 Knoten, dokumentierte Kanten — BEREIT"}};
+function langFromQuery(){try{const m=new URLSearchParams(location.search).get('lang');return (m==='en'||m==='de')?m:''}catch(e){return ''}}
 function setLang(l){document.documentElement.lang=l;
 document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=I18N[l][el.dataset.i18n]});
 document.querySelectorAll('.langtoggle button').forEach(b=>b.classList.toggle('active',b.id==='btn-'+l));
-localStorage.setItem('wcn-lang',l);}
+}
 document.getElementById('btn-en').onclick=()=>setLang('en');
 document.getElementById('btn-de').onclick=()=>setLang('de');
-setLang(localStorage.getItem('wcn-lang')||'en');
+setLang(langFromQuery()||'en');
 </script>
 </body>
 </html>

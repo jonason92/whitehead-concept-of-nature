@@ -86,10 +86,11 @@ a2t:"Positionsaxiom",a2x:"Raeumliche Relationen haengen von der relativen Lage i
 a3t:"Abstandsaxiom",a3x:"Kongruente Segmente bewahren gleiche quantitative Ausdruecke, wohin auch immer sie im selben System transportiert werden.",
 pnt:"Der konventionalistische Kontrapunkt",
 pnx:"Fuer Poincare ist die Metrik nicht von der Natur vorgeschrieben: eine andere Kongruenz-Konvention ergaebe eine ebenfalls brauchbare Physik. Whitehead lehnt reinen Konventionalismus ab — Homogenitaet ist eine Tatsache des extensiven Kontinuums —, behaelt Poincares Warnung aber als stehende Herausforderung."}};
+function langFromQuery(){try{const m=new URLSearchParams(location.search).get('lang');return (m==='en'||m==='de')?m:''}catch(e){return ''}}
 function setLang(l){document.documentElement.lang=l;
 document.querySelectorAll('[data-i18n]').forEach(el=>{if(I18N[l][el.dataset.i18n])el.textContent=I18N[l][el.dataset.i18n]});
-localStorage.setItem('wcn-lang',l);}
-setLang(localStorage.getItem('wcn-lang')||'en');
+}
+setLang(langFromQuery()||'en');
 const segA=document.getElementById('segA'),segB=document.getElementById('segB');
 const move=document.getElementById('move');
 function render(){

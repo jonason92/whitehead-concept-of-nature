@@ -15,6 +15,7 @@ h1{font-weight:normal;margin:.5rem 0 .2rem}
 .tools{margin:1rem 0;font-family:sans-serif;font-size:.85rem;display:flex;gap:.5rem;flex-wrap:wrap}
 .tools button{border:1px solid var(--ink);background:#fff;padding:.3rem .8rem;cursor:pointer}
 .tools button:hover{background:var(--ink);color:var(--paper)}
+.annnote{color:#777;font-size:.78rem;font-style:italic;align-self:center}
 mark.ann{background:#ffe9a8;border-bottom:2px solid var(--accent);cursor:help}
 .annpop{position:fixed;background:#fff;border:1px solid var(--accent);border-radius:6px;padding:.8rem 1rem;max-width:320px;box-shadow:0 4px 14px rgba(27,36,48,.25);font-size:.9rem;z-index:60}
 .annpop textarea{width:100%;min-height:60px;font:inherit;margin:.4rem 0}
@@ -39,7 +40,7 @@ footer a{color:var(--accent)}
 <a class="back" href="index.html">&larr; Home</a>
 <h1>Corpus Reader</h1>
 <div class="sub">Alfred North Whitehead, The Concept of Nature (Cambridge 1920) · Project Gutenberg #18835 · every paragraph addressed by pid</div>
-<div class="tools"><button id="exportann">Export annotations</button><button id="importann">Import annotations</button></div>
+<div class="tools"><button id="exportann">Export annotations</button><button id="importann">Import annotations</button><span class="annnote">Annotations stay in this tab only (no browser storage); export them to a JSON file to keep them.</span></div>
 <nav class="toc" id="toc"></nav>
 <div id="content"><div class="loading">Loading corpus …</div></div>
 <footer>Open science edition · <a href="https://github.com/jonason92/whitehead-concept-of-nature">GitHub repo</a> · CC BY 4.0 (data) · text Public Domain</footer>
@@ -72,10 +73,11 @@ if(followHash&&location.hash){const t=document.querySelector(location.hash);if(t
 else window.scrollTo(0,0);
 renderAnn();
 }
-// ---- annotation MVP (native, localStorage, export/import) ----
+// ---- annotation MVP (in-memory only, no browser storage, export/import) ----
 const ANN_KEY='wcn-annotations';
-function loadAnn(){try{return JSON.parse(localStorage.getItem(ANN_KEY))||{}}catch(e){return{}}}
-function saveAnn(a){localStorage.setItem(ANN_KEY,JSON.stringify(a))}
+let ANN_MEM={};
+function loadAnn(){return ANN_MEM}
+function saveAnn(a){ANN_MEM=a}
 function annFor(){return (loadAnn()['ch'+curIdx]||[])}
 function renderAnn(){
   const list=annFor(), walker=document.createTreeWalker(document.getElementById('content'),NodeFilter.SHOW_TEXT);
@@ -158,7 +160,7 @@ document.addEventListener('click',e=>{
   if(m)annPopup([...m.parentElement.querySelectorAll('mark.ann[data-ann="'+m.dataset.ann+'"]')]);
 });
 document.getElementById('exportann').onclick=()=>{
-  const blob=new Blob([localStorage.getItem(ANN_KEY)||'{}'],{type:'application/json'});
+  const blob=new Blob([JSON.stringify(ANN_MEM)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='wcn_annotations_'+new Date().toISOString().slice(0,10)+'.json';a.click();
 };

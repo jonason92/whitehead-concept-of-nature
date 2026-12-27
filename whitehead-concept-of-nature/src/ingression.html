@@ -102,10 +102,11 @@ r2t:"Wahrnehmungsobjekte",r2x:"Der Mantel: ein Buendel von Sensa, geeint durch d
 r3t:"Physikalische Objekte",r3x:"Stoff, Faerbung, Licht: die situative Ingression, die das Blau unter diesen Naturbedingungen zeigt.",
 mnt:"Spiegeltest",
 mnx:"Stelle den Mantel ins Spiegelregime: Die Bifurkation zieht das Blau in einen privaten Geist versus ein oeffentliches Molekül — der Mantel zerfaellt in zwei. Schalte den Spiegel aus: eine Natur, ein Blau, mehrere Ingressionsweisen."}};
+function langFromQuery(){try{const m=new URLSearchParams(location.search).get('lang');return (m==='en'||m==='de')?m:''}catch(e){return ''}}
 function setLang(l){document.documentElement.lang=l;
 document.querySelectorAll('[data-i18n]').forEach(el=>{if(I18N[l][el.dataset.i18n])el.textContent=I18N[l][el.dataset.i18n]});
-localStorage.setItem('wcn-lang',l);}
-setLang(localStorage.getItem('wcn-lang')||'en');
+}
+setLang(langFromQuery()||'en');
 const coat=document.getElementById('coat'),hue=document.getElementById('hue'),huefill=document.getElementById('huefill');
 let mirror=false;
 function hsl(t){const h=210+t*0.9;return 'hsl('+h+',55%,'+(42+t*0.15)+'%)';}
