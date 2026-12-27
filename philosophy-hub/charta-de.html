@@ -6,13 +6,13 @@
 <title>Die Charta der Freien Verbund-Bibliotheken</title>
 <style>
   :root {
-    --ink: #2a2140;
-    --deep: #1a1430;
+    --ink: #332c52;
+    --deep: #4a3f7a;
     --accent: #6d4aff;
-    --accent-soft: #ece6ff;
+    --accent-soft: #f3efff;
     --gold: #b8923a;
-    --paper: #faf8f3;
-    --mist: #6f6890;
+    --paper: #fffdf6;
+    --mist: #8a82ab;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -23,10 +23,11 @@
     counter-reset: ebene;
   }
   .starfield {
-    background: radial-gradient(ellipse at 50% 120%, #3b2d70 0%, var(--deep) 45%, #0d0a1c 100%);
-    color: #efeafd;
+    background: linear-gradient(180deg, #fffdf6 0%, #faf7ee 55%, #f3eeff 100%);
+    color: #4a3f7a;
     text-align: center;
     padding: 90px 24px 70px;
+    border-bottom: 1px solid #e6dff2;
   }
   .starfield .sigil {
     width: 64px; height: 64px;
@@ -35,7 +36,7 @@
     border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     font-size: 28px; color: var(--gold);
-    box-shadow: 0 0 40px rgba(109,74,255,.45), inset 0 0 18px rgba(109,74,255,.3);
+    box-shadow: 0 0 26px rgba(109,74,255,.14), inset 0 0 14px rgba(109,74,255,.07);
   }
   .starfield h1 {
     font-size: clamp(1.7rem, 4.5vw, 2.9rem);
@@ -44,7 +45,7 @@
     max-width: 20em; margin: 0 auto 18px;
   }
   .starfield .unter {
-    color: #c9bcf2;
+    color: #7d75a3;
     font-style: italic;
     max-width: 34em; margin: 0 auto;
     font-size: 1.02rem;
@@ -54,7 +55,7 @@
     display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
   }
   .starfield .etagen span {
-    border: 1px solid rgba(201,188,242,.35);
+    border: 1px solid rgba(109,74,255,.3);
     border-radius: 999px;
     padding: 5px 16px;
     font-size: .82rem;
@@ -62,8 +63,8 @@
   }
   nav {
     position: sticky; top: 0;
-    background: rgba(26,20,48,.96);
-    color: #cfc5ee;
+    background: rgba(255,252,244,.97);
+    color: #5a4f86;
     display: flex; flex-wrap: wrap; gap: 4px;
     justify-content: center;
     padding: 10px 16px;
@@ -77,7 +78,7 @@
     border-radius: 999px;
     transition: background .2s;
   }
-  nav a:hover { background: rgba(109,74,255,.35); color: #fff; }
+  nav a:hover { background: rgba(109,74,255,.14); color: #332c52; }
   main { max-width: 800px; margin: 0 auto; padding: 20px 24px 80px; }
   section.ebene { margin-top: 84px; }
   .ebenenkopf {
@@ -180,8 +181,9 @@
   .fragen li { margin: 16px 0; }
   .fragen li::marker { color: var(--accent); font-weight: bold; }
   footer {
-    background: var(--deep);
-    color: #b7abdd;
+    background: #faf7ee;
+    color: #4a3f7a;
+    border-top: 1px solid #e6dff2;
     text-align: center;
     padding: 50px 24px;
     font-size: .92rem;
@@ -196,8 +198,8 @@
 </head>
 <body>
 
-<div style="background:#40201c;color:#ffd9c4;text-align:center;padding:8px 12px;font-family:Georgia,serif;font-size:.85rem;letter-spacing:.08em">
-  Sajon Philosophy Hub · <a href="index.html" style="color:#ffb07c">🇯🇵 日本語版（主ページ）</a> · <strong>🇩🇪 ドイツ語版（副ページ）</strong>
+<div style="background:#fffdf6;color:#5a4f86;text-align:center;padding:8px 12px;font-family:Georgia,serif;font-size:.85rem;letter-spacing:.08em;border-bottom:1px solid #e6dff2">
+  Sajon Philosophy Hub · <a href="index.html" style="color:#6d4aff">🇯🇵 日本語版（主ページ）</a> · <strong>🇩🇪 ドイツ語版（副ページ）</strong>
 </div>
 <header class="starfield">
   <div class="sigil">✶</div>
