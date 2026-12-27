@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invisible Landscape — Sajon Editions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ed-base:#0A1B2B; --ed-gold:#97873A; --ed-red:#8C2F20; --ed-sky:#84A6CB;
+  --net-bg:#F4F0E5; --net-ink:#16130D; --net-mute:#7A7059;
+  --biblio-literary:#8D465C; --biblio-religion:#44785C;
+  --gold-lin:linear-gradient(120deg,#8a6b1f,#d9b45c 30%,#f7e7a4 48%,#c89a3e 62%,#7c5d16 82%,#e8c876);
+  --sans:system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Serif 4',Georgia,serif;color:var(--net-ink);line-height:1.65;
+  background:linear-gradient(180deg,#F4F0E5 0%,#E7DACA 8%,#84A6CB 24%,#2F6AA6 40%,#0A1B2B 62%,#1A1428 85%,#5A4699 100%);}
+a{color:inherit;text-decoration:none;}
+a:focus-visible{outline:3px solid var(--ed-sky);outline-offset:4px;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 40px;}
+nav{position:sticky;top:14px;z-index:50;max-width:1000px;margin:14px auto 0;padding:0 40px;}
+.navbar{display:flex;align-items:center;gap:8px;background:var(--net-ink);color:var(--net-bg);
+  padding:10px 22px;border-radius:999px;font:600 13px var(--sans);}
+.navbar .home{margin-right:auto;font-family:'Source Serif 4',serif;font-size:15px;}
+.navitem{padding:8px 14px;border-radius:999px;}
+.navitem:hover{background:#ffffff1f;}
+.paper{position:relative;z-index:1;padding:64px 58px;margin:64px 0;background:#FDFDFB;
+  border-radius:60px 90px 55px 85px/80px 55px 85px 60px;box-shadow:0 24px 60px #0a1b2b66;}
+.kicker{font:11.5px var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--ed-red);margin-bottom:14px;}
+h1{font-size:clamp(38px,6vw,62px);font-weight:300;line-height:1.08;}
+h1 em{font-style:italic;font-weight:600;}
+h2{font-size:26px;font-weight:600;margin:0 0 14px;}
+p{max-width:680px;font-size:16.5px;margin-bottom:14px;}
+.lede{font-size:18px;color:#33301f;}
+.biblio{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.biblio span{font:700 10.5px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:#fff;padding:6px 16px;border-radius:999px;}
+.b-literary{background:var(--biblio-literary);}
+.b-religion{background:var(--biblio-religion);}
+.slot{border:2px dashed var(--ed-gold);border-radius:40px 60px 36px 56px;padding:40px;margin-top:24px;
+  background:linear-gradient(150deg,#F4F0E5,#E7DACA);}
+.slot b{font-size:18px;}
+.slot code{font:12.5px ui-monospace,monospace;color:var(--ed-red);}
+.slot small{display:block;font:12px var(--sans);color:var(--net-mute);margin-top:8px;}
+.wave{display:block;width:100%;height:64px;}
+footer{padding:30px 0 50px;font:12px var(--sans);color:#CFC8E8;}
+@media(max-width:640px){.wrap{padding:0 20px;}nav{padding:0 20px;}.navbar{flex-wrap:wrap;border-radius:28px;}.navbar .home{width:100%;}.paper{padding:40px 26px;margin:44px 0;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="navbar">
+    <a class="home" href="/">Sajon·Editions</a>
+    <a class="navitem" href="/">Regal</a>
+    <a class="navitem" href="/studienraum/">Studienraum</a>
+  </div>
+</nav>
+<div class="wrap">
+  <section class="paper" style="margin-top:70px;">
+    <div class="kicker">Beispiel-Dokumentenprojekt · draft v1</div>
+    <h1>Invisible <em>Landscape</em></h1>
+    <p class="lede">Es gibt Landschaften, die kein Vermesser je betreten hat. Sie liegen nicht jenseits der Grenzen, sondern innerhalb der Bücher — aufgeschlagene Kontinente aus Papier, deren Gebirge aus Satzzeilen bestehen und deren Flüsse aus dem Atem der Leserinnen gespeist werden. Dieses Dokument ist eine erste Kartierung.</p>
+    <div class="biblio"><span class="b-literary">Literary History</span><span class="b-religion">Comparative Religion</span></div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C240,60 420,4 640,32 C860,60 1040,4 1260,32 C1350,44 1400,20 1440,32" fill="none" stroke="#97873A" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+
+  <section class="paper">
+    <h2>I. Die Karte, die kein Land kennt</h2>
+    <p>Jede Karte dieser Landschaft ist zugleich ihr Gegenstand. Wer sie zeichnet, verändert das Gelände; wer sie liest, wandert. Die unsichtbare Landschaft ist darum kein Versteck, sondern eine Einladung: Sie zeigt sich nur dem, der bereit ist, zwischen den Zeilen Fuss zu fassen.</p>
+    <p>Die Editions legen solche Karten nicht als fertige Atlanten vor, sondern als lebendige Dokumente: Jedes Blatt darf weiterwachsen, jede Fassung bleibt als Schicht erhalten — ein Sediment der Lektüre.</p>
+  </section>
+
+  <section class="paper">
+    <h2>II. Das Buch der Natur</h2>
+    <p>Die älteste Bibliothek steht unter freiem Himmel. Ihre Signaturen sind Blattnerven, ihre Paginierung der Jahreslauf, ihr Lesesaal eine Lichtung. Wer das Buch der Natur aufschlägt, findet darin keine Anleitung zum Beherrschen, sondern eine Grammatik des Gastseins.</p>
+    <p>Darum tragen die Dokumente dieser Reihe zwei Kolumnen: eine für das, was gedruckt wurde, und eine für das, was zwischen Druck und Welt wächst. Die zweite Kolumne ist die eigentliche Landschaft — unsichtbar, weil sie erst im Zusammenlesen entsteht.</p>
+  </section>
+
+  <section class="paper">
+    <h2>III. Tafel-Slot (IIIF-ready)</h2>
+    <p>Hier rückt später die erste Kartentafel ein — die Leerstelle ist bis dahin Teil der Karte.</p>
+    <div class="slot" data-asset="sajon://editions/invisible-landscape/tafel-01">
+      <b>Tafel 01 · Kartographie der Lektüre</b><br>
+      <code>sajon://editions/invisible-landscape/tafel-01</code>
+      <small>Kontext: Werk = Invisible Landscape · Abschnitt III · Themenfeld = Kartographie der Lektüre · Namespace = archives</small>
+    </div>
+  </section>
+
+  <section class="paper">
+    <h2>Epilog</h2>
+    <p>Dieses Beispielprojekt zeigt, was ein lebendiges Editions-Dokument kann: Markdown als Quelle, Tokens als Farbe, Kennungen statt Pfade, Historie statt Überschreiben. Die Landschaft bleibt unsichtbar — aber sie ist jetzt begehbar.</p>
+  </section>
+</div>
+<footer>
+  <div class="wrap">Invisible Landscape · Sajon Editions · Markdown = Source of Truth · v1 · MMXXVI</div>
+</footer>
+</body>
+</html>

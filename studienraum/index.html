@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der quellenverknüpfte Studienraum — Sajon Editions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ed-base:#0A1B2B; --ed-gold:#97873A; --ed-red:#8C2F20; --ed-blue:#2F6AA6; --ed-sky:#84A6CB;
+  --net-bg:#F4F0E5; --net-ink:#16130D; --net-mute:#7A7059;
+  --biblio-literary:#8D465C; --biblio-logic:#425980; --biblio-religion:#44785C;
+  --sans:system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Serif 4',Georgia,serif;color:var(--net-ink);line-height:1.65;
+  background:linear-gradient(180deg,#F4F0E5 0%,#E7DACA 10%,#BEAA72 25%,#425980 48%,#0A1B2B 72%,#1A1428 100%);}
+a{color:inherit;text-decoration:none;}
+a:focus-visible{outline:3px solid var(--ed-sky);outline-offset:4px;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 40px;}
+nav{position:sticky;top:14px;z-index:50;max-width:1000px;margin:14px auto 0;padding:0 40px;}
+.navbar{display:flex;align-items:center;gap:8px;background:var(--net-ink);color:var(--net-bg);
+  padding:10px 22px;border-radius:999px;font:600 13px var(--sans);}
+.navbar .home{margin-right:auto;font-family:'Source Serif 4',serif;font-size:15px;}
+.navitem{padding:8px 14px;border-radius:999px;}
+.navitem:hover{background:#ffffff1f;}
+.paper{position:relative;z-index:1;padding:64px 58px;margin:64px 0;background:#FDFDFB;
+  border-radius:60px 90px 55px 85px/80px 55px 85px 60px;box-shadow:0 24px 60px #0a1b2b66;}
+.paper--aged{background:linear-gradient(150deg,#EFE3C8,#E7D6B4 55%,#DCC79E);}
+.kicker{font:11.5px var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--ed-red);margin-bottom:14px;}
+h1{font-size:clamp(34px,5.5vw,56px);font-weight:300;line-height:1.1;}
+h1 em{font-style:italic;font-weight:600;}
+h2{font-size:26px;font-weight:600;margin:0 0 14px;}
+p,li{max-width:680px;font-size:16.5px;}
+code{overflow-wrap:anywhere;}
+.lede{font-size:18px;color:#33301f;}
+.biblio{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+.biblio span{font:700 10.5px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:#fff;padding:6px 16px;border-radius:999px;}
+.b-literary{background:var(--biblio-literary);}
+.b-logic{background:var(--biblio-logic);}
+.b-religion{background:var(--biblio-religion);}
+
+/* Referenz-Popups: Nebenräume beim Scroll-over und per Tastatur/Fokus */
+.ref{position:relative;color:var(--ed-blue);border-bottom:1px dotted var(--ed-blue);cursor:help;}
+.ref:focus-visible{outline:2px solid var(--ed-red);outline-offset:3px;}
+.popup{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:260px;max-width:320px;
+  background:var(--net-ink);color:var(--net-bg);border-radius:22px;padding:16px 20px;font-size:13.5px;line-height:1.55;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 14px 40px #16130d55;z-index:20;}
+.popup::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:10px solid transparent;border-top-color:var(--net-ink);}
+.popup b{color:#BEAA72;}
+.ref:hover .popup,.ref:focus .popup{opacity:1;pointer-events:auto;transform:translate(-50%,0);}
+
+.threat{border:2px dashed var(--ed-red);border-radius:40px 60px 36px 56px;padding:40px;margin-top:24px;
+  background:linear-gradient(150deg,#F4F0E5,#E7DACA);}
+.threat b{color:var(--ed-red);}
+footer{padding:30px 0 50px;font:12px var(--sans);color:#CFC8E8;}
+@media(max-width:640px){
+  .wrap{padding:0 20px;}nav{padding:0 20px;}.navbar{flex-wrap:wrap;border-radius:28px;}.navbar .home{width:100%;}.paper{padding:40px 26px;margin:44px 0;}
+  .popup{position:fixed;left:16px;right:16px;bottom:24px;min-width:0;max-width:none;transform:translateY(6px);}
+  .popup::after{display:none;}.ref:hover .popup,.ref:focus .popup{transform:translateY(0);}
+}
+@media(prefers-reduced-motion:reduce){.popup{transition:none;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="navbar">
+    <a class="home" href="/">Sajon·Editions</a>
+    <a class="navitem" href="/">Regal</a>
+    <a class="navitem" href="/invisible-landscape/">Invisible Landscape</a>
+  </div>
+</nav>
+<div class="wrap">
+  <section class="paper" style="margin-top:70px;">
+    <div class="kicker">Studienraum · draft v1</div>
+    <h1>Der quellenverknüpfte <em>Studienraum</em></h1>
+    <p class="lede">Ein Arbeitszimmer, dessen Wände aus Verweisen bestehen. Jeder Satz darf eine Herkunft haben — und muss sie zeigen, wenn er eine hat. Quellen sind Mitbewohner, keine Dekoration. Wer einen Verweis öffnet, betritt einen Nebenraum.</p>
+    <div class="biblio"><span class="b-literary">Literary History</span><span class="b-logic">Higher Math & Logic</span><span class="b-religion">Comparative Religion</span></div>
+  </section>
+
+  <section class="paper paper--aged">
+    <h2>Die Verweise</h2>
+    <p>Der Ur-Studienraum steht bei <span class="ref" tabindex="0">Novalis<span class="popup"><b>[1] Die Lehrlinge zu Sais</b><br>Lernen als Liebesverhältnis zur Natur, nicht als Beutezug.</span></span>; der Naturbegriff als Arbeitsplatz bei <span class="ref" tabindex="0">Whitehead<span class="popup"><b>[2] The Concept of Nature (1920)</b><br>Was heisst es, wenn die Landschaft selbst mitliest?</span></span>. Die Mündlichkeit als zweites Archiv bewohnt den Raum über <span class="ref" tabindex="0">Walter J. Ong<span class="popup"><b>[3] Orality and Literacy</b><br>Im Studienraum wird auch gesprochen, nicht nur zitiert.</span></span>, und die Farblehre kommt aus <span class="ref" tabindex="0">tokens.css v1.5<span class="popup"><b>[4] Sajon Design</b><br>Petrol für Konzentration, Gold für Fundstellen.</span></span>.</p>
+  </section>
+
+  <section class="paper">
+    <h2>Die Morddrohung (aufgeklärt)</h2>
+    <p>In einer früheren Fassung dieses Raums stand irgendwo zwischen den Quellen eine unverhohlene Drohung gegen jede Person, die Fußnoten überspringt. Sie lautete sinngemäss: <span class="ref" tabindex="0">„Wer die Anmerkung nicht liest, liest den Text nicht.“<span class="popup"><b>[5] Die Morddrohung</b><br>Sie bleibt, weil sie Tradition hat; sie ist harmlos, weil sie aufgeklärt wurde. Der Studienrat fasst sie als mörderisch ernste Leseaufforderung.</span></span></p>
+    <div class="threat">
+      <b>Amtliche Entschärfung.</b> Wer bis hierher gelesen hat, ist bereits entkommen. Die Drohung verbleibt im Raum als Denkmal des Lesens — fußnotenmässig gezähmt, quellenmässig verbürgt.
+    </div>
+  </section>
+
+  <section class="paper paper--aged">
+    <h2>Arbeitsweise</h2>
+    <p>Der Studienraum ist Markdown mit Frontmatter; jede Quelle kann später eine Bildtafel erhalten (<code>sajon://editions/studienraum/&lt;tafel&gt;</code>), jeder Verweis einen Popup-Nebenraum. Der Raum wächst durch Lesen — und bleibt trotzdem versioniert.</p>
+  </section>
+</div>
+<footer>
+  <div class="wrap">Der quellenverknüpfte Studienraum · Sajon Editions · v1 · MMXXVI</div>
+</footer>
+</body>
+</html>
