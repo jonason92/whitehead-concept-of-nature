@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サジョン共有広場 — Sajon Commons · Philosophy Hub</title>
+<meta name="description" content="Sajon Commons — 公開の共有広場。テキスト・リンク・スクリーンショット・電子文書・Markdown・GitHub提案・議論の線を共有する。">
+<style>
+  :root{
+    --sun:#ffcf8b; --dawn:#e07a5f; --paper:#fff9f0; --paper2:#fff3e4;
+    --ink:#2a1d1a; --deep:#3d241e; --brown:#7a4632; --gold:#b8860b; --cream:#fff9f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,'Times New Roman',serif;
+       background:var(--paper);color:var(--ink);line-height:1.85}
+  a{color:#a13a1f}
+  .hero{background:radial-gradient(ellipse at 50% 120%,#ffd7a6 0%,#e07a5f 40%,#3d241e 100%);
+        color:#fff7ee;text-align:center;padding:60px 24px 46px}
+  .hero .k{font-size:.78rem;letter-spacing:.36em;color:#ffe3d1;margin-bottom:10px}
+  .hero h1{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:normal;letter-spacing:.05em}
+  .hero p{color:#ffe3d1;font-style:italic;max-width:38em;margin:10px auto 0;font-size:.98rem}
+  nav.top{position:sticky;top:0;z-index:30;background:rgba(61,36,30,.96);color:#ffd9c4;
+          display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:10px 14px;
+          border-bottom:1px solid rgba(184,134,11,.5)}
+  nav.top a, nav.top button{color:inherit;text-decoration:none;font-size:.82rem;padding:4px 11px;border-radius:999px;
+          background:none;border:none;cursor:pointer;font-family:inherit}
+  nav.top a:hover, nav.top button:hover{background:rgba(255,207,139,.3);color:#fff}
+  nav.top .on{background:rgba(255,207,139,.28);color:#fff}
+  main{max-width:920px;margin:0 auto;padding:24px 20px 80px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  .tabs button{font-family:inherit;font-size:.86rem;padding:7px 16px;border:1.5px solid var(--ink);border-radius:999px;
+          background:#fffdf8;cursor:pointer;color:var(--ink);box-shadow:3px 3px 0 rgba(61,36,30,.15)}
+  .tabs button.on{background:var(--deep);color:#ffe9cf}
+  .card{border:1.5px solid var(--ink);border-radius:14px;background:#fffaf4;padding:18px 20px;margin:16px 0;
+        box-shadow:6px 6px 0 rgba(61,36,30,.16)}
+  .card h3{font-weight:normal;font-size:1.1rem;color:var(--deep);margin-bottom:10px}
+  .chip{display:inline-block;font-size:.7rem;letter-spacing:.1em;padding:2px 9px;border-radius:999px;
+        border:1px solid var(--ink);background:#fff3e4;color:var(--brown);margin-right:6px}
+  .chip.k{background:var(--deep);color:#ffe9cf;border-color:var(--deep)}
+  .meta{font-size:.78rem;color:var(--brown);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  label{display:block;font-size:.82rem;color:var(--brown);margin:12px 0 4px;letter-spacing:.04em}
+  input[type=text],input[type=url],input[type=email],textarea,select{
+    width:100%;font-family:inherit;font-size:.92rem;padding:9px 12px;border:1.5px solid var(--ink);
+    border-radius:8px;background:#fffdf8;color:var(--ink);line-height:1.7}
+  textarea{min-height:90px;resize:vertical}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .btn{display:inline-block;font-family:inherit;font-size:.88rem;padding:8px 18px;border:1.5px solid var(--ink);
+       border-radius:10px;background:linear-gradient(180deg,#fffdf9,#ffe9cf);color:var(--ink);cursor:pointer;
+       box-shadow:4px 4px 0 rgba(61,36,30,.2);margin-top:14px;text-decoration:none}
+  .btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 rgba(61,36,30,.2)}
+  .btn.dark{background:var(--deep);color:#ffe9cf}
+  .hint{font-size:.78rem;color:var(--brown);margin-top:6px;line-height:1.7}
+  .feed{display:flex;flex-direction:column;gap:16px}
+  .post{border:1.5px solid var(--ink);border-radius:14px;background:#fffdf9;padding:16px 18px;
+        box-shadow:5px 5px 0 rgba(61,36,30,.14)}
+  .post .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:.78rem;color:var(--brown)}
+  .post .body{font-size:.95rem;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+  .post .body h1,.post .body h2,.post .body h3{font-weight:normal;color:var(--deep);margin:8px 0}
+  .post .body code{font-family:monospace;background:#fff1e0;padding:1px 5px;border-radius:4px;font-size:.86em}
+  .post .body pre{background:#3d241e;color:#ffe9cf;padding:10px 12px;border-radius:8px;overflow:auto;font-size:.82rem;margin:8px 0}
+  .post .body ul,.post .body ol{margin:8px 0 8px 22px}
+  .post .body blockquote{border-left:3px solid var(--gold);padding:4px 12px;margin:8px 0;color:#5d3a2c;font-style:italic}
+  /* link preview */
+  .lp{display:flex;gap:12px;align-items:center;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;
+      margin-top:12px;background:linear-gradient(180deg,#fffdf9,#fff1e0);text-decoration:none;color:var(--ink)}
+  .lp .thumb{width:54px;height:54px;flex:0 0 auto;border-radius:8px;border:1px solid var(--ink);
+      display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;font-weight:bold}
+  .lp .t{font-size:.92rem;color:var(--deep)}
+  .lp .u{font-size:.74rem;color:var(--brown);font-family:monospace;word-break:break-all}
+  .lp .d{font-size:.78rem;color:var(--brown)}
+  /* screenshot */
+  .shot{margin-top:12px;display:block;max-width:100%;border:1.5px solid var(--ink);border-radius:8px}
+  /* argument chain */
+  .chain{margin-top:12px;border-left:3px solid var(--dawn);padding:4px 0 4px 14px}
+  .chain .step{margin:6px 0;font-size:.94rem}
+  .chain .step b{font-weight:normal;color:var(--brown);font-size:.74rem;letter-spacing:.1em;display:block}
+  .chain .arrow{color:var(--dawn);font-size:1rem;line-height:1;margin:2px 0 2px 2px}
+  .chain .concl{font-size:.98rem;color:var(--deep);border-top:1px dashed var(--gold);padding-top:6px;margin-top:4px}
+  .post .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .post .actions a,.post .actions button{font-size:.76rem;padding:4px 11px;border-radius:999px;border:1px solid var(--ink);
+      background:#fff3e4;color:var(--brown);cursor:pointer;font-family:inherit;text-decoration:none}
+  .empty{text-align:center;color:var(--brown);font-size:.9rem;font-style:italic;padding:30px 0}
+  .note{border:1.5px dashed var(--gold);border-radius:10px;padding:12px 16px;font-size:.84rem;color:var(--brown);
+        background:rgba(255,207,139,.18);margin:14px 0;line-height:1.8}
+  .hidden{display:none}
+  footer{background:var(--deep);color:#ffd9c4;padding:36px 24px 46px;text-align:center;font-size:.86rem}
+  footer a{color:#ffcf8b}
+  @media(max-width:600px){main{padding:16px 14px 60px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="k">SAJON PHILOSOPHY HUB · 公開の広場</div>
+  <h1>サジョン共有広場 — Sajon Commons</h1>
+  <p>言葉でも、リンクでも、スクリーンショットでも、電子文書でも、Markdown でも、GitHub の提案でも。
+  ここでサジョンのエコシステムの「いま」を持ち寄る。</p>
+</header>
+
+<nav class="top">
+  <a href="index.html">← 哲学ハブ</a>
+  <a href="novalis.html">ノヴァーリス研究</a>
+  <a href="https://editions.sajon.net/">エディションズ</a>
+  <a href="https://jonason92.github.io/foundational-ethics-sovereignty/">倫理コードックス</a>
+</nav>
+
+<main>
+
+<div class="tabs" id="tabs">
+  <button class="on" data-tab="feed">投稿を読む</button>
+  <button data-tab="compose">新しく投稿する</button>
+  <button data-tab="inquiry">協業のご相談（非公開）</button>
+  <button data-tab="about">この広場について</button>
+</div>
+
+<!-- ================= FEED ================= -->
+<section id="tab-feed">
+  <div class="card">
+    <div class="row" style="grid-template-columns:1fr 180px">
+      <div>
+        <label for="q">検索</label>
+        <input type="text" id="q" placeholder="キーワードで絞り込む…">
+      </div>
+      <div>
+        <label for="kf">種別</label>
+        <select id="kf">
+          <option value="">すべて</option>
+          <option value="text">テキスト</option>
+          <option value="link">リンク</option>
+          <option value="image">スクリーンショット</option>
+          <option value="doc">電子文書</option>
+          <option value="md">Markdown</option>
+          <option value="arg">議論の線</option>
+          <option value="gh">GitHub 提案</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:12px">
+      <button class="btn" id="exportBtn" style="margin-top:0">書き出し (JSON)</button>
+      <label class="btn" style="margin-top:0;cursor:pointer">読み込み<input type="file" id="importFile" accept="application/json" class="hidden"></label>
+      <button class="btn" id="clearBtn" style="margin-top:0">自分の投稿を消す</button>
+    </div>
+    <p class="hint">この広場は「ローカル・ファースト」です。あなたの投稿はまずあなたのブラウザに保存され、
+    下の「GitHub で公開」を押すと、リポジトリの Issue として本当に公開されます（誰でも読めます）。</p>
+  </div>
+
+  <div class="feed" id="feed"></div>
+  <div class="empty" id="emptyMsg">まだ投稿がありません。上のタブ「新しく投稿する」からどうぞ。</div>
+</section>
+
+<!-- ================= COMPOSE ================= -->
+<section id="tab-compose" class="hidden">
+  <div class="card">
+    <h3>⟡ 新しく投稿する</h3>
+    <div class="row">
+      <div>
+        <label for="pname">お名前 / ペンネーム（任意）</label>
+        <input type="text" id="pname" placeholder="匿名">
+      </div>
+      <div>
+        <label for="plang">言語</label>
+        <select id="plang">
+          <option value="ja">日本語</option>
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+          <option value="zh">中文</option>
+          <option value="sw">Kiswahili</option>
+          <option value="other">その他</option>
+        </select>
+      </div>
+      <div>
+        <label for="pkind">種別</label>
+        <select id="pkind">
+          <option value="text">テキスト</option>
+          <option value="link">リンク共有</option>
+          <option value="image">スクリーンショット</option>
+          <option value="doc">電子文書（PDF・EPUB・MD）</option>
+          <option value="md">Markdown</option>
+          <option value="arg">議論の線</option>
+          <option value="gh">GitHub 提案</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="ptext">本文（Markdown が効きます）</label>
+    <textarea id="ptext" placeholder="ここに文章を。・**太字** ・# 見出し ・- 箇条書き ・&gt; 引用 ・`コード`"></textarea>
+
+    <div id="linkFields" class="hidden">
+      <label for="plink">共有するリンク (URL)</label>
+      <input type="url" id="plink" placeholder="https://…">
+      <label for="plinktitle">リンクのタイトル（任意）</label>
+      <input type="text" id="plinktitle" placeholder="例：私のウェブサイト">
+      <label for="plinkdesc">ひとこと説明（任意）</label>
+      <input type="text" id="plinkdesc" placeholder="どんなページ？">
+    </div>
+
+    <div id="imageFields" class="hidden">
+      <label for="pimg">スクリーンショット（PNG・JPG）</label>
+      <input type="file" id="pimg" accept="image/*">
+      <p class="hint">その場で縮小して保存します（横幅 900px まで）。</p>
+    </div>
+
+    <div id="docFields" class="hidden">
+      <label for="pdoc">電子文書（PDF・EPUB・TXT・MD）</label>
+      <input type="file" id="pdoc" accept=".pdf,.epub,.txt,.md,text/plain,application/pdf,application/epub+zip">
+      <label for="pdocurl">または外部リンク（任意）</label>
+      <input type="url" id="pdocurl" placeholder="https://…">
+      <p class="hint">添付は 1.8 MB までこの端末内に保存されます。それ以上は外部リンクを使ってください。</p>
+    </div>
+
+    <div id="argFields" class="hidden">
+      <label for="argSteps">前提（一行につき一つ）</label>
+      <textarea id="argSteps" placeholder="1. 世界は知覚として与えられる&#10;2. 知覚は誤りうる&#10;3. …"></textarea>
+      <label for="argConcl">結論</label>
+      <input type="text" id="argConcl" placeholder="したがって…">
+    </div>
+
+    <div id="ghFields" class="hidden">
+      <label for="ghRepo">リポジトリ</label>
+      <input type="text" id="ghRepo" value="jonason92/whitehead-concept-of-nature">
+      <label for="ghTitle">提案の見出し</label>
+      <input type="text" id="ghTitle" placeholder="例：第3章の訳語について">
+      <p class="hint">「GitHub に行く」を押すと、本文が元の Issue 作成ページが開きます（送信はあなたが押します）。</p>
+    </div>
+
+    <div class="actions" style="margin-top:16px">
+      <button class="btn dark" id="saveBtn">投稿を保存（この端末）</button>
+      <a class="btn hidden" id="ghOpen" href="#" target="_blank" rel="noopener">GitHub で Issue を作る ↗</a>
+    </div>
+    <p class="hint" id="composeMsg"></p>
+  </div>
+</section>
+
+<!-- ================= INQUIRY ================= -->
+<section id="tab-inquiry" class="hidden">
+  <div class="card">
+    <h3>⟡ マーケティング・協業のご相談（非公開）</h3>
+    <p class="note">ここで送られるご相談は<strong>公開されません</strong>。広場に掲載されることはありません。
+    内容はメールで Sajon GmbH に届きます。</p>
+    <div class="row">
+      <div>
+        <label for="iqName">お名前・団体名</label>
+        <input type="text" id="iqName" placeholder="例：〇〇プロジェクト">
+      </div>
+      <div>
+        <label for="iqMail">返信先メール（任意）</label>
+        <input type="email" id="iqMail" placeholder="you@example.org">
+      </div>
+    </div>
+    <label for="iqType">ご相談の種類</label>
+    <select id="iqType">
+      <option>マーケティング協業</option>
+      <option>共同プロジェクト</option>
+      <option>コンテンツの紹介・掲載</option>
+      <option>支援・寄付・助成</option>
+      <option>その他</option>
+    </select>
+    <label for="iqText">ご相談内容</label>
+    <textarea id="iqText" placeholder="できるだけ具体的に。"></textarea>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn dark" id="iqSend">メールの下書きを作る</button>
+    </div>
+    <p class="hint" id="iqMsg"></p>
+    <p class="hint">宛先：<a href="mailto:jonason@protonmail.ch">jonason@protonmail.ch</a></p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="tab-about" class="hidden">
+  <div class="card">
+    <h3>⟡ この広場について</h3>
+    <p>サジョン共有広場（Sajon Commons）は、哲学ハブの隣に生まれた、誰でも参加できる公開の広場です。
+    サジョンのエコシステムの中の「いま」を、言語を問わず共有するための場所。</p>
+    <ul style="margin:10px 0 10px 22px">
+      <li><strong>テキスト</strong> — どの言語でも。任意で Markdown。</li>
+      <li><strong>リンク</strong> — 自分のウェブサイト、記事、研究の入口。リンクのプレビューカード付きで表示される。</li>
+      <li><strong>スクリーンショット</strong> — 画像を添えて共有。</li>
+      <li><strong>電子文書・電子書籍</strong> — PDF、EPUB、テキスト、Markdown（1.8 MB まで、または外部リンク）。</li>
+      <li><strong>議論の線</strong> — 前提と結論を分けて、美しい線として見せる。</li>
+      <li><strong>GitHub の提案</strong> — リポジトリの Issue をそのまま開ける。</li>
+    </ul>
+    <p class="note"><strong>公開の仕組み：</strong>投稿はまずあなたのブラウザに保存されます（local-first）。
+    誰かに見せたいときは「GitHub で公開」を押してください。内容がリポジトリの Issue として実際に投稿されます。
+    したがって、公開されるかどうかはあなたが決めます。</p>
+    <p class="hint">このページは静的ファイル1枚です。サーバーやデータベースはありません。
+    下の「書き出し」を使えば投稿を JSON として保存でき、「読み込み」で別の端末に持っていけます。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Sajon Commons · 哲学ハブの隣の広場 · 色 No.22 暁光 Morgenglanz</p>
+  <p style="margin-top:8px">Sajon GmbH · <a href="mailto:jonason@protonmail.ch">jonason@protonmail.ch</a></p>
+</footer>
+
+<script>
+(function(){
+  const KEY = 'sajon-commons-v1';
+  const $ = id => document.getElementById(id);
+
+  // ---------- storage ----------
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
+  function save(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); return true; }catch(e){ return false; } }
+  let posts = load();
+
+  // ---------- tabs ----------
+  const tabMap = {feed:'tab-feed', compose:'tab-compose', inquiry:'tab-inquiry', about:'tab-about'};
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    Object.values(tabMap).forEach(id => $(id).classList.add('hidden'));
+    $(tabMap[b.dataset.tab]).classList.remove('hidden');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  // ---------- kind switching ----------
+  const kindFields = {link:'linkFields', image:'imageFields', doc:'docFields', arg:'argFields', gh:'ghFields'};
+  $('pkind').onchange = () => {
+    Object.values(kindFields).forEach(id => $(id).classList.add('hidden'));
+    const f = kindFields[$('pkind').value];
+    if(f) $(f).classList.remove('hidden');
+    $('ghOpen').classList.toggle('hidden', $('pkind').value !== 'gh');
+  };
+  $('ghOpen').classList.add('hidden');
+  function refreshGhOpen(){
+    if($('pkind').value !== 'gh') return;
+    const t = $('ghTitle').value.trim() || 'Sajon Commons post';
+    const body = $('ptext').value.trim();
+    $('ghOpen').href = 'https://github.com/' + $('ghRepo').value.trim() + '/issues/new?title=' + encodeURIComponent(t) + '&body=' + encodeURIComponent(body);
+  }
+  $('ghTitle').oninput = refreshGhOpen; $('ptext').oninput = refreshGhOpen; $('ghRepo').oninput = refreshGhOpen;
+  $('pkind').addEventListener('change', refreshGhOpen);
+
+  // ---------- mini markdown ----------
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function md(s){
+    let t = esc(s);
+    t = t.replace(/^### (.*)$/gm,'<h3>$1</h3>');
+    t = t.replace(/^## (.*)$/gm,'<h2>$1</h2>');
+    t = t.replace(/^# (.*)$/gm,'<h1>$1</h1>');
+    t = t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+    t = t.replace(/(^|\s)\*(.+?)\*/g,'$1<em>$2</em>');
+    t = t.replace(/`([^`]+)`/g,'<code>$1</code>');
+    t = t.replace(/^&gt; (.*)$/gm,'<blockquote>$1</blockquote>');
+    t = t.replace(/^\- (.*)$/gm,'<ul><li>$1</li></ul>');
+    t = t.replace(/(<\/ul>\s*<ul>)/g,'');
+    return t;
+  }
+
+  function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return u; } }
+  function initialOf(u){ const h = hostOf(u); return (h[0]||'?').toUpperCase(); }
+  const hue = h => { let x = 0; for(const c of h) x = (x*31 + c.charCodeAt(0)) % 360; return x; };
+  const fave = h => 'https://icons.duckduckgo.com/ip3/' + h + '.ico';
+
+  // ---------- render ----------
+  function kindLabel(k){
+    return {text:'テキスト', link:'リンク', image:'スクリーンショット', doc:'電子文書', md:'Markdown', arg:'議論の線', gh:'GitHub 提案'}[k] || k;
+  }
+  function render(){
+    const q = $('q').value.trim().toLowerCase();
+    const kf = $('kf').value;
+    const feed = $('feed'); feed.innerHTML = '';
+    let n = 0;
+    posts.slice().reverse().forEach(p => {
+      if(kf && p.kind !== kf) return;
+      if(q && !(p.text + ' ' + (p.name||'') + ' ' + (p.link||'') + ' ' + (p.ghTitle||'')).toLowerCase().includes(q)) return;
+      n++;
+      const d = document.createElement('article'); d.className = 'post';
+      const dt = new Date(p.ts).toLocaleString('ja-JP');
+      let html = `<div class="head">
+        <span class="chip k">${kindLabel(p.kind)}</span>
+        <span class="chip">${esc(p.lang||'ja')}</span>
+        <span>${esc(p.name||'匿名')} · ${dt}</span></div>`;
+
+      if(p.text && p.kind !== 'arg'){
+        html += `<div class="body">${md(p.text)}</div>`;
+      }
+      if(p.kind === 'link' && p.link){
+        const h = hostOf(p.link);
+        html += `<a class="lp" href="${esc(p.link)}" target="_blank" rel="noopener">
+          <span class="thumb" style="background:hsl(${hue(h)} 55% 55%)">${initialOf(p.link)}</span>
+          <span><span class="t">${esc(p.linkTitle || h)}</span>
+          <span class="u">${esc(p.link)}</span>
+          ${p.linkDesc ? `<span class="d">${esc(p.linkDesc)}</span>` : ''}</span></a>`;
+      }
+      if(p.kind === 'image' && p.img){
+        html += `<img class="shot" src="${p.img}" alt="screenshot">`;
+      }
+      if(p.kind === 'doc' && p.docName){
+        html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#3d241e">📄</span>
+          <span><span class="t">${esc(p.docName)}</span><span class="d">${esc(p.docType||'')}</span></span></div>`;
+        if(p.doc){
+          const link = document.createElement('a');
+          link.href = p.doc; link.download = p.docName; link.className = 'btn'; link.textContent = 'ダウンロード';
+          link.style.marginTop = '10px';
+          html += '<div id="dl-' + p.ts + '"></div>';
+        }
+        if(p.docUrl){ html += `<div class="u"><a href="${esc(p.docUrl)}" target="_blank" rel="noopener">${esc(p.docUrl)}</a></div>`; }
+      }
+      if(p.kind === 'arg'){
+        const steps = (p.argSteps||'').split('\n').filter(x=>x.trim());
+        html += '<div class="chain">';
+        steps.forEach((s,i) => { html += `<div class="step"><b>前提 ${i+1}</b>${esc(s)}</div>${i<steps.length-1?'<div class="arrow">↓</div>':''}`; });
+        if(p.argConcl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a4632;display:block">結論</b>${esc(p.argConcl)}</div>`;
+        html += '</div>';
+      }
+      if(p.kind === 'gh'){
+        html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#2dba4e">⌥</span>
+          <span><span class="t">${esc(p.ghTitle||'(無題)')}</span><span class="d">${esc(p.ghRepo||'')}</span></span></div>`;
+      }
+      html += `<div class="actions">
+        <button data-copy="${p.ts}">本文をコピー</button>
+        <button data-gh="${p.ts}">GitHub で公開</button>
+        <button data-del="${p.ts}">削除</button></div>`;
+      d.innerHTML = html;
+      feed.appendChild(d);
+      // doc download link
+      if(p.kind === 'doc' && p.doc){
+        const holder = d.querySelector('#dl-' + p.ts);
+        if(holder){ const a = document.createElement('a'); a.href=p.doc; a.download=p.docName; a.className='btn'; a.textContent='ダウンロード'; a.style.marginTop='10px'; holder.appendChild(a); }
+      }
+    });
+    $('emptyMsg').style.display = n ? 'none' : 'block';
+  }
+
+  // ---------- resize image ----------
+  function resizeImage(file, cb){
+    const r = new FileReader();
+    r.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 900;
+        const s = Math.min(1, max / img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.72));
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  function readAsDataURL(file, cb){ const r = new FileReader(); r.onload = e => cb(e.target.result); r.readAsDataURL(file); }
+
+  // ---------- save ----------
+  $('saveBtn').onclick = () => {
+    const kind = $('pkind').value;
+    const p = { ts: Date.now(), kind, lang: $('plang').value, name: $('pname').value.trim(),
+                text: $('ptext').value.trim() };
+    const msg = $('composeMsg');
+    if(kind === 'link'){ p.link = $('plink').value.trim(); p.linkTitle = $('plinktitle').value.trim(); p.linkDesc = $('plinkdesc').value.trim();
+      if(!p.link){ msg.textContent = 'URL を入れてください。'; return; } }
+    if(kind === 'arg'){ p.argSteps = $('argSteps').value.trim(); p.argConcl = $('argConcl').value.trim();
+      if(!p.argSteps && !p.argConcl){ msg.textContent = '前提か結論を入れてください。'; return; } }
+    if(kind === 'gh'){ p.ghRepo = $('ghRepo').value.trim(); p.ghTitle = $('ghTitle').value.trim(); }
+    if(kind === 'doc'){ p.docUrl = $('pdocurl').value.trim(); }
+
+    const finish = () => {
+      posts.push(p);
+      if(!save(posts)){ alert('保存できませんでした（容量オーバーの可能性）。画像や添付を小さくしてください。'); posts.pop(); return; }
+      msg.textContent = '保存しました。上のタブ「投稿を読む」でどうぞ。';
+      $('ptext').value = ''; $('plink').value=''; $('plinktitle').value=''; $('plinkdesc').value='';
+      $('argSteps').value=''; $('argConcl').value=''; $('ghTitle').value='';
+      $('pimg').value=''; $('pdoc').value='';
+      render();
+    };
+
+    if(kind === 'image'){
+      const f = $('pimg').files[0];
+      if(!f){ msg.textContent = '画像を選んでください。'; return; }
+      resizeImage(f, dataUrl => { p.img = dataUrl; finish(); });
+      return;
+    }
+    if(kind === 'doc'){
+      const f = $('pdoc').files[0];
+      if(f){
+        if(f.size > 1.8*1024*1024){ msg.textContent = 'ファイルが大きすぎます（1.8MB まで）。外部リンクを使ってください。'; return; }
+        p.docName = f.name; p.docType = f.type || '';
+        readAsDataURL(f, dataUrl => { p.doc = dataUrl; finish(); });
+      } else { finish(); }
+      return;
+    }
+    finish();
+  };
+
+  // ---------- GitHub issue URL for a post ----------
+  function issueUrl(p){
+    const repo = p.ghRepo || 'jonason92/whitehead-concept-of-nature';
+    let body = '';
+    if(p.text) body += p.text + '\n\n';
+    if(p.kind === 'arg'){
+      (p.argSteps||'').split('\n').filter(x=>x.trim()).forEach((s,i)=> body += `- 前提${i+1}: ${s}\n`);
+      body += '\n**結論:** ' + (p.argConcl||'') + '\n\n';
+    }
+    if(p.link) body += `\nLink: ${p.link}\n`;
+    if(p.docUrl) body += `\nDoc: ${p.docUrl}\n`;
+    body += `\n— ${p.name||'匿名'} via Sajon Commons (${new Date(p.ts).toLocaleString('ja-JP')})`;
+    const title = p.ghTitle || (p.text||'').split('\n')[0].slice(0,80) || 'Sajon Commons post';
+    return `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  }
+
+  // ---------- feed actions ----------
+  $('feed').addEventListener('click', e => {
+    const t = e.target;
+    if(t.dataset.copy){
+      const p = posts.find(x => x.ts == t.dataset.copy);
+      if(p){ navigator.clipboard.writeText(p.text || p.argConcl || p.link || ''); t.textContent = 'コピーしました'; setTimeout(()=>t.textContent='本文をコピー', 1500); }
+    }
+    if(t.dataset.gh){
+      const p = posts.find(x => x.ts == t.dataset.gh);
+      if(p) window.open(issueUrl(p), '_blank', 'noopener');
+    }
+    if(t.dataset.del){
+      if(confirm('この投稿をこの端末から消しますか？')){ posts = posts.filter(x => x.ts != t.dataset.del); save(posts); render(); }
+    }
+  });
+
+  // ---------- export / import / clear ----------
+  $('exportBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify(posts, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'sajon-commons-export.json'; a.click();
+  };
+  $('importFile').onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try { const arr = JSON.parse(ev.target.result); if(Array.isArray(arr)){ posts = posts.concat(arr); save(posts); render(); } } catch(err){ alert('読み込めませんでした'); }
+    };
+    r.readAsText(f);
+  };
+  $('clearBtn').onclick = () => { if(confirm('この端末の投稿をすべて消します。よろしいですか？')){ posts = []; save(posts); render(); } };
+
+  // ---------- inquiry ----------
+  $('iqSend').onclick = () => {
+    const name = $('iqName').value.trim(), mail = $('iqMail').value.trim();
+    const type = $('iqType').value, text = $('iqText').value.trim();
+    if(!text){ $('iqMsg').textContent = '内容を書いてください。'; return; }
+    const subj = `[Sajon Commons] ${type} — ${name || 'お問い合わせ'}`;
+    const body = `種類: ${type}\nお名前: ${name}\n返信先: ${mail}\n\n${text}\n\n— 送信日: ${new Date().toLocaleString('ja-JP')}`;
+    window.location.href = `mailto:jonason@protonmail.ch?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    $('iqMsg').textContent = 'メールソフトが開きます。内容は公開されません。';
+  };
+
+  // ---------- filter events ----------
+  $('q').oninput = render;
+  $('kf').onchange = render;
+
+  render();
+})();
+</script>
+</body>
+</html>
