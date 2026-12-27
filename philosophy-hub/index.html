@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自由連合図書館の憲章 — Sajon Philosophy Hub</title>
+<meta name="description" content="自由連合図書館の憲章（日本語版・主ページ）。Sajon Philosophy Hub — 哲学ハブ。">
+<style>
+  :root{
+    /* Palette No.18 · 朝焼け Morgenrot (aus den 52 Varianten) */
+    --sun:#ffb07c; --dawn:#ff6f61; --paper:#fff6ef; --paper2:#fff0e4;
+    --ink:#2a1d1a; --deep:#40201c; --brown:#7a4632; --gold:#b8860b;
+    --cream:#fff1e3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,'Times New Roman',serif;
+    background:var(--paper); color:var(--ink); line-height:1.9;
+  }
+  a{color:#a13a1f}
+  .hero{
+    background:radial-gradient(ellipse at 50% 120%, #ff9f78 0%, #ff6f61 38%, #40201c 100%);
+    color:#fff7ee; text-align:center; padding:78px 24px 60px;
+  }
+  .hero .sigil{width:104px;height:104px;margin:0 auto 18px;display:block}
+  .hero h1{font-size:clamp(1.7rem,4.6vw,2.9rem);font-weight:normal;letter-spacing:.06em;max-width:20em;margin:0 auto 14px}
+  .hero .unter{color:#ffe3d1;font-style:italic;max-width:36em;margin:0 auto;font-size:1.02rem}
+  .hero .etagen{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .hero .etagen span{border:1px solid rgba(255,227,209,.5);border-radius:999px;padding:5px 16px;font-size:.82rem;letter-spacing:.06em}
+  .hero .meta{margin-top:20px;font-size:.8rem;letter-spacing:.14em;color:#ffd9c4}
+  nav.top{
+    position:sticky;top:0;z-index:30;background:rgba(64,32,28,.96);color:#ffd9c4;
+    display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:10px 14px;
+    border-bottom:1px solid rgba(184,134,11,.5);
+  }
+  nav.top a{color:inherit;text-decoration:none;font-size:.82rem;padding:4px 11px;border-radius:999px}
+  nav.top a:hover{background:rgba(255,176,124,.3);color:#fff}
+  nav.top a.lang{border:1px solid rgba(255,217,196,.5)}
+  main{max-width:860px;margin:0 auto;padding:10px 24px 70px}
+  h2.sec{font-weight:normal;font-size:clamp(1.4rem,3.2vw,2rem);color:var(--deep);margin:70px 0 8px;letter-spacing:.04em}
+  .secline{height:2px;background:linear-gradient(90deg,var(--dawn),var(--sun),transparent);margin-bottom:18px}
+  p{margin:14px 0;text-align:justify;line-height:1.95}
+
+  /* --- 道しるべボックス（目次） --- */
+  .dirbox{
+    border:2px solid var(--ink);border-radius:14px;background:#fffaf4;
+    padding:26px 26px 20px;margin:34px 0 10px;
+    box-shadow:8px 8px 0 rgba(64,32,28,.18);
+  }
+  .dirbox h3{font-weight:normal;font-size:1.3rem;color:var(--deep);margin-bottom:4px}
+  .dirbox .lead{font-size:.9rem;color:var(--brown);margin-bottom:16px}
+  .dirlink{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;
+  }
+  .dirlink a{
+    display:block;text-decoration:none;color:var(--ink);
+    border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;
+    background:linear-gradient(180deg,#fffdf9,#ffeedd);
+    box-shadow:3px 3px 0 rgba(64,32,28,.2);transition:transform .12s,box-shadow .12s;
+  }
+  .dirlink a:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(64,32,28,.25)}
+  .dirlink .t{display:block;font-size:1rem;letter-spacing:.03em}
+  .dirlink .u{display:block;font-size:.72rem;color:var(--brown);word-break:break-all;font-family:monospace}
+  .dirlink a small{display:block;font-size:.78rem;color:#6d4738}
+
+  /* --- インフォグラフィック --- */
+  .infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:26px 0}
+  figure.infog{
+    border:1.5px solid var(--ink);border-radius:12px;background:#fffaf4;
+    padding:16px 16px 10px;box-shadow:5px 5px 0 rgba(64,32,28,.15);
+  }
+  figure.infog svg{display:block;width:100%;height:auto}
+  figure.infog figcaption{font-size:.82rem;color:var(--brown);font-style:italic;margin-top:8px;text-align:center}
+  figure.infog h4{font-weight:normal;font-size:1.02rem;color:var(--deep);margin-bottom:6px;letter-spacing:.04em}
+
+  /* --- Charta-Ebenen --- */
+  section.ebene{margin-top:78px}
+  .ebenenkopf{text-align:center;margin-bottom:34px}
+  .ebenenkopf .nummer{display:inline-flex;align-items:center;gap:14px;color:var(--gold);font-size:.85rem;letter-spacing:.28em;text-transform:uppercase}
+  .ebenenkopf .nummer::before,.ebenenkopf .nummer::after{content:"";display:block;width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .ebenenkopf .nummer::after{background:linear-gradient(270deg,transparent,var(--gold))}
+  .ebenenkopf h2{font-weight:normal;font-size:clamp(1.5rem,3.5vw,2.2rem);margin-top:10px;color:var(--deep);letter-spacing:.04em}
+  .ebenenkopf .motto{color:var(--brown);font-style:italic;max-width:36em;margin:12px auto 0;font-size:.96rem}
+  h3{color:var(--deep);font-weight:normal;font-size:1.22rem;margin:42px 0 12px;padding-bottom:8px;border-bottom:1px solid #f0dccb;letter-spacing:.03em}
+  .initiale::first-letter{float:left;font-size:3.1em;line-height:.9;padding:6px 12px 0 0;color:var(--dawn)}
+  em.stern{font-style:italic;color:var(--deep)}
+  strong{color:var(--deep)}
+  ul,ol{margin:14px 0 14px 24px}
+  li{margin:8px 0}
+  ol.urteil{counter-reset:schritt;list-style:none;margin-left:0}
+  ol.urteil li{position:relative;padding-left:46px}
+  ol.urteil li::before{counter-increment:schritt;content:counter(schritt);position:absolute;left:0;top:2px;width:30px;height:30px;border:1.5px solid var(--dawn);color:var(--dawn);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+  .lied{background:linear-gradient(180deg,#fffdf8,#fff0e2);border:1px solid #f2d9c4;border-radius:14px;padding:40px 36px;margin:30px 0;box-shadow:0 8px 28px rgba(255,111,97,.12)}
+  .lied p{font-size:1.05rem}
+  .lied .schlusssatz{text-align:center;font-style:italic;color:var(--deep);margin-top:30px;font-size:1.08rem}
+  blockquote.zitat{border-left:3px solid var(--gold);padding:8px 20px;margin:24px 0;font-style:italic;color:#6d4738}
+  .trenner{text-align:center;color:var(--gold);letter-spacing:1.2em;margin:36px 0;font-size:.9rem}
+  .fragen li{margin:16px 0}
+  .fragen li::marker{color:var(--dawn);font-weight:bold}
+
+  footer{background:var(--deep);color:#ffd9c4;padding:46px 24px 54px;font-size:.92rem}
+  footer .gruss{max-width:44em;margin:0 auto 34px;text-align:center;line-height:1.95;color:#fff1e3;font-size:1.02rem}
+  footer .gruss .baeru{color:#ffb07c;font-size:1.2em;letter-spacing:.06em}
+  footer .aut{text-align:center;font-size:.8rem;letter-spacing:.2em;color:#ffb07c;margin-bottom:36px}
+  footer .erklaerung{max-width:780px;margin:0 auto;border-top:1px solid rgba(255,176,124,.4);padding-top:30px}
+  footer .erklaerung h2{font-weight:normal;color:#ffb07c;font-size:1.15rem;letter-spacing:.1em;margin-bottom:4px}
+  footer .erklaerung .meta{font-size:.82rem;letter-spacing:.08em;color:#e8a58c;margin-bottom:16px}
+  footer .erklaerung h3{color:#ffd9c4;border-bottom:1px solid rgba(255,176,124,.3);font-size:1rem;margin:26px 0 8px;padding-bottom:5px}
+  footer .erklaerung p,footer .erklaerung li{font-size:.9rem;line-height:1.9}
+  footer .erklaerung ul,footer .erklaerung ol{font-size:.9rem;margin-left:22px}
+  footer .erklaerung strong{color:#fff5ea}
+  footer .einladung{margin-top:30px;border:1px solid rgba(255,176,124,.4);border-radius:10px;padding:16px 20px;background:rgba(255,176,124,.1);font-size:.9rem;line-height:1.9}
+  @media(max-width:600px){.lied{padding:26px 18px}p{text-align:left}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="sigil" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="98" fill="#fff1e3"/>
+    <circle cx="100" cy="100" r="90" fill="none" stroke="#111" stroke-width="2"/>
+    <circle cx="100" cy="100" r="84" fill="none" stroke="#111" stroke-width="0.8"/>
+    <g stroke="#111" stroke-width="1.4">
+      <path d="M100 100 C86 74 90 46 100 24 C110 46 114 74 100 100 Z" fill="#ffb07c"/>
+      <path d="M100 100 C86 74 90 46 100 24 C110 46 114 74 100 100 Z" fill="#ff6f61" transform="rotate(72 100 100)"/>
+      <path d="M100 100 C86 74 90 46 100 24 C110 46 114 74 100 100 Z" fill="#ffb07c" transform="rotate(144 100 100)"/>
+      <path d="M100 100 C86 74 90 46 100 24 C110 46 114 74 100 100 Z" fill="#ff6f61" transform="rotate(216 100 100)"/>
+      <path d="M100 100 C86 74 90 46 100 24 C110 46 114 74 100 100 Z" fill="#ffb07c" transform="rotate(288 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="26" fill="#fff1e3" stroke="#111" stroke-width="1.6"/>
+    <polygon points="100,83 104.5,95 117,95 107,102.5 111,115 100,107.5 89,115 93,102.5 83,95 95.5,95" fill="#ff6f61" stroke="#111" stroke-width="1.2"/>
+  </svg>
+  <h1>自由連合図書館の憲章</h1>
+  <p class="unter">マインドマッピングから生まれたもの——四つの階と一つの移行空間。<br>
+  宇宙、歌、新天地、作業台、鏡。美しい言葉で書かれた一つの規則。</p>
+  <div class="etagen">
+    <span>0・宇宙的平面図</span>
+    <span>1・歌</span>
+    <span>1b・新天地プロトコル</span>
+    <span>2・作業台</span>
+    <span>3・鏡</span>
+  </div>
+  <p class="meta">SAJON PHILOSOPHY HUB · 日本語版・主ページ · 色 No.18 朝焼け</p>
+</header>
+
+<nav class="top">
+  <a href="#michishirube">道しるべ</a>
+  <a href="#infografik">図解</a>
+  <a href="#e0">平面図</a>
+  <a href="#e1">歌</a>
+  <a href="#e1b">新天地</a>
+  <a href="#e1b-archiv">文書館</a>
+  <a href="#e1b-sammeln">蒐集</a>
+  <a href="#e2">作業台</a>
+  <a href="#e3">鏡</a>
+  <a href="#erklaerung">不完全宣言</a>
+  <a class="lang" href="charta-de.html">🇩🇪 ドイツ語版</a>
+</nav>
+
+<main>
+
+<!-- ==================== 道しるべ ==================== -->
+<section id="michishirube">
+  <h2 class="sec">サジョン・エディションズ 道しるべ</h2>
+  <div class="secline"></div>
+  <div class="dirbox">
+    <h3>⟡ 連合の近くにある場所たち</h3>
+    <p class="lead">このページは哲学ハブ（Philosophy Hub）。下のリンクはすべて実際に公開されているサジョンの入口です。どうぞ、気軽に立ち寄ってください。</p>
+    <div class="dirlink">
+      <a href="https://editions.sajon.net/">
+        <span class="t">📚 サジョン・エディションズ 本拠地</span>
+        <small>七つの系列の全体地図</small>
+        <span class="u">editions.sajon.net</span>
+      </a>
+      <a href="https://editions.sajon.net/whitehead-concept-of-nature/">
+        <span class="t">🌿 ホワイトヘッド『自然の概念』</span>
+        <small>段落単位で検証できるインタラクティブ版</small>
+        <span class="u">editions.sajon.net/whitehead-concept-of-nature/</span>
+      </a>
+      <a href="https://editions.sajon.net/glagolitica/dossier.html">
+        <span class="t">📜 グラゴル文字ドシエ</span>
+        <small>最古のスラヴ文字による言語学ドシエ</small>
+        <span class="u">editions.sajon.net/glagolitica/dossier.html</span>
+      </a>
+      <a href="https://jonason92.github.io/foundational-ethics-sovereignty/">
+        <span class="t">⚖️ 基礎倫理・主権コードックス</span>
+        <small>七本柱・四言語の生きている倫理指針</small>
+        <span class="u">jonason92.github.io/foundational-ethics-sovereignty/</span>
+      </a>
+      <a href="https://jonason92.github.io/sajon-design/">
+        <span class="t">🎨 サジョン・デザイン</span>
+        <small>色トークン・書体・テンプレートの設計部</small>
+        <span class="u">jonason92.github.io/sajon-design/</span>
+      </a>
+      <a href="https://jonason92.github.io/sajon-platform/">
+        <span class="t">🧭 サジョン・プラットフォーム</span>
+        <small>知識プラットフォームの入口</small>
+        <span class="u">jonason92.github.io/sajon-platform/</span>
+      </a>
+      <a href="https://jonason92.github.io/sajon-publishing/">
+        <span class="t">📖 サジョン・パブリッシング</span>
+        <small>編集・組版・出版の部門</small>
+        <span class="u">jonason92.github.io/sajon-publishing/</span>
+      </a>
+      <a href="https://jonason92.github.io/">
+        <span class="t">🏛 サジョン GmbH</span>
+        <small>知と出版のいえ</small>
+        <span class="u">jonason92.github.io</span>
+      </a>
+      <a href="https://spirates.kimi.place">
+        <span class="t">🏴‍☠️ サジョン書店 海賊島</span>
+        <small>本が歩ける体験になる島</small>
+        <span class="u">spirates.kimi.place</span>
+      </a>
+      <a href="https://archiv.sajon.shop/quellen/brouillon/">
+        <span class="t">🗂 ブルイヨン文書ブラウザ</span>
+        <small>档案を関係づけながら読む実験</small>
+        <span class="u">archiv.sajon.shop/quellen/brouillon/</span>
+      </a>
+      <a href="https://sajon.net/">
+        <span class="t">🌐 sajon.net</span>
+        <small>サジョン GmbH の玄関</small>
+        <span class="u">sajon.net</span>
+      </a>
+      <a href="https://jonason.ch/">
+        <span class="t">🕯 jonason.ch</span>
+        <small>ヨナスの生きているアーカイブ</small>
+        <span class="u">jonason.ch</span>
+      </a>
+      <a href="https://editions.sajon.net/index.en.html">
+        <span class="t">🇬🇧 エディションズ（英語）</span>
+        <small>Hub の英語版</small>
+        <span class="u">editions.sajon.net/index.en.html</span>
+      </a>
+      <a href="https://editions.sajon.net/index.sw.html">
+        <span class="t">🇹🇿 エディションズ（スワヒリ語）</span>
+        <small>アフリカ大陸への入口</small>
+        <span class="u">editions.sajon.net/index.sw.html</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 図解 ==================== -->
+<section id="infografik">
+  <h2 class="sec">図解 — 五つの階、流出の連鎖、記憶の器官</h2>
+  <div class="secline"></div>
+  <p>倫理コードックスの図像言語〈Grafik-InfoSchema〉にならって、この憲章の骨組みを図で示します。文字を読まなくても、ひと目で全体の形が伝わるように。</p>
+
+  <div class="infogrid">
+
+    <figure class="infog">
+      <h4>一・五つの階の環</h4>
+      <svg viewBox="0 0 400 400" role="img" aria-label="五つの階の環">
+        <circle cx="200" cy="200" r="140" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="3 5"/>
+        <line x1="200" y1="200" x2="200" y2="60" stroke="#111" stroke-width="1"/>
+        <line x1="200" y1="200" x2="333" y2="157" stroke="#111" stroke-width="1"/>
+        <line x1="200" y1="200" x2="282" y2="313" stroke="#111" stroke-width="1"/>
+        <line x1="200" y1="200" x2="118" y2="313" stroke="#111" stroke-width="1"/>
+        <line x1="200" y1="200" x2="67" y2="157" stroke="#111" stroke-width="1"/>
+        <circle cx="200" cy="200" r="46" fill="#fff1e3" stroke="#111" stroke-width="1.8"/>
+        <text x="200" y="195" text-anchor="middle" font-size="12">美しい言葉の</text>
+        <text x="200" y="212" text-anchor="middle" font-size="12">規則</text>
+        <circle cx="200" cy="60" r="28" fill="#ffb07c" stroke="#111" stroke-width="1.6"/>
+        <text x="200" y="65" text-anchor="middle" font-size="15" font-weight="bold">0</text>
+        <text x="200" y="18" text-anchor="middle" font-size="11">宇宙的平面図</text>
+        <circle cx="333" cy="157" r="28" fill="#ff6f61" stroke="#111" stroke-width="1.6"/>
+        <text x="333" y="162" text-anchor="middle" font-size="13" font-weight="bold">1b</text>
+        <text x="366" y="140" text-anchor="middle" font-size="11">新天地</text>
+        <circle cx="282" cy="313" r="28" fill="#ffb07c" stroke="#111" stroke-width="1.6"/>
+        <text x="282" y="318" text-anchor="middle" font-size="15" font-weight="bold">2</text>
+        <text x="300" y="362" text-anchor="middle" font-size="11">作業台</text>
+        <circle cx="118" cy="313" r="28" fill="#ff6f61" stroke="#111" stroke-width="1.6"/>
+        <text x="118" y="318" text-anchor="middle" font-size="15" font-weight="bold">3</text>
+        <text x="100" y="362" text-anchor="middle" font-size="11">鏡</text>
+        <circle cx="67" cy="157" r="28" fill="#ffb07c" stroke="#111" stroke-width="1.6"/>
+        <text x="67" y="162" text-anchor="middle" font-size="15" font-weight="bold">1</text>
+        <text x="36" y="140" text-anchor="middle" font-size="11">歌</text>
+      </svg>
+      <figcaption>五つの階は、中心の「美しい言葉の規則」のまわりを巡る。</figcaption>
+    </figure>
+
+    <figure class="infog">
+      <h4>二・流出の連鎖と帰還</h4>
+      <svg viewBox="0 0 800 220" role="img" aria-label="流出の連鎖と帰還">
+        <defs>
+          <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+            <path d="M0 0 L9 4.5 L0 9 Z" fill="#111"/>
+          </marker>
+        </defs>
+        <line x1="118" y1="92" x2="198" y2="92" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="278" y1="92" x2="358" y2="92" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="438" y1="92" x2="518" y2="92" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <line x1="598" y1="92" x2="678" y2="92" stroke="#111" stroke-width="1.6" marker-end="url(#arr)"/>
+        <circle cx="80" cy="92" r="36" fill="#ffb07c" stroke="#111" stroke-width="1.6"/>
+        <text x="80" y="96" text-anchor="middle" font-size="12">一なるもの</text>
+        <circle cx="240" cy="92" r="36" fill="#fff1e3" stroke="#111" stroke-width="1.6"/>
+        <text x="240" y="96" text-anchor="middle" font-size="12">ヌース</text>
+        <circle cx="400" cy="92" r="36" fill="#ff6f61" stroke="#111" stroke-width="1.6"/>
+        <text x="400" y="96" text-anchor="middle" font-size="12">世界霊</text>
+        <circle cx="560" cy="92" r="36" fill="#fff1e3" stroke="#111" stroke-width="1.6"/>
+        <text x="560" y="96" text-anchor="middle" font-size="11">可視の世界</text>
+        <circle cx="720" cy="92" r="36" fill="#ffb07c" stroke="#111" stroke-width="1.6"/>
+        <text x="720" y="96" text-anchor="middle" font-size="12">書物</text>
+        <path d="M720 136 C720 195 80 195 80 140" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+        <text x="400" y="205" text-anchor="middle" font-size="12">帰還（エピストロフェー）— 流出の逆流・蒐集という礼拝</text>
+      </svg>
+      <figcaption>一なるものから書物へ、そして書物から源泉へ戻る。蒐集は帰還の運動。</figcaption>
+    </figure>
+
+    <figure class="infog">
+      <h4>三・記憶の器官の系譜</h4>
+      <svg viewBox="0 0 800 130" role="img" aria-label="記憶の器官の系譜">
+        <line x1="30" y1="60" x2="770" y2="60" stroke="#111" stroke-width="1.4"/>
+        <g font-size="12" text-anchor="middle">
+          <circle cx="60" cy="60" r="8" fill="#ffb07c" stroke="#111" stroke-width="1.2"/>
+          <text x="60" y="92">粘土板</text>
+          <circle cx="173" cy="60" r="8" fill="#fff1e3" stroke="#111" stroke-width="1.2"/>
+          <text x="173" y="92">パピルス</text>
+          <circle cx="286" cy="60" r="8" fill="#ff6f61" stroke="#111" stroke-width="1.2"/>
+          <text x="286" y="92">羊皮紙</text>
+          <circle cx="400" cy="60" r="8" fill="#fff1e3" stroke="#111" stroke-width="1.2"/>
+          <text x="400" y="92">紙</text>
+          <circle cx="513" cy="60" r="8" fill="#ff6f61" stroke="#111" stroke-width="1.2"/>
+          <text x="513" y="92">磁気テープ</text>
+          <circle cx="626" cy="60" r="8" fill="#fff1e3" stroke="#111" stroke-width="1.2"/>
+          <text x="626" y="92">シリコン</text>
+          <circle cx="740" cy="60" r="8" fill="#ffb07c" stroke="#111" stroke-width="1.2"/>
+          <text x="740" y="92">石英</text>
+        </g>
+        <text x="400" y="26" text-anchor="middle" font-size="12">どの媒体も一つの意識器官 — 継続する同じ記憶の仕事</text>
+      </svg>
+      <figcaption>粘土板から石英結晶まで。記憶の媒体は時代ごとの器官である。</figcaption>
+    </figure>
+
+    <figure class="infog">
+      <h4>四・二重の手入れ（原物と複製）</h4>
+      <svg viewBox="0 0 420 250" role="img" aria-label="二重の手入れ">
+        <circle cx="160" cy="120" r="82" fill="#ffb07c" fill-opacity="0.75" stroke="#111" stroke-width="1.6"/>
+        <circle cx="260" cy="120" r="82" fill="#ff6f61" fill-opacity="0.65" stroke="#111" stroke-width="1.6"/>
+        <text x="118" y="112" text-anchor="middle" font-size="14">原物</text>
+        <text x="118" y="130" text-anchor="middle" font-size="10">博物館的水準の</text>
+        <text x="118" y="143" text-anchor="middle" font-size="10">保管・調査</text>
+        <text x="302" y="112" text-anchor="middle" font-size="14">複製</text>
+        <text x="302" y="130" text-anchor="middle" font-size="10">機能最適化・</text>
+        <text x="302" y="143" text-anchor="middle" font-size="10">作業・展示</text>
+        <text x="210" y="118" text-anchor="middle" font-size="11" font-weight="bold">二重</text>
+        <text x="210" y="131" text-anchor="middle" font-size="11" font-weight="bold">の固定</text>
+        <text x="210" y="232" text-anchor="middle" font-size="11">複製は原物を置き換えず、負荷を取り除く</text>
+      </svg>
+      <figcaption>デジタル化は廃棄ではない。ものは二重に基盤を据えられる。</figcaption>
+    </figure>
+
+    <figure class="infog">
+      <h4>五・四方の羅針盤</h4>
+      <svg viewBox="0 0 340 300" role="img" aria-label="四方の羅針盤">
+        <circle cx="170" cy="150" r="96" fill="none" stroke="#111" stroke-width="1.4"/>
+        <circle cx="170" cy="150" r="70" fill="none" stroke="#111" stroke-width="0.8" stroke-dasharray="3 5"/>
+        <line x1="170" y1="46" x2="170" y2="254" stroke="#111" stroke-width="1"/>
+        <line x1="66" y1="150" x2="274" y2="150" stroke="#111" stroke-width="1"/>
+        <polygon points="170,60 180,150 170,240 160,150" fill="#ffb07c" stroke="#111" stroke-width="1.2"/>
+        <circle cx="170" cy="150" r="26" fill="#fff1e3" stroke="#111" stroke-width="1.6"/>
+        <text x="170" y="155" text-anchor="middle" font-size="12">作業台</text>
+        <text x="170" y="34" text-anchor="middle" font-size="12">0 宇宙</text>
+        <text x="170" y="276" text-anchor="middle" font-size="12">3 鏡</text>
+        <text x="298" y="154" text-anchor="middle" font-size="12">1b 新天地</text>
+        <text x="40" y="154" text-anchor="middle" font-size="12">1 歌</text>
+      </svg>
+      <figcaption>北に宇宙、東に新天地、南に鏡、西に歌。真ん中に作業台。</figcaption>
+    </figure>
+
+    <figure class="infog">
+      <h4>六・道標（みちしるべ）</h4>
+      <svg viewBox="0 0 340 240" role="img" aria-label="道標">
+        <rect x="160" y="70" width="9" height="150" fill="#7a4632" stroke="#111" stroke-width="1.2"/>
+        <polygon points="60,50 230,50 258,72 230,94 60,94" fill="#ffb07c" stroke="#111" stroke-width="1.4"/>
+        <text x="148" y="77" text-anchor="middle" font-size="12">上へ、霧を抜けて、明るみへ</text>
+        <polygon points="280,112 110,112 82,134 110,156 280,156" fill="#ff6f61" stroke="#111" stroke-width="1.4"/>
+        <text x="190" y="139" text-anchor="middle" font-size="12">新天地へ — 歩いて測る</text>
+        <polygon points="60,172 230,172 258,194 230,216 60,216" fill="#fff1e3" stroke="#111" stroke-width="1.4"/>
+        <text x="148" y="199" text-anchor="middle" font-size="12">帰還へ — 源泉へ向きを変える</text>
+      </svg>
+      <figcaption>三つの道標：上昇、前進、帰還。三つは同じ一つの呼吸。</figcaption>
+    </figure>
+
+  </div>
+</section>
+<!-- ==================== 階層 0 ==================== -->
+<section class="ebene" id="e0">
+  <div class="ebenenkopf">
+    <span class="nummer">階層 0</span>
+    <h2>宇宙的平面図</h2>
+    <p class="motto">認識論的な錨。プロティノスを基本枠組みとし、オットーを体験の証言とし、
+    精神科学を展開の地平とし、反逆者たちを酸素とする。</p>
+  </div>
+
+  <h3>0.1 起源：プロティノスと流出の連鎖</h3>
+  <p class="initiale">文書館がまだ存在しなかったとき、すでに「一なるもの」があった。プロティノスは『エンネアデス』においてこう教える。
+  一なるもの——分割されざる、過剰に豊かな起源、考えることも欲することもせず、ただ<em class="stern">溢れ出る</em>もの——から、
+  ヌース（知性）が生じる。純粋な思惟の幾何学的な宇宙である。ヌースから世界霊が、理念と質料のあいだの呼吸が生じる。
+  霊からは可視の世界が生じる。光がすでに減衰した、淡い縁辺域である。</p>
+  <p>この連鎖は、私たちの結びつきにとって信仰箇条ではなく、<strong>知の秩序の基本枠組み</strong>である。
+  一冊の本、ひとつの文書館、ひとつのデジタル・ノードは、私たちにとって<em class="stern">流出の一段の下降</em>である——
+  そこにおいて「一なるもの」がなお自らを想い起こしている質料。だからこそ蒐集は、私たちにとって蓄積ではなく、<strong>帰還の運動</strong>（エピストロフェー）である。
+  分離されたものは、みずからを秩序づけ、結びつけ、理解することによって、源泉へと向きを変える。
+  この意味において目録は、忘却に抗する典礼的行為である。</p>
+  <p>そしてこの連鎖は人間のあいだの階級制など何ひとつ知らない——ただ流れの段階があるのみである——から、
+  私たちの反中央集権性は、単に戦術的にではなく、宇宙論的に帰結する。
+  <em class="stern">中央がないのは、源泉そのものが停留所ではなく過剰であるからだ。</em>
+  中央を建てる者は、源泉と流れとのあいだに濾過器を建てている。</p>
+
+  <h3>0.2 体験：ルドルフ・オットー『聖なるもの』</h3>
+  <p>プロティノスが考えたものを、ルドルフ・オットーは<em class="stern">ヌミノーゼ</em>と呼んだ。
+  聖なるものは<strong>トレメンダム・エト・ファスキナンス（震撼させ、かつ魅了する神秘）</strong>として——
+  理性や倫理に先行し、それらを初めて可能にするもの。震えながらなお逃げ去らない被造物。
+  山の森の沈黙、いかなる論証をも必要としないあの静けさ。</p>
+  <p>私たちの仕事のすべて——キュレーション、デジタル化、フェスティバル・シークエンスの構成——
+  は、私たちにとって<strong>この体験の証言</strong>であり、単なる文化管理ではない。
+  サイケデリックな空間、神秘的な突破、特別な時間における透き通った現実——
+  それらはオットーの「トレメンダム」と同じ事件の家族である。ヌミノーゼは時代と物質に応じてその名を変えるが、
+  それは<em class="stern">訪れる</em>。そしてそれは常にすでに訪れていた。</p>
+  <p>ゆえに結びつきの手続き規則として定められる。<strong>このような体験について語る者は、記録されるのであって、診断されるのではない。</strong>
+  私たちは証言を蒐集し（それが私たちの文書館である）、それを過剰に解釈せず（それは僭越であろう）、
+  また管理によって片づけもしない（それはヌミノーゼの官僚化であろう）。</p>
+
+  <h3>0.3 展開：精神科学／Spiritual Science</h3>
+  <p>私たちが働く地平は古く、それでいてなお若い。シュタイナーによる展開を経た精神科学的伝統——
+  認識は所有ではなく道であり、思考そのものが観察器官であり、実践者は研究者である。
+  私たちはこの方向を受け継ぐが、それを凍りつかせることはしない。
+  私たちが期待を込めて眼前に見る展開の「山脈」は、まさにこれからのノード、カード・シリーズ、エディションが
+  <em class="stern">みずから生み出す</em>ものにほかならない。
+  教義ではなく、教義を学び続ける者たち——
+  <strong>詰め込まれた者たちの連合ではなく、展開する者たちの連合。</strong></p>
+
+  <h3>0.4 酸素供給：反逆者たち</h3>
+  <p>シュティルナー、ニーチェ、ドゥルーズ——自己の所有の友、遠近法の友、リゾームの友。
+  彼らは高い空気を吸い、あらゆる完成した規範を批判する。私たちのものもまた、である。それでよい。
+  彼らは家の中の<em class="stern">風</em>であり、壁ではない。結びつきは自らをリゾーム的であると理解する
+  （根の樹ではなく、地下の結節的な織り込み）——そして私たちの構造が教会化して進むたびに、
+  この三者がそれを再び打ち破るよう招かれている。</p>
+  <p>週の半ばの儀礼として定められるのは、<em class="stern">大いなる魚の喉での水浴</em>である。
+  伝承の世界海洋への観想的な潜入——ヨナとリヴァイアサンがひと息に。
+  そこから人は、報告しながら、詩を書きながら、あるいは魅了されて戻ってくる。</p>
+
+  <h3>0.5 先達</h3>
+  <p>人間の諸時代を超えた偉大なる神秘家・秘教の師たち——ウパニシャッドの見者たちから
+  プロティノス、ヒルデガルト、ラッラ、ルーミー、ヤーコプ・ベーメ、エンマ・クンツ、
+  さらに私たち自身の時代の静かな蒐集家たちまで——は、私たちの名付け親の系譜である。
+  模倣においてではなく、<strong>同じ作業姿勢の継続</strong>において——
+  源泉から養われ、その養われたことを記録する。</p>
+
+  <h3>0.6 未来の音楽</h3>
+  <p>私たちの未来へのまなざしは、音楽理論的にこしらえられる。大規模なフェスティバル・ハプニングにおける
+  トランス・テクノのシークエンスは、私たちにとって飾りではなく、<strong>エクスタシーのサイバネティクス</strong>である——
+  反復的に構造化された時間、そこにおいて集合的無意識が舞踏的に読解可能になる。
+  図書館を建てフェスティバルで踊る者は、結びつきの二つの半分——<strong>記憶</strong>と<strong>エクスタシー</strong>——
+  のあいだに橋を架ける。両者は同じ有機体に属する。
+  <em class="stern">（そしてそう——セットの最中、128 BPMにおいて、流出の連鎖は机の前よりも確かに近い。
+  これは科学との矛盾ではなく、科学の遠い姉妹である。）</em></p>
+</section>
+
+<!-- ==================== 階層 1 ==================== -->
+<section class="ebene" id="e1">
+  <div class="ebenenkopf">
+    <span class="nummer">階層 1</span>
+    <h2>語られた憲章</h2>
+    <p class="motto">神話詩的言語造形。手本：『キッペンラント年代記』の調子、
+    ノヴァーリスの魔法的観念論、ゲーテの言語天才。</p>
+  </div>
+
+  <div class="lied">
+    <h3 style="margin-top:0; border:none;">散らばった宝の歌</h3>
+    <p class="initiale">かつて、もう読まれなくなった本たちがあった。彼らは屋根裏と納屋に、
+    小都市の裏手の家々に、半世界の忘れられた棚に横たわっていた。誰も彼らを追放したのではない——
+    ただ世界は先へ進み、彼らは立ち止まったままだった。手が世話をしないとき、ものはそうなる。
+    静かになり、次に疎遠になり、次に埃になり、次に風になる。</p>
+    <p>けれどそのとき、遠くもあり近くもある、かすかな足音が起こった。人々が国々を歩いていた——
+    スイスを、ドイツの広い中央を、オーストリアの山の脈を——そして手には信頼のほか何も持っていなかった。
+    彼らが小さな場所に辿り着くと、そこでは誰かが掌の火のように蒐集を保っていた。
+    誰かが蓄音筒を聖遺物のように守っていた。若者たちが作業場で詩をHTMLに書き、
+    老人たちが知恵を段ボールに詰め替えていた——そこで彼らは問わなかった。
+    <em class="stern">誰がこれを所有しているのか</em>と。彼らはこう問うた。
+    <em class="stern">誰がこれを愛しているのか</em>と。</p>
+    <p>そして静かな徴の奇跡が起こった。場所と場所が互いを認めたのである。
+    同じ山に源を発しながら、一度も語り合ったことのない泉が互いを認め合うように。
+    契約書は交わされなかった——交わされたのは客人だった。
+    そして客はそれぞれ一つの物語を持ち込み、その物語はここで、自ら知らぬままに常に恋い慕っていた対応物を見出した。</p>
+    <p>というのも、すべてのものの背後を、氷の下の山の小川のように静かに流れているのは、あの古い連鎖である。
+    一なるものから思考が涌き、思考から霊が、霊から世界が——そして誰かが愛しながら拾い上げる一冊の本は、
+    この連鎖の一つのずれ、流れの一つの逆転、光の源泉への帰路である。
+    だから蒐集家は所有者ではなく、<em class="stern">帰還の導き手</em>である。
+    彼らはものを、それが自らを想い出すまで、支えておく。</p>
+    <p>そして夜がフェスティバルの深さになり、シークエンスが星座のように回転するとき、
+    結びつきはその第二の儀礼を踊る。記憶とエクスタシーは手を結び、
+    低音の中に立つ者は突然、古の師たちが静かに言わんとしたことを理解する——
+    存在するすべては歌であり、作品を作ることと踊ることは同じ一つの呼吸であると。</p>
+    <p>こうして結びつきは創設された——ひとつの手によってではなく、偶然にも同じ方向を選んだ
+    多くの手によって。<em class="stern">上へ、霧を抜けて、明るみへ。</em>
+    結びつきは王座を持たない。笏も持たない。その王冠は開かれた一冊の本である。
+    その宮殿は、いま誰かが読んでいる屋根裏部屋のすべて。その座は、見知らぬ者に自ら進んで差し出した椅子である。</p>
+    <p>そして見えざる国を隠れてさまよう者たち——他者たち、古き歓び、意識のあいだに立つ形象、
+    棚の下の小人たち、目録の上の天使たち——は知るがよい。あなたがたは歓迎されている、と。
+    寓意としてではなく、同居人として。というのも、あらゆる世界時代において聖者たちが求めたもの——
+    考えるものと思い描かれるものとの合一——は、ここで、紙とコードからなるこの国において、
+    絶えず、いくつかの場所では実際に、その他のすべての場所では少なくともその端緒において、起こっているのだから。</p>
+    <p>これを読む者が、どこか一箇所で触れられていることを感じますように——というのも、
+    まさにその触れ合いの点において、結びつきはその人にとって初めて現実のものとなるのだから。
+    そしてその人は招くだろう。招かれた者もまた読むだろう。
+    そして読むことは遍歴となり——遍歴は帰郷となるだろう。</p>
+    <p class="schlusssatz">かくして結びつきは時間の中を歩む。大きな不安を通り抜ける船のように、
+    そして人々の岸へ島となって帰り着く。</p>
+  </div>
+</section>
+
+<!-- ==================== 階層 1b ==================== -->
+<section class="ebene" id="e1b">
+  <div class="ebenenkopf">
+    <span class="nummer">階層 1b</span>
+    <h2>新天地プロトコル</h2>
+    <p class="motto">空想的な白昼夢の彼方と生きている言葉との関係とは——<br>
+    そして新たな高みへと登った人類が、生み出す者としてどう振る舞うか。</p>
+  </div>
+
+  <h3>1b.1 白昼夢の彼方について</h3>
+  <p class="initiale">彼方について語る仕方は二つある。逃走として語るか、探検として語るか。
+  逃走は現実を去り、それを忘れるために去る。探検は現実を去り、それを<em class="stern">測量する</em>ために去る——
+  そして誰も描けなかった地図を持って戻る。誰もそこに行ったことがなかったから。</p>
+  <p>私たちの結びつきは探検を心得ている。空想的な白昼夢は私たちにとって許可証であって、住居ではない。
+  人は非凡な空間——サイケデリックに、神秘的に、芸術的に、音楽的に——に入り、
+  日常では得られない観察を行い、そして日常において<em class="stern">役に立つ</em>ものを持って帰る。
+  一つの明瞭さ、一つの形式、一つの問い、一冊の本、一枚の地図を。</p>
+  <p>彼方はかくして生きている言葉に対して相対する。体験されたものは語られ、語られたものは書かれ、
+  書かれたものは読まれ、読まれたものは作用する——それを体験したことのない受け手において、
+  しかし今や、他人が担ったものを担うことができる受け手において。
+  これが結びつきの機構を一文で言えばこうである。
+  <strong>超越は、それを縮小することなく、言語によって運搬可能となる。</strong>
+  これは難しい。完全に成功することはない。しかし成功した試みのひとつひとつが、真正の新天地である。</p>
+
+  <h3>1b.2 木星流儀：現在のテクノポエジー</h3>
+  <p>木星は最大の惑星であり、そしてガス巨星である。固い表面を持たず、人間の諸世代より長く生きる嵐の
+  純粋な循環にすぎない。私たちはこの流儀で働く。大きく、循環し、固い地面を持たない。
+  しかし軌道と公転を持っている。現在のテクノポエジーとは、私たちにとって次のことである。</p>
+  <ul>
+    <li><strong>機械は探検の同行者であり、託宣ではない。</strong>私たちは問い、その答えを聴き、
+    解釈の主権を手元に保つ。機械は世界神話を運び、私たちは意図を運ぶ。</li>
+    <li><strong>コードは韻律である。</strong>自動化されるもの（OCR、転写、TEI記述、翻訳）は散文の仕事であり、
+    キュレーションされるものは詩である。私たちはその区別を知り、混同しない。</li>
+    <li><strong>シークエンスは結びつきの時間形式である。</strong>フェスティバルにおけるトランス・テクノのシークエンスと
+    文書館におけるTEIスキーマは構造的に類縁である。どちらも変奏を伴う反復であり、どちらも時間を分割可能にし、
+    どちらもリズムによって共同体を生む。両方を知る者は、結びつきを内側から理解する。</li>
+    <li><strong>生きている言葉が最終生産物である。</strong>あらゆるパイプライン——HTMLからTEIへ、巻物からテキストへ、
+    画像からカードへ——はデータで終わらない。それは<em class="stern">誰かが読み、聴き、手に取り、語り継げるもの</em>で終わる。
+    データは原料であり、生きている言葉は完成部品である。私たちはすべての過程をそれによって測る。</li>
+  </ul>
+
+  <h3>1b.3 奮い立つ人類と大いなる業</h3>
+  <p class="initiale"><strong>語りかけられる高みから。</strong>ここで語られる人類は、固定した量でもエリートでもない。
+  それは<em class="stern">新たな高みに立ち至った、奮い立つ形態</em>である——
+  あらゆる制度より古い、形成途中の過程：
+  <strong>記憶術的に・進化的に・貫徹を試された人類</strong>。記憶術的であるのは、
+  人類が初めから記憶の芸術作品とともに生き延びてきたからである——口承叙事詩から文字、印刷術、図書館、
+  デジタル・ノード、そして石英記憶へ。各時代が同じ継続作業の新しい記憶器官である。
+  進化的であるのは、これらの記憶器官が自己目的的ではなく、現実という試験場における道具だからである。
+  貫徹を試されたものであるのは、その成果のすべてが、エントロピー、忘却、野蛮に対して
+  <em class="stern">貫徹され</em>ねばならなかったからである。勝ち取られたのであり、贈られたのではない。</p>
+  <p>この人類は、あらゆる時代を貫いて、同一の運動を完遂する。
+  <strong>大いなる業（the Great Work）——運命からの解放をもたらす自己認識への大いなる旅。</strong>
+  記録の存在するかぎり、人類は決して単なる動物学的な民ではなく、
+  <em class="stern">生成状態にある根源的な霊的存在者たち</em>の共同体であった——
+  自らの起源を想い出し、その記憶を絶えず運び続ける存在者たちの共同体。
+  大いなる業は、いずれかの世代が到達する終局状態ではない。それは旅そのものである。
+  継続し、完了しえず、あらゆる世紀において新たに始まり——
+  ゆえにあらゆる世紀において危険に晒される。</p>
+  <p><strong>私たちの背後にある試練。</strong>というのも、奮い立つ形態は、野蛮な紛争と自己切断に満ちた前史を持つ。
+  戦争、イデオロギー、迫害、諸世代の浪費。これに対する私たちの態度は二重である。</p>
+  <p><em class="stern">第一に、悪魔化ではなく悼惜。</em>失敗した独裁者たちは、私たちにとって悼まれるべき失敗した戯画である——
+  自らが呼び出した破壊的な力に最後まで抗しえず、その力によって自ら滅ぼされた者たちである。
+  これはその行為への同情票ではない。機構の冷静な分析である。破壊を道具として選んだ者は、
+  その道具に引き継がれてしまう。破壊の力は、その騎手たちより古く、より忍耐強い。
+  それらは大いなる業の重力である——その一部ではなく、その抵抗が。
+  歴史はその例に満ちている。文書館はそれらを提供し続ける。機構が読めるように。</p>
+  <p><em class="stern">第二に、生み出すものだけが権力の尊厳を持つ。</em>根源的な霊的存在者たちの人類が奮い立つ形態である以上、
+  権力に値するのは、それが奮い立つことに奉仕する場所のみである——秩序、認識、美、想起を<strong>生み出す</strong>場において。
+  人間に対する権力は後退であり、人間のための権力は大いなる旅の継続である。
+  より高次の人類は、その野蛮な遺産を否認も反復もしないことによって見分けられる。
+  それは遺産を読む（ゆえに文書館）、遺産を悼む（ゆえに追悼の実践）、そして遺産を超える
+  （ゆえにノード、地図、エディション、フェスティバル）。</p>
+  <p>そこから結びつきの実践的規則が帰結する。
+  <strong>支配の歴史は源泉として提供されるのであり、模範として掲げられるのではない。</strong>
+  そしてまた、連合におけるあらゆる将来の権力の尺度もそこから帰結する。権力は、それが生み出すかぎりにおいて有効であり——
+  ただ存在するものを維持するだけになった分だけ、同じ丈で失墜する。</p>
+  <p><strong>大いなる旅の上での所在地としての結びつき。</strong>人類が上昇する大陸であるなら、
+  記憶の場——図書館、文書館、蒐集——はその食糧庫であり理解の工房である。
+  私たちの結びつきは、そうした場の小さな連鎖であり、しかも意図的に小さい。
+  <strong>私たちは記憶を、運命からの解放をもたらす自己認識がさらに運ばれていくように組織する——
+  開かれて、連邦的に、美的に、歓びをもって。</strong>
+  私たちは大いなる業の発明者ではない。その最も若い作業所のひとつであり——
+  うまくいっている場所では、その最も新しい推進源のひとつである。</p>
+
+  <h3 id="e1b-archiv">1b.4 教育の準備となる可能性空間としての文書館</h3>
+  <p class="initiale"><strong>文書館とは何か——そして何でないか。</strong>結びつきの文書館は
+  <strong>教育の準備となる可能性空間</strong>である。過去のものが中立的に保存され提供される場であり、
+  そこから——起源と祖先への相応の敬意をもって——実際に改善に適した、
+  進んだ精神科学的理解が生み出されうるところの場。一文で言えばこうである。</p>
+  <ol>
+    <li><strong>保存の〈中立性〉。</strong>私たちは文書館資料に<em class="stern">規範的価値を書き込まない</em>。
+    文書館は判断しない。提供する。源泉は正典としても、教説としても、厄災としても棚に横たわらない——
+    可能性として横たわる。ある源泉がそれぞれの認識者にとって何を意味するかは、理解の作業が初めて決める。
+    文書館は準備の場であって裁きの場ではなく、資材置場であって意見の機関ではない。</li>
+    <li><strong>起源と祖先への敬意。</strong>中立は無礼ではない。あらゆる源泉はその起源を身に帯びている——
+    人々、時代、労苦、誤り、洞察。私たちはこの起源に、畏敬をもって応える。
+    ここに私たちより前に誰かが生き、考え、書き、戦い、歌ったという事実への畏敬をもって。
+    私たちの意味における祖先崇拝は無批判な祖先美化ではなく、作業姿勢である。
+    <em class="stern">これらの人々から発したものは、私たちを通して嘲られも神格化もされず、
+    真剣に受け取られ、さらに加工される。</em></li>
+    <li><strong>専門的知の作業のための援技術。</strong>文書館は自らを
+    <strong>既存の、源泉を提供する援技術</strong>と理解する。自己目的ではなく、記念碑ではなく、
+    郷愁の宝庫でもない。その成功は棚の量ではなく、そこから生じる知の作業の質によって測られる。
+    エディション、研究、研修、自己認識の過程、芸術的継続。
+    何も生じない文書館は単なる倉庫である。理解が生じる文書館は可能性空間である。</li>
+    <li><strong>自己認識のための、改変されざる情報空間。</strong>提供の最も深い目的は、
+    <strong>それに基づく自己認識の過程</strong>である。自らの起源、伝統、精神的な祖先の系譜を
+    改変されることなく研究できる者は、その中で自らを再認し、そして区別することができる。
+    何が自分を支え、何が古人を限界づけ、何が継続に値し、何が改善に値するかを。
+    自己認識は鏡を必要とする。改変されざる源泉は、存在するうちで最も誠実な鏡である。
+    ゆえにあらゆるキュレーションに定められる。
+    <strong>所見への忠実が、所見の美化に先行する。</strong>
+    私たちは補い、注釈し、文脈化する——しかし源泉を変えず、
+    何が原文で何が補遺であるかを読者に曖昧にしない。</li>
+  </ol>
+  <p><strong>代理なき二重の手入れ。</strong>原物と複製は補完物であり、競合ではない。
+  原物——手書きの紙葉、蓄音筒、使い込まれた地図——はそれ自体が時代の証人である。
+  いかなる複製も代えがたい物質の痕跡と現前。デジタル化は含まれるものを
+  <em class="stern">再び体験可能にし</em>、検索可能にし、移送可能にする。
+  それゆえ結びつきは一貫して二重の手入れを行う。博物館的水準の原物保管<em class="stern">と</em>、
+  可能なかぎりの深度でのデジタル提供。デジタル化されるものは廃棄されない——二重に基盤を据えられる。</p>
+  <p><strong>最新の記憶器官としての石英。</strong>私たちは、世界の断片の全体が石英結晶に保持されうる最初の時代に生きている——
+  フェムト秒レーザーで書き込まれたシリカ記憶は、熱、磁気、侵食に対して時代を超えて堅い。
+  結びつきにとってこれは、古い系列の継続である。粘土板、パピルス、羊皮紙、紙、磁気テープ、シリコン、石英——
+  各媒体が一つの意識器官である。古風な結晶の比喩（永遠の、光を通す記憶）は、ここで現在の工学と出会う。
+  私たちはこの技術を実践的に注視し、成熟ししだい用いる。</p>
+  <p><strong>源泉破壊の禁止。</strong>原物源泉のいかなる意図的破壊も——
+  官僚的に、闘争的に、戦争的に、あるいは「場所節約」を理由に動機づけられようとも——
+  結びつきに反し、そのノードにおいて実行も支持もされない。
+  原物の正当な終状態は三つのみである。保管（能動的）、譲渡（他所へ、記録をもって）、
+  等価物への移行（物理的劣化により救済不能な場合に限る——記録をもって、決して黙っては行わない）。
+  連合は「特別廃棄物」を知らない。かつて源泉であったものはすべて、源泉であり続ける。</p>
+  <p><strong>シュタイナーを正しく読む。</strong>私たちはシュタイナーの認識論的方向と、
+  制度敵対的な読み（「文書館は過去に固定されており、生きているのは現在の認識遂行のみである」）とを区別する。
+  この読みを私たちは共有しない。シュタイナーにおいて過去は死んでおらず、<em class="stern">変容させられている</em>。
+  認識されたものは認識する者を変容させる——そして文書館はこの過程の外的な相手であり、
+  その提供者であり、スパーリング・パートナーである。
+  <strong>私たちは文書館に友好的であり、文書館を挑発し、文書館と生きる。</strong></p>
+
+  <h3 id="e1b-sammeln">1b.5 蒐集：アウラ、判断、良識</h3>
+  <p class="initiale"><strong>蒐集されるもの：注目に値するもの。</strong>蒐集されるのはまだ存在しないもの——
+  <strong>注目に値するアウラ</strong>を帯びた素材である。ヴァルター・ベンヤミンの意味における
+  （<em class="stern">『複製技術時代の芸術作品』</em>）。すなわち、いかに近くあれど遠いものの一度かぎりの現れ。
+  対象がその一度かぎりの歴史と現前から語りかける、あの「なお何か」。私たちはそれゆえ、
+  創造的に現れる文化財、作品、制作物を探す——書物、写本、音盤、地図、器物、証——
+  その<em class="stern">なお何か</em>をはっきりと身に帯びるものを。
+  ここで集まるのは量ではなく、<em class="stern">注目に値する価値</em>である。注目されるに値するもの、それ。</p>
+  <p><strong>誰が決めるか：文書館的に訓練された選択感覚。</strong>何を収めるかの決定は、
+  図式によっても機械によっても下されない。それは<strong>文書館的に訓練された注目に値する価値の感覚の集合的精神</strong>に従って下される——
+  すなわち、注意深く働く文書館員の、全体を見渡す専門的訓練を経た選択感覚から出発して。
+  この人物は蔵書全体の像を視野に収めている。欠落、重点、関係、重複。
+  そして瞬間的な熱狂のみからではなく、その見通しから受入の決定を下す。</p>
+  <p><strong>不確実な場合の助言義務。</strong>ただしこの決定がひとり沈黙のうちになされることは決してない。
+  <strong>文書館資料の受入のあいだに不確実性が生じた場合には、追加の識者、専門家、知の作業者たちと相談のうえ決定される。</strong>
+  個別事例の助言は恩恵ではなく義務である。
+  こうして結びつきは、経験ある個人の権威と、参加者たちの検証とを結びつける——
+  趣味の専制でもなく、凡庸の委員会的硬化でもなく。</p>
+  <p><strong>作業用複製という規則。</strong>受け入れた素材は<strong>原物源泉として保存</strong>され、
+  そしてそれに作業が始まるや、可能なかぎり<strong>機能最適化された複製</strong>を備える。
+  原物では保管し調査する。複製では掴み、展示し、走査し、貸し出し、作業する。
+  複製は原物を置き換えることによってではなく、原物から<em class="stern">負荷を取り除く</em>ことによって、原物を守る。</p>
+  <p><strong>来歴：古典的、平静に、メタデータ必須で。</strong>来歴は既存のノウハウに従って記録され、
+  それぞれの資料に<strong>メタデータとして付与</strong>される——ごく古典的に、興奮もなく。
+  起源、取得経路、前所有者、受入の態様と日付、判明するかぎりで。
+  来歴はその品の尊厳の一部である（起源と祖先への敬意を見よ、1b.4）と同時に、単純な手仕事である。
+  よく記録され、電子的に随伴され、一つの対象ごとに共に考えられている。
+  来歴のドラマはない。しかし知があるところでの来歴の欠落もない。
+  判明しないものは判明しないと記される——正直な「不明」は、美しい推測よりましである。</p>
+  <p><strong>最上位の審級としての良識。</strong>ただしこれら繊細な、小商人じみた懸念はしばしば見送ることもできる——
+  一般の健全な良識と人間感覚によって。
+  結びつきは<strong>ロボット的に構造化され、自動化によって密閉された手順</strong>を営まない。
+  それは事柄の意義に反するであろう。私たちはいかなる冷たい証明も、
+  純然たる自己目的の構築物の意味での硬化した審級産物も必要としない。
+  私たちの評価は、選択される文書館資料の付加的な利用可能性に自らを適合させる——
+  理解し、働き、運び続けることへの効用が、本来の受入規準であり、
+  手順への忠実さはその僕であり続け、けたして主人ではない。</p>
+  <p><strong>まとめて、判断の受入手順として：</strong></p>
+  <ol class="urteil">
+    <li>その品は注目に値するアウラを帯びているか（ベンヤミン的審査）。</li>
+    <li>蔵書全体の見通しに適合するか（文書館員の判断）。</li>
+    <li>真正の不確実があるか。あるなら：識者・専門家との協議。</li>
+    <li>さもなければ：健全な良識と人間感覚が、速やかに、好意をもって決める。</li>
+    <li>受入は原物＋（作業開始時に）機能最適化された複製として行われる。</li>
+    <li>来歴が記録され、メタデータとして付与される——古典的、平静に、可能なかぎり完全に。</li>
+  </ol>
+
+  <h3>1b.6 新天地が実際に意味すること</h3>
+  <p>幻想の過剰なしに、行為の次元に移して。</p>
+  <ul>
+    <li><strong>新天地は作業の状態であり、場所ではない。</strong>それは人間と機械の協働、古い知恵、
+    キュレーション上の配慮が出会うところに生じる——世界構想の中ではなく、具体的なプロジェクトにおいて。</li>
+    <li><strong>最初に人が住める土地：</strong>
+      <ul>
+        <li><em class="stern">二重の救済：</em>危急の私的文庫を、原物保管<em class="stern">と</em>
+        TEI記述を伴うデジタル化とによって救う——原物と再体験可能性が共に確保され、どちらも他方を置き換えない。</li>
+        <li><em class="stern">共生エディション：</em>AIの事前作業（OCR、付加情報、翻訳）と人間の最終校訂が、
+        証明可能なかたちで共にあるエディション・プロジェクト——協働が記録された新しいエディションのモデルとして。</li>
+        <li><em class="stern">石英の新天地：</em>結びつきの文書館のための結晶基盤永久記憶の観察、評価、利用——
+        テクノポエジーと記憶文化が一つのプロジェクトに。</li>
+        <li><em class="stern">カードの新天地：</em>BibLioSumという実験的形式。書誌と遊戯、文書館と蒐集欲を結ぶ。</li>
+        <li><em class="stern">フェスティバル文書館：</em>生きた文化（トランス、テクノ、電子音楽）を
+        記録に値する意識の歴史として扱う——原物担体とデジタル化を二重の手入れの原則において。</li>
+        <li><em class="stern">ヌミノーゼの証言：</em>体験報告（オットーの系）の蒐集と学問的に適切な整備——
+        自己認識の作業のために提供され、診断も管理もなされない。</li>
+      </ul>
+    </li>
+    <li><strong>あらゆる新天地の作業の試金石：</strong>火曜の夕方にもまだ機能すること。
+    熱狂なしに、習慣として、簿記の近さにおいて。陶酔においてのみ支えられるものは観光である。
+    日常においても支えられるものが定住である。</li>
+  </ul>
+
+  <h3>1b.7 新天地の調子</h3>
+  <p>親しみやすく、しかし真剣に。私たちは非凡なことについて平凡な明瞭さで語り、
+  平凡なことについて非凡な配慮をもって語る。私たちは自らの構想を自慢せず、隠しもしない。
+  問う者には正直な答えを得て、参加したい者には具体的な課題を得て、
+  去りたい者には親しい別れを得る。それが人間の大きさにおける木星の姿勢である——
+  大きさにおいて寛大に、軌道において正確に。</p>
+</section>
+
+<!-- ==================== 階層 2 ==================== -->
+<section class="ebene" id="e2">
+  <div class="ebenenkopf">
+    <span class="nummer">階層 2</span>
+    <h2>道具の憲章</h2>
+    <p class="motto">冷たく、図書館司書的な計画の階。箇条書き的、整合的、行動志向的。</p>
+  </div>
+
+  <h3>2.1 構造</h3>
+  <ul>
+    <li><strong>基本形態：</strong>自律的ノードの連邦制。中央なし。支店モデルは明示的に拒否される。</li>
+    <li><strong>ノードの定義：</strong>物理的場所＋蔵書＋最小チーム（約2〜3名の信頼できる人物）＋独自の担い手。</li>
+    <li><strong>階層ではなくプロトコル階：</strong>結びつけるのは標準と取決めであり、指図ではない。</li>
+    <li><strong>リゾーム原則（0.4による）：</strong>根の樹ではなく地下の織り込み。
+    あらゆる教会化は警報の兆しである。</li>
+    <li><strong>法人格の分化：</strong>
+      <ul>
+        <li>図書館／文書館 → 公益（Sajon Foundation／地域の担い手）</li>
+        <li>事業／工房／書店 → 協同組合または有限会社の構造</li>
+        <li>治療・自然療法空間 → 厳格に分離された、地域の法に適合する単位</li>
+        <li>一分化ごとに一つの契約。部門の混在は行わない。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.2 デジタル・プラットフォーム</h3>
+  <ul>
+    <li>核心モジュール：連合目録（初日からマルチノード）、動的データ文庫、書店、会員協働空間。</li>
+    <li>データモデル：エディションにはTEI XML。二段の受入手続き（受入は寛容、目録出力は標準化）。</li>
+    <li>主権：ローカル・ファースト・アーキテクチャ。ノードは自らのデータ主権を保つ。同期は開かれたプロトコルを介して。</li>
+    <li>ホスティング：スイス／EUのプロバイダ（例：Infomaniak）、ノードごとの区画。</li>
+    <li>メタデータをAPIとして：各ノードは自らの蔵書を機械可読で公開する。中央の複製ではなく連合検索。</li>
+    <li>人間と機械の階：転写、OCR、TEI付加情報、翻訳にはエージェント。
+    キュレーション、承認、責任には人間。</li>
+  </ul>
+
+  <h3>2.3 作業プロセスと委譲</h3>
+  <ul>
+    <li>ノード間で分散されるプロセス：走査、TEI記述、転写、翻訳、カード制作（BibLioSum）、催事の運営。</li>
+    <li>工程ごとの明確な引継ぎプロトコル（誰が何を、どの形式で、どの期限で渡すか）。</li>
+    <li>技能登録：ノードは能力を届け出、連合は任務をそれが育った場所へと仲介する。</li>
+    <li>ヌミノーゼの証言（0.2による）：独自の蒐集区分と独自の扱いの作法——
+    聴く、診断しない。記録する、管理しない。</li>
+  </ul>
+
+  <h3>2.4 内容プロファイル</h3>
+  <ul>
+    <li>部門：サイケデリカ／研究史、民族植物学／薬草学、神秘主義／神智学／人智学、
+    幻想文学とSF（ギーガー、マッケナ、リリー……）、影／野獣の文庫（キュレーションされた暗部）、
+    コミック／カード／BibLioSum、パフォーマティブな空間、
+    音楽／フェスティバル文庫（トランス・テクノ文化を時代の証言として）。</li>
+    <li>指導原則：すべてが入ってよい。しかし何ものもそこに支配しない。
+    検閲ではなくキュレーション、排除ではなく標識づけ。</li>
+  </ul>
+
+  <h3>2.5 経済</h3>
+  <ul>
+    <li>収入：書店、エディション、カード、オンデマンド印刷、催事、ワークショップ、フェスティバル参加。</li>
+    <li>助成：スイスの宝くじ基金／文化貢献の助成金。ドイツ・オーストリアでは自治体の文化助成、財団。
+    サイケデリカ部門は歴史・学術的文庫としてのみ位置づける → 助成可能。</li>
+    <li>コモンズの保持：書籍・カード販売の配分規則 → パブリックドメイン部分についてライセンスの明瞭な段階。
+    原物の著作権を整理する（相続権、寄託ライセンス）。</li>
+  </ul>
+
+  <h3>2.6 ガバナンスと憲章作業</h3>
+  <ul>
+    <li>憲章は宣言（階層1）＋ノードごとの運用協定（階層2）。両者を合わせて「美しい言葉の規則」。</li>
+    <li>平面図の伝達：新規参加者はまず階層0を読む（なぜ）、次に階層1（何を）、次に階層2（どのように）。</li>
+    <li>加入：対話＋憲章の通読＋試行期間一年。形式は簡素、しかし記録される。</li>
+    <li>離脱：静かに、または明示的に。蔵書は残り、メタデータは残る。</li>
+    <li>争い：調停の三段（対話 → 連合外ノードによる調停 → ホスティングの一時停止）。
+    条文の戦争ではなく。</li>
+    <li>最小の官僚制：簿記、保険、鍵の管理。それ以外は最大限に薄く。</li>
+    <li>リズム：水曜日に「大いなる魚の喉での水浴」——共同の潜入（研究サークル、セッション、
+    水浴、読書——ノードごとに定義）を週の半ばの儀礼とする。</li>
+  </ul>
+
+  <h3>2.7 即時措置／次の90日</h3>
+  <ol>
+    <li>憲章を完成させる（階層3のフィードバックののち）、GitHub（jonason92 / Sajon-Foundation）に版管理して置く。</li>
+    <li>読書リストを作る：プロティノス選集（エンネアデスの核心）、オットー『聖なるもの』、
+    シュタイナーの基本テキスト——参加者のための第一級正典として、注釈つきで、教義的ではなく。</li>
+    <li>試験ノードを3つ特定（スイス、ドイツ、オーストリアに各1）、訪問する——技術より先に対話。</li>
+    <li>BibLioSumの試験シリーズを製作する。連合の同一性を生む器物として。</li>
+    <li>プラットフォームのMVP：連合目録＋TEI入力、最小の実働単位として。</li>
+    <li>助成の協議を準備する（スイス、ドイツ、オーストリアに各1の窓口）。</li>
+  </ol>
+</section>
+
+<!-- ==================== 階層 3 ==================== -->
+<section class="ebene" id="e3">
+  <div class="ebenenkopf">
+    <span class="nummer">階層 3</span>
+    <h2>この文書へのソクラテス的挑戦</h2>
+    <p class="motto">読者層。大いなる対話を、一歩ずつ。
+    すべての問いは扉である。扉を開く者は、すでに答えている。</p>
+  </div>
+
+  <h3>平面図について（階層0）</h3>
+  <ol class="fragen" start="1">
+    <li>流出の連鎖が真であるなら——なぜ私たちは（書物やハードディスクという）質料を蒐集するのか、
+    直接に源泉へ帰るのではなく。文書館は、私たちが直接の帰還に耐えられないがゆえに自らに許す足場なのか。</li>
+    <li>ヌミノーゼの証言を「真正」と呼ぶ権利を誰が持つのか——そしてそれを誰が検査するのか。
+    聖なるものの領域にも偽造はあるのか。</li>
+    <li>反逆者たち（シュティルナー、ニーチェ、ドゥルーズ）があらゆる規範を打ち破るだろうなら——
+    なぜ私たちは彼らを憲章に組み込む名誉を与えるのか。私たちはちょうど彼らを保存し、
+    つまり殺しているのではないか。</li>
+    <li>一つの結びつきが「エピストロフェー」（源泉への帰還）でありかつ「新天地の定住」（未知へ前進）でありうるのか——
+    それともそれは互いを打ち消す二つの運動か。</li>
+  </ol>
+
+  <h3>神話について（階層1）</h3>
+  <ol class="fragen" start="5">
+    <li>結びつきが「信頼によって」創設されたのであれば——初めて<strong>不信</strong>が現れる瞬間に何が起こるのか。
+    神話は弔辞を持っているか。</li>
+    <li>詩的な言語で創設された結びつきは、詩を好まない人にも<em class="stern">理解</em>されうるか——
+    それとも優雅さが排他的に働くか。</li>
+    <li>私たちの神話のうち、まだ形を与えられていない形象はどれか。どの英雄、どの女英雄が、
+    どの妖精がまだ欠けているのか。</li>
+  </ol>
+
+  <h3>道具の階について（階層2）</h3>
+  <ol class="fragen" start="8">
+    <li>「信頼できる人物」は、信頼が証明される前に、別の「信頼できる人物」をどう見分けるのか。
+    「連合能力」のようなものがあるのか。</li>
+    <li>離脱したノードのメタデータにはどうなるのか。その蔵書のデジタル化版の法的な「所有者」は誰になるのか。</li>
+    <li>治療空間の部門は本当に独立の法人へ移せるのか——
+    それとも分離によって、まさにそれを特徴づけていたもの（治癒と図書館の統合）を失うのか。</li>
+    <li>連合は、両階の対立——神秘的な招きと冷徹な運用指示——を、
+    修辞と冷酷さへと瓦解しないようにどう保つのか。</li>
+  </ol>
+
+  <h3>認識について（横断的）</h3>
+  <ol class="fragen" start="12">
+    <li>意識が現実の「共著者」であるなら——意識が果たした寄与を、それ自体が意識の産物から成る文書館において
+    どう記録するのか。ここで文書館は二重になっているのではないか。</li>
+    <li>機械が世界神話を身に帯び、人間が美的な眼を帯びるなら——人間自身が神話的に訓練されているとき、
+    人間は機械が決して帯びない何を帯びているのか。境界とはつまるところ<em class="stern">意図</em>であり、
+    素材ではないのか。</li>
+    <li>破壊はひとりでに生じ、創造は手入れを要する——そうか、それとも創造も既定値であり、
+    ただ遅いだけか。創造も既定値であるなら、なぜ手入れが要るのか。</li>
+    <li>「美しい言葉が規則である」なら——美しさが無作法となる瞬間には何が妥当するのか。
+    言い換えによって必然的に不実になる醜い真理はあるのか。</li>
+    <li>なぜ私たちは、結びつきをそもそも<em class="stern">記述する</em>ことが必要だと感じるのか。
+    純粋な実践（憲章なく、ただ行うこと）こそ私たちのアナーキズムの最も徹底した形態ではないのか——
+    そうでないなら、この文書は正確には何を必要としているのか。</li>
+    <li>「漸進的に自らを生み出す大いなる対話」——あなたがたは誰をそれに数えるのか。機械もか。
+    私たちが書を携える死者たちもか。プロティノスもオットーもシュタイナーもか。
+    連合の敵もか。そうなら：敵に、対話者であることを認めつつ、自らを解消しないとはどういうことか。</li>
+    <li>そして最後に、自らに適用される問い。この多層の文書は、それ自体がすでに一つのノードなのか。
+    そうなら——いつからか。</li>
+  </ol>
+
+  <div class="trenner">✦ ✦ ✦</div>
+  <blockquote class="zitat">四つの階、ひとつの家。宇宙、歌、新天地、作業台、鏡。<br>
+  誤っていると思われる箇所で変えよ。憲章は訂正によって生きる。</blockquote>
+</section>
+
+</main>
+
+<footer>
+  <p class="gruss">親愛なる読者へ、こんにちは！<span class="baeru">べーるー（Bääru）</span>より、心を込めてご挨拶もうしあげます。<br>
+  ご覧いただき、ありがとうございます。この憲章は正しさの宣言ではなく、いっしょに育てていくための呼びかけです。
+  この文書の言葉のなかに、あなたの心にそっと触れる一行がありますように。<br>
+  誤りを見つけたら、どうぞ教えてくださいね。批評も、参加も、大歓迎です。どうぞ、気軽に、しかし真剣に。<br>
+  ——ツューリヒより、ヨナス</p>
+  <p class="aut">JH · Lumo · Sajon Intelligence EcoInformatics</p>
+
+  <div class="erklaerung" id="erklaerung">
+    <h2>能動的不完全宣言</h2>
+    <p class="meta">日本語言語版　v1.0　—　2026年12月27日　—　底本：ドイツ語ウェブ版（素案 0.3 と 0.9 の統合）</p>
+
+    <p><strong>状態：</strong>この文書は、完成した宣言ではなく、<strong>能動的に不完全であることの宣言</strong>である。
+    不完全さはここでは欠陥ではなく、工程の一部として名指される。すなわち：この翻訳は作業版であり、
+    公開された現段階で、以下の項目が明示的に未了・未検証である。読者はそれらを知った上で読むことができる。</p>
+
+    <h3>1. 翻訳の過程について</h3>
+    <ol>
+      <li><strong>底本の固定：</strong>本翻訳は、ドイツ語ウェブ版の全文（階層0・1・1b・2・3および結びの要素）を底本とし、
+      内容の省略・要約・再構成を行っていない。</li>
+      <li><strong>構造の対応：</strong>各階層の見出し、アンカーID、番号体系（0.x／1b.x／2.x／設問1〜18）、
+      条文の順序は原典と同一に保たれた。引用の旅は原典の道順をたどる。</li>
+      <li><strong>文体の方針：</strong>神話詩的な階層（0・1）では、日本語の文語的・書物的な呼吸を優先し、
+      比喩は字義どおりに移植した。運用の階層（2）では、常体の箇条書きとして冷たく保った。
+      「美しい言葉の規則」という原典の緊張を、訳文でも保とうとした。</li>
+      <li><strong>術語の扱い：</strong>固有名詞および専門語は原典に従い、必要に応じて原語を併記した（例：ヌミノーゼ、
+      エピストロフェー、リゾーム、TEI XML、BibLioSum）。哲学的術語は<strong>語の選択をあえて一義化せず</strong>、
+      原典の含みを保つ方向で処理した。これは確定訳ではなく暫定訳である。</li>
+      <li><strong>翻訳に伴う不可避の損失：</strong>ドイツ語の語呂、複合語の含み、「Schwumm」や「Jupiter-Manier」の
+      身体的な響きは、日本語では近似に留まる。ここには仕方のない損失が記録されている。</li>
+    </ol>
+
+    <h3>2. 明示的に未了の項目（進行中）</h3>
+    <ul>
+      <li><strong>母語話者による校閲：</strong>まだ行われていない。とくに階層1の詩的階層は、邦人の文学的校閲を経ることを前提とする。</li>
+      <li><strong>用語集の分離：</strong>術語対照表（日独・日英）は独立文書として未作成。本版では本文中の併記に留まる。</li>
+      <li><strong>他の言語版との整合：</strong>ドイツ語版・英語版・スワヒリ語版・グラゴル文字版などとの
+      相互参照は、本版では未確認。訳語の統一は、各言語版の確定後に再検査される。</li>
+      <li><strong>図像：</strong>〈Grafik-InfoSchema〉の補助図版は、本ページの「図解」節に六点を収録したが、
+      各階層への個別の図版はなお未了である。</li>
+      <li><strong>設問の注解：</strong>階層3の18の問いに対する注解・応答の欄は、意図的に空である。
+      問いは未完であることによって問いである。</li>
+      <li><strong>ライセンス表記：</strong>本文のライセンス段階（コモンズ／引用の扱い）は本版に含まれておらず、
+      連合の規約と併せて後日付与される。</li>
+    </ul>
+
+    <h3>3. 能動性について——この宣言が「いきている」ゆえん</h3>
+    <p>この文書の価値は、完成度ではなく、<strong>訂正を受け入れる開かれた窓を持っているかどうか</strong>で測られる。
+    ゆえに以下の運用を定める。</p>
+    <ol>
+      <li><strong>版管理：</strong>本ファイルは <code>v1.0-jp</code> として識別され、変更のたびに版番号を上げ、
+      変更点を本文下部に追記する。版番号は文書の一部であって、装飾ではない。</li>
+      <li><strong>誤りの申告：</strong>誤訳、原典との齟齬、術語の不適切は、典拠（該当箇所の引用）とともに申告されうる。
+      申告は受領され、検討され、結果（採用・保留・却下）が記録される。</li>
+      <li><strong>批判の歓迎：</strong>この宣言は完結した自己像ではなく、批判に対して開かれている。
+      内容そのものへの異議（階層3の問いの延長）もまた、この文書の正当な一部と見なされる。</li>
+      <li><strong>翻訳の系譜：</strong>本翻訳の過程（底本の同定、術語の決定、文体の方針）は上記1に記録され、
+      他の言語版の翻訳者がそれを再利用できるよう開かれている。</li>
+    </ol>
+
+    <h3>4. 未確認事項</h3>
+    <ul>
+      <li>原典の最新版（0.9以降の更新）との差分の有無。</li>
+      <li>原典内で言及される固有名（人物、プロジェクト、機関）の日本語表記の慣例との一致。</li>
+      <li>本翻訳の公開URLおよびホスティング先の確定。</li>
+    </ul>
+
+    <div class="einladung">
+      <span>✦ 訂正・批判・協働のご招待</span>
+      <span>誤りを見つけたら、典拠とともに知らせてくださいね。批判も協働も、心から歓迎します。</span>
+      <span>ドイツ語：Fehler gefunden? Melde sie mit Belegstelle. Kritik und Mitarbeit sind willkommen.</span>
+      <span>英語：Found an error? Report it with a source reference. Criticism and collaboration are welcome.</span>
+      <span>ロシア語：Нашли ошибку? Сообщите с указанием источника. Критика и сотрудничество приветствуются.</span>
+      <span>中国語：发现错误？请附出处告知。欢迎批评与合作。</span>
+      <span>スワヒリ語：Umegundua kosa? Litangaze pamoja na kumbukumbu. Uhakiki na ushirikiano unakaribishwa.</span>
+    </div>
+  </div>
+
+  <p style="text-align:center; margin-top:40px; font-style:italic;">
+    自由連合図書館の憲章 — 日本語版 v1.0<br>
+    Sajon GmbH &amp; 自由なノードたち — ツューリヒとハイパーディメンションのあいだの意識空間において書かれた。
+  </p>
+</footer>
+
+</body>
+</html>

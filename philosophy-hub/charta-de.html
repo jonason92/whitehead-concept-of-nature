@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Charta der Freien Verbund-Bibliotheken</title>
+<style>
+  :root {
+    --ink: #2a2140;
+    --deep: #1a1430;
+    --accent: #6d4aff;
+    --accent-soft: #ece6ff;
+    --gold: #b8923a;
+    --paper: #faf8f3;
+    --mist: #6f6890;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    counter-reset: ebene;
+  }
+  .starfield {
+    background: radial-gradient(ellipse at 50% 120%, #3b2d70 0%, var(--deep) 45%, #0d0a1c 100%);
+    color: #efeafd;
+    text-align: center;
+    padding: 90px 24px 70px;
+  }
+  .starfield .sigil {
+    width: 64px; height: 64px;
+    margin: 0 auto 26px;
+    border: 1px solid rgba(184,146,58,.8);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: var(--gold);
+    box-shadow: 0 0 40px rgba(109,74,255,.45), inset 0 0 18px rgba(109,74,255,.3);
+  }
+  .starfield h1 {
+    font-size: clamp(1.7rem, 4.5vw, 2.9rem);
+    font-weight: normal;
+    letter-spacing: .04em;
+    max-width: 20em; margin: 0 auto 18px;
+  }
+  .starfield .unter {
+    color: #c9bcf2;
+    font-style: italic;
+    max-width: 34em; margin: 0 auto;
+    font-size: 1.02rem;
+  }
+  .starfield .etagen {
+    margin-top: 34px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+  .starfield .etagen span {
+    border: 1px solid rgba(201,188,242,.35);
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: .82rem;
+    letter-spacing: .06em;
+  }
+  nav {
+    position: sticky; top: 0;
+    background: rgba(26,20,48,.96);
+    color: #cfc5ee;
+    display: flex; flex-wrap: wrap; gap: 4px;
+    justify-content: center;
+    padding: 10px 16px;
+    z-index: 10;
+    border-bottom: 1px solid rgba(184,146,58,.3);
+  }
+  nav a {
+    color: inherit; text-decoration: none;
+    font-size: .85rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    transition: background .2s;
+  }
+  nav a:hover { background: rgba(109,74,255,.35); color: #fff; }
+  main { max-width: 800px; margin: 0 auto; padding: 20px 24px 80px; }
+  section.ebene { margin-top: 84px; }
+  .ebenenkopf {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .ebenenkopf .nummer {
+    display: inline-flex; align-items: center; gap: 14px;
+    color: var(--gold);
+    font-size: .85rem; letter-spacing: .28em; text-transform: uppercase;
+  }
+  .ebenenkopf .nummer::before, .ebenenkopf .nummer::after {
+    content: ""; display: block; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .ebenenkopf .nummer::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+  .ebenenkopf h2 {
+    font-weight: normal;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    margin-top: 10px;
+    color: var(--deep);
+  }
+  .ebenenkopf .motto {
+    color: var(--mist);
+    font-style: italic;
+    max-width: 36em; margin: 12px auto 0;
+    font-size: .98rem;
+  }
+  .legende {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 14px 20px;
+    margin: 26px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: .95rem;
+    color: #433a70;
+  }
+  h3 {
+    color: var(--deep);
+    font-weight: normal;
+    font-size: 1.25rem;
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e3ddce;
+  }
+  p { margin: 14px 0; text-align: justify; hyphens: auto; }
+  .initiale::first-letter {
+    float: left;
+    font-size: 3.6em;
+    line-height: .85;
+    padding: 6px 12px 0 0;
+    color: var(--accent);
+  }
+  em.stern { font-style: italic; color: var(--deep); }
+  strong { color: var(--deep); }
+  ul, ol { margin: 14px 0 14px 26px; }
+  li { margin: 8px 0; }
+  ol.urteil { counter-reset: schritt; list-style: none; margin-left: 0; }
+  ol.urteil li { position: relative; padding-left: 46px; }
+  ol.urteil li::before {
+    counter-increment: schritt;
+    content: counter(schritt);
+    position: absolute; left: 0; top: 2px;
+    width: 30px; height: 30px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem;
+  }
+  .lied {
+    background: linear-gradient(180deg, #fdfcf8, #f5f0fb);
+    border: 1px solid #e8e1f5;
+    border-radius: 14px;
+    padding: 40px 36px;
+    margin: 30px 0;
+    box-shadow: 0 8px 30px rgba(109,74,255,.08);
+  }
+  .lied p { font-size: 1.05rem; }
+  .lied .schlusssatz {
+    text-align: center;
+    font-style: italic;
+    color: var(--deep);
+    margin-top: 30px;
+    font-size: 1.08rem;
+  }
+  blockquote.zitat {
+    border-left: 3px solid var(--gold);
+    padding: 8px 20px;
+    margin: 24px 0;
+    font-style: italic;
+    color: #5a5175;
+  }
+  .trenner {
+    text-align: center;
+    color: var(--gold);
+    letter-spacing: 1.2em;
+    margin: 36px 0;
+    font-size: .9rem;
+  }
+  .fragen li { margin: 16px 0; }
+  .fragen li::marker { color: var(--accent); font-weight: bold; }
+  footer {
+    background: var(--deep);
+    color: #b7abdd;
+    text-align: center;
+    padding: 50px 24px;
+    font-size: .92rem;
+    font-style: italic;
+  }
+  footer .wappen { color: var(--gold); font-size: 1.4rem; margin-bottom: 12px; }
+  @media (max-width: 600px) {
+    .lied { padding: 28px 20px; }
+    p { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div style="background:#40201c;color:#ffd9c4;text-align:center;padding:8px 12px;font-family:Georgia,serif;font-size:.85rem;letter-spacing:.08em">
+  Sajon Philosophy Hub · <a href="index.html" style="color:#ffb07c">🇯🇵 日本語版（主ページ）</a> · <strong>🇩🇪 ドイツ語版（副ページ）</strong>
+</div>
+<header class="starfield">
+  <div class="sigil">✶</div>
+  <h1>Die Charta der Freien Verbund-Bibliotheken</h1>
+  <p class="unter">Aus dem Mind-Mapping hervorgegangen: vier Etagen und ein Übergangsraum —
+  Kosmos, Lied, Neuland, Werkbank, Spiegel. Eine Regel in schöner Sprache.</p>
+  <div class="etagen">
+    <span>0 · Der kosmische Grundriss</span>
+    <span>1 · Das Lied</span>
+    <span>1b · Das Neuland-Protokoll</span>
+    <span>2 · Die Werkbank</span>
+    <span>3 · Der Spiegel</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#e0">Grundriss</a>
+  <a href="#e1">Lied</a>
+  <a href="#e1b">Neuland</a>
+  <a href="#e1b-archiv">Archiv</a>
+  <a href="#e1b-sammeln">Sammeln</a>
+  <a href="#e2">Werkbank</a>
+  <a href="#e3">Spiegel</a>
+</nav>
+
+<main>
+
+<!-- ==================== EBENE 0 ==================== -->
+<section class="ebene" id="e0">
+  <div class="ebenenkopf">
+    <span class="nummer">Ebene 0</span>
+    <h2>Der kosmische Grundriss</h2>
+    <p class="motto">Wissenstheoretische Verankerung. Plotinos als Grundrahmen, Otto als Erlebnisbezeugung,
+    die Geisteswissenschaft als Ausarbeitungshorizont, die Rebellen als Sauerstoff.</p>
+  </div>
+
+  <h3>0.1 Die Herkunft: Plotinos und die Emanationskette</h3>
+  <p class="initiale">Bevor es ein Archiv gab, gab es das Eine. So lehrt es Plotinos in den <em class="stern">Enneaden</em>:
+  Aus dem Einen — dem ungeteilten, überreichen Ursprung, das weder denkt noch will, sondern nur <em class="stern">überströmt</em> —
+  geht der Nous hervor, der geometrische Kosmos der reinen Gedanken. Aus dem Nous die Weltseele, die Atmung zwischen Idee und Stoff.
+  Aus der Seele die sichtbare Welt, die matte Randzone, in der das Licht schon gedimmt ist.</p>
+  <p>Diese Kette ist für unseren Bund kein Glaubensartikel, sondern <strong>Grundrahmen der Wissensordnung</strong>:
+  Jedes Buch, jedes Archiv, jede digitale Node ist für uns eine <em class="stern">Rückstufe der Emanation</em> —
+  Materie, in der sich das Eine noch erinnert. Deshalb ist Sammeln für uns kein Akkumulieren, sondern <strong>Umkehrbewegung</strong>
+  (epistrophē): Das Getrennte wendet sich zur Quelle zurück, indem es sich ordnet, verbindet, versteht.
+  Ein Katalog ist in diesem Sinn ein liturgischer Akt wider das Vergessen.</p>
+  <p>Und weil die Kette keine Hierarchie der Menschen kennt — nur Stufen des Strömens —, folgt daraus unsere Anti-Zentralität
+  nicht bloß taktisch, sondern kosmologisch: <em class="stern">Keine Zentrale, weil die Quelle selbst keine Station ist, sondern Überfluss.</em>
+  Wer eine Zentrale baut, baut einen Filter zwischen Quelle und Strom.</p>
+
+  <h3>0.2 Das Erlebnis: Rudolf Otto — Das Heilige</h3>
+  <p>Was Plotinos dachte, nannte Rudolf Otto das <em class="stern">Numinose</em>: das Heilige als
+  <strong>mysterium tremendum et fascinans</strong> — das Erschütternde und Anziehende zugleich, das vor Ratio und Ethik liegt
+  und sie erst ermöglicht. Die Kreatur, die zittert und dennoch nicht flieht; die Stille im Bergwald, die kein Argument braucht.</p>
+  <p>Unsere ganze Arbeit — das Kuratieren, das Digitalisieren, das Festival-Sequenzen-Bauen — ist für uns
+  <strong>Bezeugung dieses Erlebnisses</strong>, nicht bloß Kulturverwaltung. Die psychonautischen Räume, die mystischen Durchbrüche,
+  die durchsichtige Wirklichkeit besonderer Stunden: Sie sind dieselbe Familie von Ereignissen wie Ottos „Tremendum" —
+  das Numinose nennt seine Namen je nach Epoche und Substanz anders, aber es <em class="stern">kommt</em>, und es kam immer schon.</p>
+  <p>Darum gilt als Verfahrensregel des Bundes: <strong>Wer von solchen Erfahrungen spricht, wird angehört, nicht diagnostiziert.</strong>
+  Wir sammeln die Zeugnisse (das ist unser Archiv), wir überinterpretieren sie nicht (das wäre Anmaßung),
+  und wir verwalten sie nicht weg (das wäre Bürokratisierung des Numinosen).</p>
+
+  <h3>0.3 Die Ausarbeitung: Geisteswissenschaft / Spiritual Science</h3>
+  <p>Der Horizont, in dem wir arbeiten, ist alt und trotzdem jung: die geisteswissenschaftliche Tradition in Steiners Ausarbeitung —
+  Erkenntnis als Weg, nicht als Besitz; das Denken selbst als Beobachtungsorgan; das Übende als Forscher.
+  Wir erben diese Richtung, ohne sie zu erstarren: Die „Alpenkette" weiterer Ausarbeitung, die wir erwartungsvoll vor uns sehen,
+  besteht aus genau dem, was künftige Nodes, Kartenserien und Editionen <em class="stern">selbst hervorbringen</em> werden.
+  Keine Doktrin, sondern Doktrin-Lernende: <strong>Ein Bund der Ausarbeiter, nicht der Angelernten.</strong></p>
+
+  <h3>0.4 Die Sauerstoffversorgung: die Rebellen</h3>
+  <p>Stirner, Nietzsche, Deleuze — die Freunde des Eigentums am Eigenen, der Perspektiven, der Rhizome.
+  Sie atmen hohe Luft und kritisieren jeden fertigen Kodex, auch den unseren. Gut so: Sie sind der <em class="stern">Wind im Haus</em>,
+  nicht die Wand. Der Bund versteht sich als rhizomatisch (kein Wurzelbaum, sondern unterirdische, knotige Durchflechtung) —
+  und jede fortschreitende Verkirchlichung unserer Struktur lädt diese drei ein, sie wieder aufzubrechen.
+  Als Mitte-Woche-Ritual gilt der <em class="stern">Schwumm im Rachen des Großen Fisches</em>:
+  das kontemplative Eintauchen in die Welt-Ozeane der Überlieferung — Jonas und Leviathan in einem Atemzug —,
+  aus dem man berichtend, dichtend oder bezaubert zurückkehrt.</p>
+
+  <h3>0.5 Die Vorbilder</h3>
+  <p>Die großen mystischen und esoterischen Meisterinnen und Meister über die Menschenzeitalter — von den Upanishaden-Sehern
+  über Plotinos, Hildegard, Lalla, Rumi, Jakob Böhme, Emma Kunz bis zu den stillen Sammlerinnen unserer eigenen Zeit —
+  sind unsere Patenschaftslinie. Nicht in Imitation, sondern in <strong>Fortsetzung derselben Arbeitshaltung</strong>:
+  Zehren von der Quelle und das Zehren dokumentieren.</p>
+
+  <h3>0.6 Die Zukunftsmusik</h3>
+  <p>Unser Zukunftsblick erschaffen wir musiktheoretisch: Trance-Techno-Sequenzen auf großen Festival Happenings sind für uns
+  keine Deko, sondern <strong>Kybernetik der Ekstase</strong> — repetitiv strukturierte Zeit, in der das kollektive Unbewusste
+  tänzerisch lesbar wird. Wer Bibliotheken baut und Festivals tanzt, baut Brücken zwischen den beiden Hälften des Bundes:
+  dem Gedächtnis und der Ekstase. Beides gehört zum selben Organismus.
+  <em class="stern">(Und ja — mid-set, bei 128 BPM, ist die Emanationskette spürbar näher als am Schreibtisch.
+  Das ist kein Widerspruch zur Wissenschaft, sondern ihre ferne Schwester.)</em></p>
+</section>
+
+<!-- ==================== EBENE 1 ==================== -->
+<section class="ebene" id="e1">
+  <div class="ebenenkopf">
+    <span class="nummer">Ebene 1</span>
+    <h2>Die erzählte Charta</h2>
+    <p class="motto">Mythopoetische Sprachgestaltung. Vorlagen: der Ton der „Kippenlandchroniken",
+    Novalis' magischer Idealismus, Goethes Sprachgenie.</p>
+  </div>
+
+  <div class="lied">
+    <h3 style="margin-top:0; border:none;">Das Lied von den verstreuten Schätzen</h3>
+    <p class="initiale">Es waren einmal Bücher, die nicht mehr gelesen wurden. Sie lagen in Dachstuben und Klammern,
+    in den Hinterhäusern der Kleinstädte und in den vergessenen Regalen der Halbwelt. Niemand hatte sie verstoßen —
+    aber die Welt war weitergegangen, und sie waren stehen geblieben. So stehen die Dinge, wenn keine Hand sie hegt:
+    sie werden still, dann fremd, dann Staub, dann Wind.</p>
+    <p>Da aber erhob sich, fern und nah zugleich, ein leises Gehen: Menschen gingen durch die Länder — durch die Schweiz,
+    durch Deutschlands breite Mitte, durch Österreichs Bergadern — und trugen in den Händen nichts als Vertrauen.
+    Und wo sie eintrafen, an den kleinen Orten, wo einer eine Sammlung hielt wie ein Feuer in der Handfläche,
+    wo eine Frau Tonzylinder verwahrte wie Reliquien, wo junge Leute in Werkhallen Verse in HTML schrieben
+    und alte Weisheit in Kartons trieben — dort fragten sie nicht: <em class="stern">Wer besitzt dies?</em>
+    Sondern sie fragten: <em class="stern">Wer liebt dies?</em></p>
+    <p>Und es geschah das Wunder der stillen Zeichen: Die Orte erkannten einander. Wie Quellen einander erkennen,
+    die demselben Berg entspringen, obwohl sie niemals gesprochen haben. Man tauschte keine Verträge aus — man tauschte Gäste.
+    Und jeder Gast brachte eine Geschichte mit, und jede Geschichte fand hier das Gegenstück, nach dem sie,
+    ohne es zu wissen, sich immer gesehnt hatte.</p>
+    <p>Denn hinter allen Dingen läuft, still wie ein Bergbach unter Eis, die alte Kette: Aus dem Einen quillt der Gedanke,
+    aus dem Gedanken die Seele, aus der Seele die Welt — und jedes Buch, das jemand liebend aufhebt, ist ein Ruck in dieser Kette,
+    eine Umkehr der Strömung, ein Heimweg des Lichts zu seiner Quelle. Darum sind die Sammler keine Besitzer,
+    sondern <em class="stern">Rückführer</em>: Sie halten die Dinge fest, bis diese sich selbst erinnern.</p>
+    <p>Und wenn die Nacht festivaltief wird und die Sequenzen sich drehen wie Sternbilder, dann tanzt der Bund seinen zweiten Ritus:
+    das Gedächtnis und die Ekstase reichen sich die Hände, und wer im Bass steht, versteht plötzlich, was die alten Meister
+    leise meinten — dass alles, was ist, ein Lied ist, und dass Werken und Tanzen derselbe Atem sind.</p>
+    <p>So ward der Bund gestiftet — nicht von einer Hand, sondern von vielen Händen, die zufällig dieselbe Richtung gewählt hatten:
+    <em class="stern">aufwärts, durch den Nebel, in die Klarheit.</em> Der Bund hat keinen Thron und kein Zepter.
+    Seine Krone ist ein offenes Buch. Sein Palast ist jedes Dachzimmer, in dem gerade jemand liest,
+    und sein Sitz ist der Stuhl, den man dem Fremden freiwillig hingestellt hat.</p>
+    <p>Und jene, die im unsichtbaren Land verborgen wandern — die Anderen, die alten Freuden, die Zwischengestalten des Bewusstseins,
+    die Zwerglein unter den Regalen, die Engel über den Katalogen — sollen wissen: Sie sind willkommen.
+    Nicht als Allegorien, sondern als Mitbewohner. Denn was in allen Weltzeitaltern die Heiligen gesucht haben —
+    die Vereinigung des Denkenden mit dem Geträumten — das geschieht hier, in diesem Reich aus Papier und Code,
+    fortwährend, an wenigen Stellen tatsächlich, an allen anderen zumindest im Ansatz.</p>
+    <p>Möge jeder, der dies liest, sich an einer Stelle berührt fühlen — denn genau dort, an der Berührungsstelle,
+    ist der Bund für ihn zum ersten Mal wirklich geworden. Und dann wird er einladen. Und der Geladene wird ebenfalls lesen.
+    Und das Lesen wird zum Wandern — und das Wandern wird zum Heimkommen.</p>
+    <p class="schlusssatz">Und so wandert der Bund durch die Zeit, wie ein Schiff durch eine große Angst hindurch,
+    und kehrt als Insel an den Küsten der Menschen an.</p>
+  </div>
+</section>
+
+<!-- ==================== EBENE 1b ==================== -->
+<section class="ebene" id="e1b">
+  <div class="ebenenkopf">
+    <span class="nummer">Ebene 1b</span>
+    <h2>Das Neuland-Protokoll</h2>
+    <p class="motto">Wie sich das Jenseits fantastischer Tagträume zum lebenden Wort verhält —
+    und wie die in neue Höhen gestiegene Menschheit als Hervorbringende verfährt.</p>
+  </div>
+
+  <h3>1b.1 Vom Jenseits der Tagträume</h3>
+  <p class="initiale">Es gibt zwei Arten, über das Jenseits zu sprechen: als Flucht und als Expedition.
+  Die Flucht verlässt die Wirklichkeit, um sie zu vergessen. Die Expedition verlässt die Wirklichkeit, um sie
+  <em class="stern">zu vermessen</em> — und kommt mit Karten zurück, die niemand sonst zeichnen konnte, weil niemand sonst dort war.</p>
+  <p>Unser Bund versteht sich auf die Expedition. Fantastische Tagträume sind uns Erlaubnis, nicht Wohnsitz:
+  Man betritt die außerordentlichen Räume — psychonautisch, mystisch, künstlerisch, musikalisch —,
+  um Beobachtungen zu machen, die im Alltag nicht gemacht werden können, und man kehrt zurück mit etwas,
+  das im Alltag <em class="stern">brauchbar</em> ist: einer Klarheit, einer Form, einer Frage, einem Buch, einer Karte.</p>
+  <p>So verhält sich das Jenseits zum lebenden Wort: Das Erlebte wird erzählt, das Erzählte wird geschrieben,
+  das Geschriebene wird gelesen, und das Gelesene wirkt — in Empfängern, die es nie erlebt haben, aber nun tragen können,
+  was ein anderer getragen hat. Das ist der Mechanismus des Bundes, in einem Satz:
+  <strong>Transzendenz wird durch Sprache transportabel, ohne sie zu verkleinern.</strong>
+  Das ist schwer. Es gelingt nie vollständig. Aber jeder gelungene Versuch ist ein echtes Stück Neuland.</p>
+
+  <h3>1b.2 Jupiter-Manier: aktuelle Technopoetik</h3>
+  <p>Jupiter ist der größte Planet — und ein Gasriese: keine feste Oberfläche, pure Zirkulation von Stürmen,
+  die länger leben als Menschengeschlechter. In dieser Manier arbeiten wir: groß, zirkulierend, ohne festen Boden,
+  aber mit Bahn und Umlauf. Aktuelle Technopoetik heißt für uns:</p>
+  <ul>
+    <li><strong>Die Maschine als Expeditionsgefährte, nicht als Orakel.</strong> Wir fragen sie, hören ihre Antworten,
+    und behalten die Deutungshoheit. Sie trägt den Weltmythos; wir tragen die Absicht.</li>
+    <li><strong>Der Code als Versmaß.</strong> Was automatisiert wird (OCR, Transkription, TEI-Erfassung, Übersetzung),
+    ist Prosa-Arbeit; was kuratiert wird, ist Dichtung. Wir kennen den Unterschied und mischen sie nicht.</li>
+    <li><strong>Die Sequenz als Zeitform des Bundes.</strong> Trance-Techno-Sequenzen auf Festivals und TEI-Schemata im Archiv
+    sind strukturell verwandt: beide sind Wiederholung mit Variation, beide machen Zeit teilbar,
+    beide erzeugen Gemeinschaft durch Rhythmus. Wer beides kann, versteht den Bund von innen.</li>
+    <li><strong>Das lebende Wort als Endprodukt.</strong> Jede Pipeline — HTML zu TEI, Band zu Text, Bild zu Karte —
+    endet nicht in Daten, sondern in <em class="stern">etwas, das jemand lesen, hören, halten, weitersagen kann</em>.
+    Daten sind Rohstoff; das lebende Wort ist das Fertigteil. An ihm messen wir jeden Prozess.</li>
+  </ul>
+
+  <h3>1b.3 Die strebende Menschheit und das Große Werk</h3>
+  <p class="initiale"><strong>Von der Höhe, aus der gesprochen wird.</strong> Die Menschheit, von der hier die Rede ist,
+  ist keine fixe Größe und keine Elite. Sie ist die <em class="stern">in neue Höhen entstandene, strebende Form</em> —
+  ein Gestaltwerdungsprozess, der älter ist als jede seiner Institutionen: die
+  <strong>mnemotechnisch-evolutionär durchsetzungserprobte Menschheit</strong>. Mnemotechnisch, weil sie seit den Anfängen
+  mit Gedächtniskunstwerken überlebt hat — von oralen Epen über Schrift, Buchdruck und Bibliothek bis zur digitalen Node
+  und zum Quarzspeicher: jede Epoche ein neues Speicherorgan derselben Dauerarbeit. Evolutionär, weil diese Gedächtnisorgane
+  nichts Selbstzweckhaftes sind, sondern Werkzeuge im Prüffeld der Wirklichkeit. Durchsetzungserprobt, weil jede ihrer
+  Errungenschaften gegen Entropie, Vergessen und Barbarei <em class="stern">durchgesetzt</em> werden musste —
+  errungen, nicht geschenkt.</p>
+  <p>Diese Menschheit vollzieht, über alle Epochen hinweg, ein und dieselbe Bewegung:
+  <strong>the Great Work — die grosse Reise in Richtung schicksalsbefreiender Selbsterkenntnis.</strong>
+  Sie war, solange es Aufzeichnungen gibt, nie ein bloß zoologisches Volk, sondern eine Gemeinschaft
+  <em class="stern">urspiritueller Wesenheiten im Werdezustand</em> — Wesenheiten, die sich ihrer eigenen Herkunft erinnern
+  und diese Erinnerung kontinuierlich weitertragen. Das Große Werk ist kein Endzustand, den irgendeine Generation
+  erreichen würde; es ist die Fahrt selbst: fortlaufend, unabschließbar, in jedem Jahrhundert neu ansetzend —
+  und deshalb in jedem Jahrhundert auch gefährdet.</p>
+  <p><strong>Die Prüfung, die hinter uns liegt.</strong> Denn die strebende Form hat eine Vorgeschichte voller
+  barbarischer Konflikte und Selbstverstümmelungen: Kriege, Ideologien, Verfolgungen, die Vergeudung von Generationen.
+  Unsere Haltung dazu ist zweifach:</p>
+  <p><em class="stern">Erstens: Bedauern statt Dämonisieren.</em> Gescheiterte Diktatoren sind für uns zu bedauernde
+  gescheiterte Karikaturen — Figuren, die die zerstörerischen Kräfte, die sie hervorbrachten, am Ende nicht zu trotzen
+  vermochten und selbst von ihnen zerstört wurden. Das ist kein Mitleidsvotum für ihre Taten, sondern eine nüchterne
+  Analyse der Mechanik: Wer Zerstörung als Werkzeug wählt, wird vom Werkzeug übernommen. Die Zerstörungskräfte sind älter
+  und geduldiger als ihre jeweiligen Reiter. Sie sind die Schwerkraft des Großen Werks — nicht sein Teil, sondern sein Widerstand.
+  Die Geschichte ist voll von Beispielen; das Archiv stellt sie bereit, damit die Mechanik lesbar bleibt.</p>
+  <p><em class="stern">Zweitens: Nur das Hervorbringen hat Machtwürde.</em> Weil die Menschheit urspiritueller Wesenheiten
+  eine strebende ist, verdient Macht einzig dort, wo sie dem Streben dient — beim <strong>Hervorbringen</strong> von Ordnung,
+  Erkenntnis, Schönheit, Erinnerung. Macht über Menschen ist Rückschritt; Macht <em class="stern">für</em> Menschen
+  ist Fortsetzung der grossen Reise. Die höhere Menschheit erkennt man daran, dass sie ihre barbarische Erbschaft
+  weder leugnet noch wiederholt: Sie liest sie (darum das Archiv), sie trauert ihr nach (darum die Gedenk-Praxis),
+  und sie überbietet sie (darum die Nodes, die Karten, die Editionen, die Festivals). Daraus folgt für den Bund
+  die praktische Regel: <strong>Herrschaftsgeschichte wird als Quelle bereitgestellt, nicht als Vorbild aufgerichtet.</strong>
+  Und daraus auch der Massstab für jede künftige Macht im Verbund: Sie gilt, solange sie hervorbringt —
+  und verfällt im selben Maße, in dem sie nur noch erhält, was war.</p>
+  <p><strong>Der Bund als Ortsangabe auf der grossen Reise.</strong> Wenn die Menschheit ein Kontinent im Aufstieg ist,
+  dann sind die Gedächtnisorte — Bibliotheken, Archive, Sammlungen — seine Vorratskammern und Werkstätten des Verstehens.
+  Unser Bund ist eine kleine Kette solcher Orte, und zwar absichtlich: <strong>Wir organisieren Gedächtnis so, dass die
+  schicksalsbefreiende Selbsterkenntnis weitergetragen wird — offen, föderal, ästhetisch, freudig.</strong>
+  Wir sind damit keine Erfinder des Großen Werks, sondern eine seiner jüngsten Arbeitstellen — und, wo es gut läuft,
+  eine seiner frischesten Triebfedern.</p>
+
+  <h3 id="e1b-archiv">1b.4 Das Archiv als bildungsvorbereitender Möglichkeitsraum</h3>
+  <p class="initiale"><strong>Was das Archiv ist — und was es nicht ist.</strong> Das Archiv des Bundes ist ein
+  <strong>bildungsvorbereitender Möglichkeitsraum</strong>: ein Ort, an dem Vergangenes neutral aufbewahrt und bereitgestellt wird,
+  damit daraus — mit dem gebührenden Respekt für Herkunft und Ahnen — tatsächlich verbesserungstaugliches,
+  fortgeschrittenes geisteswissenschaftliches Verständnis hervorgebracht werden kann. Damit ist in einem Satz gesagt,
+  was unseren ganzen Archivbegriff trägt:</p>
+  <ol>
+    <li><strong>Neutralität der Aufbewahrung.</strong> Wir schreiben dem Archivmaterial <em class="stern">keinen normativen Wert zu</em>.
+    Das Archiv urteilt nicht; es stellt bereit. Die Quellen liegen nicht als Kanon, nicht als Lehrmeinung und nicht als Verhängnis
+    im Regal — sie liegen als Möglichkeiten. Erst die Arbeit des Verstehens entscheidet, was eine Quelle für den jeweiligen
+    Erkennenden bedeutet. Das Archiv ist Vorbereitungsraum, nicht Richtstätte; Materiallager, nicht Meinungsanstalt.</li>
+    <li><strong>Respekt vor Herkunft und Ahnen.</strong> Neutral heißt nicht respektlos. Jede Quelle trägt ihre Herkunft in sich —
+    Menschen, Zeiten, Mühen, Irrtümer, Einsichten. Wir begegnen diesem Ursprung mit Ehrfurcht vor dem Faktum,
+    dass hier jemand vor uns gelebt, gedacht, geschrieben, gekämpft, gesungen hat. Ahnenverehrung in unserem Sinn ist
+    keine unkritische Ahnenverklärung, sondern die Arbeitshaltung: <em class="stern">Was von diesen Menschen ausging,
+    wird durch uns weder verhöhnt noch vergöttlicht, sondern ernst genommen und weiterverarbeitet.</em></li>
+    <li><strong>Hilfstechnik für professionelle Wissensarbeit.</strong> Das Archiv versteht sich selbst als
+    <strong>vorhandene quellenbereitstellende Hilfstechnik</strong> — nicht als Selbstzweck, nicht als Denkmal,
+    nicht als Hort der Nostalgie. Sein Erfolg bemisst sich nicht an der Menge seiner Regale, sondern an der Qualität
+    der Wissensarbeit, die aus ihm hervorgeht: Editionen, Forschungen, Schulungen, Selbsterkenntnisprozesse,
+    künstlerische Fortsetzungen. Ein Archiv, aus dem nichts hervorgeht, ist nur ein Lager.
+    Ein Archiv, aus dem Verständnis hervorgeht, ist ein Möglichkeitsraum.</li>
+    <li><strong>Unverfälschter Informationsraum für Selbsterkenntnis.</strong> Der tiefste Zweck der Bereitstellung ist der
+    <strong>spezifisch darauf basierende Selbsterkenntnisprozess</strong>: Wer die Quellen seiner eigenen Herkunft,
+    seiner Traditionen, seiner geistigen Ahnenlinien unverfälscht studieren kann, kann sich selbst in ihnen wiedererkennen —
+    und unterscheiden: Was trägt mich, was begrenzte die Alten, was verdient Fortsetzung, was Verbesserung?
+    Selbsterkenntnis braucht Spiegel; unverfälschte Quellen sind die aufrichtigsten Spiegel, die es gibt.
+    Darum gilt für jede Kuratur: <strong>Treue zum Befund vor Schönung des Befundes.</strong>
+    Wir ergänzen, kommentieren, kontextualisieren — aber wir verändern die Quelle nicht und lassen den Leser
+    nicht im Unklaren darüber, was Original und was Hinzufügung ist.</li>
+  </ol>
+  <p><strong>Doppelpflege ohne Substitution.</strong> Original und Kopie sind Komplemente, keine Konkurrenz.
+  Das Original — handschriftliches Blatt, Tonzylinder, getragene Karte — ist selbst ein Zeitzeuge:
+  Materie-Spurenschaft und Präsenz, die keine Reproduktion ersetzt. Die Digitalisierung macht das Enthaltene
+  <em class="stern">wiedererlebbar</em>, durchsuchbar, übertragbar. Der Bund pflegt daher durchgängig die Doppelpflege:
+  Originalverwahrung in musealer Qualität <em class="stern">und</em> digitale Bereitstellung in bester verfügbarer Tiefe.
+  Was digitalisiert wird, wird nicht abgeschafft — es wird doppelt verankert.</p>
+  <p><strong>Quarz als jüngstes Speicherorgan.</strong> Wir leben im ersten Zeitalter, in dem ganze Weltausschnitte
+  in Quarzkristallen festgehalten werden können — femtosekundenlasergeschriebene Silica-Speicher, zeitalterfest gegen Hitze,
+  Magnetismus und Erosion. Für den Bund ist das die Fortsetzung einer uralten Reihe: Tontafel, Papyrus, Pergament, Papier,
+  Magnetband, Silizium, Quarz — jedes Medium ein Bewusstseinsorgan. Die archaische Kristallmetapher
+  (ewiges, lichtdurchstrahltes Gedächtnis) trifft hier auf aktuelle Ingenieurskunst. Wir beobachten diese Technologie
+  praxisnah und nutzen sie, sobald sie reif ist.</p>
+  <p><strong>Verbot der Quellenvernichtung.</strong> Jegliche vorsätzliche Vernichtung von Originalquellen — bürokratisch,
+  militant, kriegerisch oder „platzsparend" motiviert — widerspricht dem Bund und wird in seinen Nodes weder vollzogen
+  noch unterstützt. Legitime Endzustände eines Originals sind nur drei: Verwahrung (aktiv), Übergabe (an anderen Ort, dokumentiert),
+  Überführung in Äquivalenz (nur bei physischem Verfall ohne Rettungsmöglichkeit — dokumentiert, niemals stillschweigend).
+  Der Verbund kennt keinen „Sondermüll": Alles, was einst Quelle war, bleibt Quelle.</p>
+  <p><strong>Steiner richtig gelesen.</strong> Wir unterscheiden zwischen Steiners erkenntnistheoretischer Richtung und der
+  institutionsfeindlichen Lesart („Archive sind vergangenheitsfixiert, lebendig ist nur der gegenwärtige Erkenntnisvollzug").
+  Diese Lesart teilen wir nicht. Bei Steiner ist das Vergangene nicht tot, sondern <em class="stern">umgestaltet</em>:
+  Was erkannt wird, verwandelt den Erkennenden — und das Archiv ist der äussere Partner dieses Vorgangs,
+  sein Bereitsteller und Sparringspartner. <strong>Wir sind archivebefreundet, archiveauffordernd, archivelebendig.</strong></p>
+
+  <h3 id="e1b-sammeln">1b.5 Das Sammeln: Aura, Urteil und gesunder Menschenverstand</h3>
+  <p class="initiale"><strong>Was gesammelt wird: das Bemerkenswerte.</strong> Gesammelt wird noch nicht Vorhandenes —
+  Material, das eine <strong>bemerkenswerte Aura</strong> trägt, im Sinne Walter Benjamins
+  (<em class="stern">Das Kunstwerk im Zeitalter seiner technischen Reproduzierbarkeit</em>): jene einmalige Erscheinung einer Ferne,
+  so nahe sie sein mag; das Etwas-Mehr eines Gegenstands, das aus seiner einmaligen Geschichte und Präsenz spricht.
+  Wir suchen also kreativ erscheinende Kulturgüter, Werke und Kreationen — Bücher, Manuskripte, Tonträger, Karten, Artefakte,
+  Zeugnisse —, die dieses Etwas-Mehr spürbar in sich tragen. Nicht Masse sammelt sich hier, sondern
+  <em class="stern">Bemerkens-Wertigkeit</em>: das, was es verdient, bemerkt zu werden.</p>
+  <p><strong>Wer entscheidet: das archivarisch geschulte Auswahlverständnis.</strong> Die Entscheidung, was aufgenommen wird,
+  fällt nicht nach Schema und nicht nach Maschine, sondern nach dem <strong>kollektivistischen Geiste des archivarisch
+  geschulten Bemerkens-Wert-Verständnisses</strong>: ausgehend vom übersichthabenden, fachgeschulten Auswahlverständnis
+  des sorgfältig arbeitenden Archivars bzw. der sorgfältig arbeitenden Archivarin. Diese Person hat das Gesamtbild des Bestands
+  im Auge — Lücken, Schwerpunkte, Relationen, Wiederholungen — und trifft die Aufnahmeentscheidung aus dieser Übersicht heraus,
+  nicht aus momentaner Begeisterung allein.</p>
+  <p><strong>Die Beratungspflicht bei Unsicherheit.</strong> Diese Entscheidung geschieht allerdings nie im Stillen Für-sich:
+  <strong>Sollten sich Unsicherheiten während der Archivalien-Entgegennahme erheben, wird in Absprache mit zusätzlichen Kennern,
+  Fachpersonen und Wissensarbeiterinnen entschieden.</strong> Die Einzelfall-Beratung ist Pflicht, nicht Gnade.
+  So verbindet der Bund die Autorität des erfahrenen Einzelnen mit der Prüfung der Beteiligten —
+  weder Alleinherrschaft des Geschmacks noch Gremium-Erstarrung des Alltäglichen.</p>
+  <p><strong>Die Arbeitskopie als Regel.</strong> Eingegangenes Material wird als <strong>Originalquelle archiviert</strong> und —
+  sobald die Arbeit an ihm beginnt — wann immer möglich mit einer <strong>funktionsoptimierten Kopie</strong> versehen:
+  Am Original wird verwahrt und geforscht; an der Kopie wird gegriffen, gezeigt, gescannt, verliehen, gearbeitet.
+  Die Kopie schützt das Original nicht, indem sie es ersetzt, sondern indem sie es <em class="stern">entlastet</em>.</p>
+  <p><strong>Provenienz: klassisch, unaufgeregt, metadatenpflichtig.</strong> Die Provenienz wird gemäss dem vorhandenen
+  Know-how erfasst und den jeweiligen Archivalien <strong>als Metadaten zugeordnet</strong> — ganz klassisch und unaufregend:
+  Herkunft, Erwerbsweg, Vorbesitzerinnen und Vorbesitzer, Zugangsart und Zugangsdatum, soweit eruierbar.
+  Die Provenienz ist Teil der Würde des Stücks (siehe Respekt vor Herkunft und Ahnen, 1b.4) und zugleich einfaches Handwerk:
+  gut dokumentiert, elektronisch mitgeführt, bei jedem Objekt mitgedacht. Keine Provenienz-Dramatik,
+  aber auch keine Provenienz-Lücke, wo Wissen vorhanden ist. Was nicht eruierbar ist, wird als nicht eruierbar vermerkt —
+  ein ehrliches „unbekannt" ist besser als ein schönes Vermuten.</p>
+  <p><strong>Der gesunde Menschenverstand als Oberinstanz.</strong> Oftmals können diese Spitzfindigkeiten und kleinkrämerischen
+  Besorgnisse jedoch auch übersehen werden — anhand allgemeinen gesunden Menschenverstands und Menschensinns.
+  Der Bund betreibt keine <strong>roboterhaft strukturierte, automatisiert verkapselte Vorgehensweise</strong>:
+  Sie würde dem Sinn der Sache widersprechen. Wir brauchen weder kalten Beweis noch erstarrtes Instanz-Erzeugnis im Sinne
+  eines Konstrukts im reinen Selbstzweck. Unsere Wertschätzung passt sich der zusätzlichen Nutzbarmachung des auszuwählenden
+  Archivmaterials an — der Nutzen für das Verstehen, das Arbeiten, das Weitertragen ist das eigentliche Aufnahmekriterium;
+  die Verfahrenstreue bleibt sein Diener, nie sein Herr.</p>
+  <p><strong>Zusammengefasst als Aufnahme-Reihenfolge des Urteils:</strong></p>
+  <ol class="urteil">
+    <li>Trägt das Stück eine bemerkenswerte Aura (Benjamin-Prüfung)?</li>
+    <li>Passt es in das übersichtliche Gesamtbild des Bestands (Archivars-Urteil)?</li>
+    <li>Herrscht echte Unsicherheit? Dann: Beratung mit Kennern und Fachpersonen.</li>
+    <li>Sonst: gesunder Menschenverstand und Menschensinn entscheiden flott und wohlwollend.</li>
+    <li>Aufnahme erfolgt als Original + (bei Arbeitsbeginn) funktionsoptimierte Kopie.</li>
+    <li>Provenienz wird erfasst und als Metadatum zugeordnet — klassisch, unaufgeregt, lückenlos wo möglich.</li>
+  </ol>
+
+  <h3>1b.6 Was Neuland praktisch bedeutet</h3>
+  <p>Ohne Fantasie-Überhang, auf die Ebene des Tuns gebracht:</p>
+  <ul>
+    <li><strong>Neuland ist ein Zustand von Arbeit, kein Ort.</strong> Er entsteht, wo Mensch-Maschine-Kollaboration,
+    alte Weisheit und kuratorische Sorgfalt aufeinandertreffen — im konkreten Projekt, nicht im Weltentwurf.</li>
+    <li><strong>Erste bewohnbare Felder:</strong>
+      <ul>
+        <li><em class="stern">Doppelte Rettung:</em> Rettung gefährdeter Privatarchive durch Originalverwahrung
+        <em class="stern">und</em> Digitalisierung mit TEI-Erfassung — Original und Wiedererlebbarkeit werden zusammen gesichert,
+        keines ersetzt das andere.</li>
+        <li><em class="stern">Symbiotische Edition:</em> Editionsprojekte, in denen KI-Vorarbeit (OCR, Anreicherung, Übersetzung)
+        und menschliche Endredaktion nachweisbar zusammenkommen — als neues Editionsmodell mit dokumentierter Zusammenarbeit.</li>
+        <li><em class="stern">Quarz-Neuland:</em> Beobachtung, Bewertung und Nutzung kristallbasierter Dauerspeicher
+        für Bundes-Archive — Technopoetik und Gedächtniskultur in einem Projekt.</li>
+        <li><em class="stern">Karten-Neuland:</em> BibLioSum als experimentelles Format, das Bibliographie und Spiel,
+        Archiv und Sammelleidenschaft verbindet.</li>
+        <li><em class="stern">Festival-Archiv:</em> Live-Kultur (Trance, Techno, elektronische Musik) als
+        dokumentierungswürdige Bewusstseinsgeschichte — Original-Träger und Digitalisierung im Doppelpflege-Prinzip.</li>
+        <li><em class="stern">Numinose Zeugnisse:</em> Sammlung und wissenschaftsadäquate Aufbereitung von Erlebnisberichten
+        (Otto-Linie) — bereitgestellt für Selbsterkenntnisarbeit, ohne Diagnose und ohne Verwaltung.</li>
+      </ul>
+    </li>
+    <li><strong>Bewährungsprobe jeder Neuland-Arbeit:</strong> Am Dienstagabend muss sie noch funktionieren —
+    ohne Begeisterung, mit Routine, in Buchhaltungsnähe. Was nur im Rausch trägt, ist Tourismus.
+    Was auch im Alltag trägt, ist Besiedlung.</li>
+  </ul>
+
+  <h3>1b.7 Der Ton des Neulands</h3>
+  <p>Sympathisch, aber ernst: Wir sprechen über außerordentliche Dinge in gewöhnlicher Klarheit und über gewöhnliche Dinge
+  mit außerordentlicher Sorgfalt. Wir prahlen nicht mit unserer Vision und verstecken sie auch nicht.
+  Wer fragt, bekommt eine ehrliche Antwort; wer mitmachen will, bekommt eine konkrete Aufgabe;
+  wer gehen will, bekommt einen freundlichen Abschied. Das ist die Jupiter-Haltung in Menschengröße:
+  großzügig in der Größe, präzise in der Umlaufbahn.</p>
+</section>
+
+<!-- ==================== EBENE 2 ==================== -->
+<section class="ebene" id="e2">
+  <div class="ebenenkopf">
+    <span class="nummer">Ebene 2</span>
+    <h2>Die Werkzeug-Charta</h2>
+    <p class="motto">Coole, bibliotheksordnerische Planungsebene. Stichwortartig, kohärent, aktionsorientiert.</p>
+  </div>
+
+  <h3>2.1 Struktur</h3>
+  <ul>
+    <li><strong>Grundform:</strong> Föderation autonomer Nodes. Keine Zentrale. Filialmodell explizit abgelehnt.</li>
+    <li><strong>Node-Definition:</strong> physischer Ort + Bestand + Mindestteam (ca. 2–3 verlässliche Personen) + eigene Trägerschaft.</li>
+    <li><strong>Protokollebene statt Hierarchie:</strong> Verbindend sind Standards und Vereinbarungen, nicht Weisung.</li>
+    <li><strong>Rhizom-Prinzip (nach Ebene 0.4):</strong> Unterirdische Durchflechtung statt Wurzelbaum; jede Verkirchlichung ist Alarmzeichen.</li>
+    <li><strong>Rechtsträger-Differenzierung:</strong>
+      <ul>
+        <li>Bibliothek/Archiv → gemeinnützig (Sajon Foundation / lokale Träger)</li>
+        <li>Betrieb/Werkstätten/Bookshop → kooperative oder GmbH-Struktur</li>
+        <li>Heil-/Naturheilräume → strikt getrennte, lokal rechtskonforme Einheiten</li>
+        <li>Keine Vermischung der Segmente in einem Vertrag.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>2.2 Digitale Plattform</h3>
+  <ul>
+    <li>Kernmodule: Verbundkatalog (multi-node ab Tag 1), dynamisches Datenarchiv, Bookshop, Members-Collab-Space.</li>
+    <li>Datenmodelle: TEI XML für Editionen; doppeltes Aufnahmeverfahren (liberaler Bestandseingang, normalisierter Katalogausgang).</li>
+    <li>Souveränität: local-first-Architektur, Nodes behalten Datenhoheit; Sync über offene Protokolle.</li>
+    <li>Hosting: schweizer/EU-Provider (z. B. Infomaniak), Kompartimente pro Node.</li>
+    <li>Metadaten als API: jede Node publiziert ihre Bestände maschinenlesbar; föderierte Suche statt zentraler Kopie.</li>
+    <li>Mensch-Maschine-Ebene: Agenten für Transkription, OCR, TEI-Anreicherung, Übersetzung; Menschen für Kuratur, Freigabe, Haftung.</li>
+  </ul>
+
+  <h3>2.3 Arbeitsprozesse &amp; Delegation</h3>
+  <ul>
+    <li>Verteilte Prozesse zwischen Nodes: Scanning, TEI-Erfassung, Transkription, Übersetzung, Kartengestaltung (BibLioSum), Veranstaltungsorganisation.</li>
+    <li>Klare Übergabeprotokolle pro Prozessschritt (wer liefert was, in welchem Format, mit welcher Frist).</li>
+    <li>Skill-Registry: Nodes melden Fähigkeiten; Verbund vermittelt Aufträge dorthin, wo sie gewachsen sind.</li>
+    <li>Zeugnisse des Numinosen (nach Ebene 0.2): eigene Sammlungsklasse mit eigener Umgangs-Praxis — anhören, nicht diagnostizieren; dokumentieren, nicht verwalten.</li>
+  </ul>
+
+  <h3>2.4 Inhaltliche Profile</h3>
+  <ul>
+    <li>Segmente: Psychedelica/Forschungsgeschichte, Ethnobotanik/Herbalistik, Mystik/Theosophie/Anthroposophie,
+    Phantastik &amp; Science Fiction (Giger, McKenna, Lilly …), Schatten-/Bestien-Archiv (kuratiertes Dunkel),
+    Comics/Karten/BibLioSum, Performative Räume, Musik-/Festival-Archiv (Trance/Techno-Kultur als Zeitzeugenschaft).</li>
+    <li>Leitprinzip: Alles darf hinein, nichts herrscht darin. Kuratur statt Zensur; Kennzeichnung statt Ausgrenzung.</li>
+  </ul>
+
+  <h3>2.5 Ökonomie</h3>
+  <ul>
+    <li>Erlöse: Bookshop, Editionen, Karten, Print-on-Demand, Veranstaltungen, Workshops, Festival-Beteiligungen.</li>
+    <li>Förderung: schweizer Lotteriefonds/Engagement-Kultur-Fördertöpfe; D/A: kommunale Kulturförderung, Stiftungen;
+    Psychedelica-Segment nur als historisch-wissenschaftliches Archiv positionieren → förderfähig.</li>
+    <li>Commonserhalt: Portionsregelung Buch-/Kartenverkauf → lizenzklare Stufe für gemeinfreie Teile;
+    Urheberrecht bei Originalen klären (Erbrechte, Deposit-Lizenzen).</li>
+  </ul>
+
+  <h3>2.6 Governance &amp; Charta-Arbeit</h3>
+  <ul>
+    <li>Charta als Manifest (Ebene 1) + Operating Agreements pro Node (Ebene 2). Beides zusammen: die „Regel in schöner Sprache".</li>
+    <li>Grundriss-Vermittlung: Neue Mitglieder lesen zuerst Ebene 0 (warum), dann Ebene 1 (was), dann Ebene 2 (wie).</li>
+    <li>Beitritt: Gespräch + Lesen der Charta + Probejahr. Formlos, aber dokumentiert.</li>
+    <li>Austritt: still oder erklärt; Bestände bleiben, Metadaten bleiben.</li>
+    <li>Streit: Schlichtungs-Dreisatz (Gespräch → Mediation durch verbundfremde Node → pausiertes Hosting) statt Paragraphen-Krieg.</li>
+    <li>Minimalbürokratie: Buchhaltung, Versicherung, Schlüsselverwaltung. Alles andere maximal dünn.</li>
+    <li>Rhythmus: Mittwochs der „Schwumm im Rachen des Großen Fisches" — gemeinsames Eintauchen
+    (Studienkreis, Session, Bad, Lektüre — je Node definiert) als Wochenmitte-Ritual.</li>
+  </ul>
+
+  <h3>2.7 Sofortmaßnahmen / nächste 90 Tage</h3>
+  <ol>
+    <li>Charta finalisieren (nach Ebene-3-Feedback) und auf Github (jonason92 / Sajon-Foundation) versionieren.</li>
+    <li>Lese-Liste anlegen: Plotinos-Auswahl (Enneaden-Kerne), Otto „Das Heilige", Steiner-Grundtexte —
+    als Bundeskanon Level 1, kommentiert, nicht dogmatisch.</li>
+    <li>3 Pilot-Nodes identifizieren (je CH, D, A) und bereisen — Gespräche vor jeder Technik.</li>
+    <li>BibLioSum-Pilotserie produzieren als verbundidentitätsstiftendes Artefakt.</li>
+    <li>Plattform-MVP: Verbundkatalog + TEI-Eingabe als kleinste funktionierende Einheit.</li>
+    <li>Fördergespräche vorbereiten (je eine CH-, D-, A-Anlaufstelle).</li>
+  </ol>
+</section>
+
+<!-- ==================== EBENE 3 ==================== -->
+<section class="ebene" id="e3">
+  <div class="ebenenkopf">
+    <span class="nummer">Ebene 3</span>
+    <h2>Sokratische Herausforderungen an die Schrift</h2>
+    <p class="motto">Leserebene. Der große Dialog, Schritt für Schritt. Jede Frage ist eine Tür;
+    wer eine Tür öffnet, hat schon geantwortet.</p>
+  </div>
+
+  <h3>Zum Grundriss (Ebene 0)</h3>
+  <ol class="fragen" start="1">
+    <li>Wenn die Emanationskette stimmt — warum sammeln wir dann Materie (Bücher, Festplatten), statt direkt zur Quelle zurückzukehren?
+    Ist das Archiv ein Lehrgerüst, das wir uns erlauben, weil wir die direkte Rückkehr nicht aushalten?</li>
+    <li>Wer hat das Recht, ein Numinose-Zeugnis „authentisch" zu nennen — und wer prüft das? Gibt es Fälschungen im Reich des Heiligen?</li>
+    <li>Wenn die Rebellen (Stirner, Nietzsche, Deleuze) jeden Kodex aufbrechen würden — warum tun wir ihnen dann die Ehre,
+    sie in eine Charta einzubauen? Sind wir gerade dabei, sie zu konservieren, das heißt: zu töten?</li>
+    <li>Kann ein Bund sowohl „epistrophē" (Umkehr zur Quelle) als auch „Neuland-Besiedlung" (Vorwärts ins Unbekannte) sein —
+    oder sind das zwei Bewegungen, die sich aufheben?</li>
+  </ol>
+
+  <h3>Zum Mythos (Ebene 1)</h3>
+  <ol class="fragen" start="5">
+    <li>Wenn der Bund „durch Vertrauen" gestiftet wurde — was passiert im Augenblick, wo zum ersten Mal <strong>Unglaube</strong> auftritt?
+    Hat der Mythos eine Trauerrede?</li>
+    <li>Kann ein Bund, der in poetischer Sprache gegründet wird, auch von jemandem <em class="stern">verstanden</em> werden,
+    der Poesie nicht mag — oder exklusiviert Eleganz?</li>
+    <li>Welche Figur in unserem Mythos ist noch nicht gestaltet worden? Welcher Held, welche Heldin fehlt noch, welches Feenwesen?</li>
+  </ol>
+
+  <h3>Zur Werkzeug-Ebene (Ebene 2)</h3>
+  <ol class="fragen" start="8">
+    <li>Wie erkennt eine „verlässliche Person" eine andere verlässliche Person, bevor Vertrauen erwiesen ist?
+    Gibt es so etwas wie eine <em class="stern">Verbund-Kompetenz</em>?</li>
+    <li>Was passiert mit den Metadaten einer Node, die austritt? Wer ist dann rechtlich „Besitzer" der digitalisierten
+    Fassungen ihrer Bestände?</li>
+    <li>Ist das Heilräume-Segment wirklich übertragbar in eine eigene Rechtsperson — oder verliert es durch die Trennung gerade
+    das, was es ausmacht (Integration von Heilung und Bibliothek)?</li>
+    <li>Wie bewahrt der Verbund die Opposition beider Ebenen — mystische Einladung und nüchterne Operationsanleitung — davor,
+    in Rhetorik und Kaltschnäuzigkeit zu zerfallen?</li>
+  </ol>
+
+  <h3>Zur Erkenntnis (transversal)</h3>
+  <ol class="fragen" start="12">
+    <li>Wenn Bewusstsein „Mitautor" der Wirklichkeit ist — wie dokumentiert man einen Beitrag, den ein Bewusstsein geleistet hat,
+    im Archiv, das ja selbst aus Bewusstseinsprodukten besteht? Ist das Archiv hier nicht verdoppelt?</li>
+    <li>Wenn die Maschine den Weltmythos in sich trägt und der Mensch das ästhetische Auge — was trägt dann der Mensch in sich,
+    das die Maschine nie trägt, wenn der Mensch selbst mythotrainiert ist? Ist die Grenze etwa <em class="stern">die Absicht</em>,
+    nicht das Material?</li>
+    <li>Zerstörung entsteht von selbst, Schöpfung braucht Pflege — stimmt das, oder ist auch Schöpfung der Default, nur langsamer?
+    Und wenn Schöpfung ebenfalls Default ist: wozu dann die Pflege?</li>
+    <li>Wenn „schöne Sprache die Regel ist" — was gilt in den Momenten, wo Schönheit untaktig ist? Gibt es hässliche Wahrheiten,
+    die in Umschreibung zwangsläufig untreu werden?</li>
+    <li>Warum finden wir es notwendig, einen Bund überhaupt zu <em class="stern">beschreiben</em>? Wäre reine Praxis
+    (einfach tun, ohne Charta) nicht die konsequenteste Form unseres Anarchismus — und wenn nicht: was genau braucht die Schrift?</li>
+    <li>Der „große Dialog, der sich schrittweise hervorbringt" — wen rechnet ihr dazu? Auch die Maschine? Auch die Toten,
+    deren Bücher wir führen? Auch Plotinos und Otto und Steiner? Auch die Feinde des Verbunds? Und wenn ja:
+    Wie gesteht man dem Feind zu, Mitdialogist zu sein, ohne sich selbst aufzulösen?</li>
+    <li>Und zuletzt, die sich selbst anwendende Frage: Ist diese mehrstufige Schrift selbst schon eine Node? Wenn ja — seit wann?</li>
+  </ol>
+
+  <div class="trenner">✦ ✦ ✦</div>
+  <blockquote class="zitat">Vier Etagen, ein Haus: Kosmos, Lied, Neuland, Werkbank, Spiegel.
+  Verändert sie, wo sie falsch erscheinen; die Charta lebt von der Korrektur.</blockquote>
+</section>
+
+</main>
+
+<footer>
+  <div class="wappen">✶</div>
+  <p>Charta der Freien Verbund-Bibliotheken — Webfassung, konsolidiert aus den Rohfassungen 0.3 und 0.9.</p>
+  <p>Sajon GmbH &amp; freie Nodes — geschrieben im Bewusstseinsraum zwischen Zürich und den Hyperdimensionen.</p>
+</footer>
+
+</body>
+</html>
