@@ -68,6 +68,19 @@
   .dirlink .t{display:block;font-size:1rem;letter-spacing:.03em}
   .dirlink .u{display:block;font-size:.72rem;color:var(--brown);word-break:break-all;font-family:monospace}
   .dirlink a small{display:block;font-size:.78rem;color:#7d6a3a}
+  .dirlink h4.dgrp{grid-column:1/-1;font-weight:normal;font-size:.82rem;letter-spacing:.12em;
+    color:#8a7440;margin:14px 0 0;padding-bottom:4px;border-bottom:1px dashed #d8c58a}
+  .dirlink h4.dgrp:first-child{margin-top:0}
+  .dirlink .dircard{display:block;border:2px solid #b8860b;border-radius:10px;padding:10px 14px;
+    background:linear-gradient(180deg,#fffdf1,#ffe9b4);color:#5c4a1e;
+    box-shadow:3px 3px 0 rgba(150,120,60,.18)}
+  .dirlink .dircard .t{display:block;font-size:1rem;letter-spacing:.03em;color:#6b5320}
+  .dirlink .dircard small{display:block;font-size:.78rem;color:#7d6a3a}
+  .dirlink .dircard .u{display:block;font-size:.72rem;color:#9a7f3a;font-family:monospace;word-break:break-all}
+  .dirlink .dircard .dlang{display:block;font-size:.78rem;color:#7a4632;margin-top:4px}
+  .dirlink .dircard .dlang a{display:inline;border:none;background:none;box-shadow:none;padding:0;
+    color:#a13a1f;text-decoration:underline;font-size:.78rem}
+  .dirlink .dircard .dlang a:hover{transform:none;box-shadow:none}
 
   /* --- インフォグラフィック --- */
   .infogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:26px 0}
@@ -190,12 +203,25 @@
     <h3>⟡ 連合の近くにある場所たち</h3>
     <p class="lead">このページは哲学ハブ（Philosophy Hub）。下のリンクはすべて実際に公開されているサジョンの入口です。どうぞ、気軽に立ち寄ってください。</p>
     <div class="dirlink">
-      <a class="vo" href="commons.html" style="border-color:#e07a5f;background:linear-gradient(180deg,#fff0d9,#ffd9b0);color:#5c4a1e">
-        <span class="t" style="color:#5c4a1e">🕊 サジョン共有広場 — みんなの投稿</span>
-        <small style="color:#5d3a2c">テキスト・リンク・画像・電子文書・議論の線を共有する</small>
-        <span class="u" style="color:#7a4632">editions.sajon.net/philosophy-hub/commons.html</span>
-        <span class="u" style="color:#7a4632;font-size:.68rem">日本語 · <a href="commons.en.html" style="color:#a13a1f">English</a> · <a href="commons.it.html" style="color:#a13a1f">Italiano</a></span>
+      <h4 class="dgrp">◈ この哲学ハブから</h4>
+      <div class="dircard voc">
+        <span class="t">🕊 サジョン共有広場 — みんなの投稿</span>
+        <small>テキスト・リンク・画像・電子文書・議論の線を共有する</small>
+        <span class="u">editions.sajon.net/philosophy-hub/commons.html</span>
+        <span class="dlang">日本語 · <a href="commons.en.html">English</a> · <a href="commons.it.html">Italiano</a> · <a href="commons.html">この広場へ</a></span>
+      </div>
+      <a class="vo" href="novalis.html">
+        <span class="t">🌙 ノヴァーリス研究 — 「自然」</span>
+        <small>中井章子「ノヴァーリスにおける『自然』」(1978) の読解の入口</small>
+        <span class="u">editions.sajon.net/philosophy-hub/novalis.html</span>
       </a>
+      <a class="vo" href="charta-de.html">
+        <span class="t">🛡 憲章・ドイツ語版</span>
+        <small>このページのドイツ語版（Charta der Freien Verbund-Bibliotheken）</small>
+        <span class="u">editions.sajon.net/philosophy-hub/charta-de.html</span>
+      </a>
+
+      <h4 class="dgrp">📚 エディションズ — 書物とアーカイブ</h4>
       <a href="https://editions.sajon.net/">
         <span class="t">📚 サジョン・エディションズ 本拠地</span>
         <small>七つの系列の全体地図</small>
@@ -206,40 +232,42 @@
         <small>段落単位で検証できるインタラクティブ版</small>
         <span class="u">editions.sajon.net/whitehead-concept-of-nature/</span>
       </a>
-      <a class="vo" href="novalis.html">
-        <span class="t">🌙 ノヴァーリス研究 — 「自然」</span>
-        <small>中井章子「ノヴァーリスにおける『自然』」(1978) の読解の入口</small>
-        <span class="u">editions.sajon.net/philosophy-hub/novalis.html</span>
-      </a>
       <a href="https://editions.sajon.net/glagolitica/dossier.html">
         <span class="t">📜 グラゴル文字ドシエ</span>
         <small>最古のスラヴ文字による言語学ドシエ</small>
         <span class="u">editions.sajon.net/glagolitica/dossier.html</span>
       </a>
-      <a href="https://jonason92.github.io/foundational-ethics-sovereignty/">
-        <span class="t">⚖️ 基礎倫理・主権コードックス</span>
-        <small>七本柱・四言語の生きている倫理指針</small>
-        <span class="u">jonason92.github.io/foundational-ethics-sovereignty/</span>
+
+      <h4 class="dgrp">🏛 サジョンの部門（Sparten）と玄関</h4>
+      <a href="https://jonason92.github.io/sajon-platform/">
+        <span class="t">🧭 サジョン・プラットフォーム</span>
+        <small>知識プラットフォームの入口</small>
+        <span class="u">jonason92.github.io/sajon-platform/</span>
       </a>
       <a href="https://jonason92.github.io/sajon-design/">
         <span class="t">🎨 サジョン・デザイン</span>
         <small>色トークン・書体・テンプレートの設計部</small>
         <span class="u">jonason92.github.io/sajon-design/</span>
       </a>
-      <a href="https://jonason92.github.io/sajon-platform/">
-        <span class="t">🧭 サジョン・プラットフォーム</span>
-        <small>知識プラットフォームの入口</small>
-        <span class="u">jonason92.github.io/sajon-platform/</span>
-      </a>
       <a href="https://jonason92.github.io/sajon-publishing/">
         <span class="t">📖 サジョン・パブリッシング</span>
         <small>編集・組版・出版の部門</small>
         <span class="u">jonason92.github.io/sajon-publishing/</span>
       </a>
+      <a href="https://jonason92.github.io/foundational-ethics-sovereignty/">
+        <span class="t">⚖️ 基礎倫理・主権コードックス</span>
+        <small>七本柱・四言語の生きている倫理指針</small>
+        <span class="u">jonason92.github.io/foundational-ethics-sovereignty/</span>
+      </a>
       <a href="https://jonason92.github.io/">
         <span class="t">🏛 サジョン GmbH</span>
         <small>知と出版のいえ</small>
         <span class="u">jonason92.github.io</span>
+      </a>
+      <a href="https://sajon.net/">
+        <span class="t">🌐 sajon.net</span>
+        <small>サジョン GmbH の玄関</small>
+        <span class="u">sajon.net</span>
       </a>
       <a href="https://spirates.kimi.place">
         <span class="t">🏴‍☠️ サジョン書店 海賊島</span>
@@ -251,16 +279,13 @@
         <small>档案を関係づけながら読む実験</small>
         <span class="u">archiv.sajon.shop/quellen/brouillon/</span>
       </a>
-      <a href="https://sajon.net/">
-        <span class="t">🌐 sajon.net</span>
-        <small>サジョン GmbH の玄関</small>
-        <span class="u">sajon.net</span>
-      </a>
       <a href="https://jonason.ch/">
         <span class="t">🕯 jonason.ch</span>
         <small>ヨナスの生きているアーカイブ</small>
         <span class="u">jonason.ch</span>
       </a>
+
+      <h4 class="dgrp">🌐 言語の入口 — エディションズ</h4>
       <a href="https://editions.sajon.net/index.en.html">
         <span class="t">🇬🇧 エディションズ（英語）</span>
         <small>Hub の英語版</small>
@@ -271,6 +296,12 @@
         <small>アフリカ大陸への入口</small>
         <span class="u">editions.sajon.net/index.sw.html</span>
       </a>
+      <a href="https://editions.sajon.net/index.glagolitic.html">
+        <span class="t">📜 エディションズ（グラゴル文字）</span>
+        <small>グラゴル文字による Hub の入口</small>
+        <span class="u">editions.sajon.net/index.glagolitic.html</span>
+      </a>
+    </div>
     </div>
   </div>
 </section>
