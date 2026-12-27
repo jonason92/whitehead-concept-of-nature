@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sajon Commons — la piazza pubblica della condivisione · Philosophy Hub</title>
-<meta name="description" content="Sajon Commons — una piazza pubblica di condivisione: testi, link, screenshot, documenti, Markdown, proposte GitHub, linee argomentative.">
+<meta name="description" content="Sajon Commons — una piazza pubblica di condivisione: testi, link, screenshot, documenti, Markdown, linee argomentative.">
 <style>
   :root{
     --sun:#f7e3a1; --dawn:#e6c36a; --paper:#fffdf6; --paper2:#fbf3d8;
@@ -104,7 +104,7 @@
 <header class="hero">
   <div class="k">SAJON PHILOSOPHY HUB · LA PIAZZA PUBBLICA</div>
   <h1>Sajon Commons — la piazza pubblica</h1>
-  <p>Un testo, un link, uno screenshot, un documento, Markdown, una proposta GitHub.
+  <p>Un testo, un link, uno screenshot, un documento, Markdown, una linea argomentativa.
   Porta qui il presente dell'ecosistema Sajon.</p>
 </header>
 
@@ -148,7 +148,6 @@
           <option value="doc">Documento</option>
           <option value="md">Markdown</option>
           <option value="arg">Linea argomentativa</option>
-          <option value="gh">Proposta GitHub</option>
         </select>
       </div>
     </div>
@@ -158,7 +157,7 @@
       <button class="btn" id="clearBtn" style="margin-top:0">Elimina i miei post</button>
     </div>
     <p class="hint">Questa piazza è local-first: i tuoi post restano prima nel browser.
-    Con «Pubblica su GitHub» diventano un vero issue del repository (leggibile da tutti).</p>
+    Scrivi un post nella scheda qui sopra, poi premi «Pubblica nella piazza»: dopo la moderazione diventa leggibile a tutti.</p>
   </div>
 
   <div class="feed" id="feed"></div>
@@ -195,7 +194,6 @@
           <option value="doc">Documento (PDF · EPUB · MD)</option>
           <option value="md">Markdown</option>
           <option value="arg">Linea argomentativa</option>
-          <option value="gh">Proposta GitHub</option>
         </select>
       </div>
     </div>
@@ -233,17 +231,8 @@
       <input type="text" id="argConcl" placeholder="Pertanto…">
     </div>
 
-    <div id="ghFields" class="hidden">
-      <label for="ghRepo">Repository</label>
-      <input type="text" id="ghRepo" value="jonason92/whitehead-concept-of-nature">
-      <label for="ghTitle">Titolo della proposta</label>
-      <input type="text" id="ghTitle" placeholder="es. su un termine del cap. 3">
-      <p class="hint">«Vai a GitHub» apre il modulo dell'issue con il tuo testo già inserito (l'invio lo fai tu).</p>
-    </div>
-
     <div class="actions" style="margin-top:16px">
       <button class="btn dark" id="saveBtn">Salva il post (questo dispositivo)</button>
-      <a class="btn hidden" id="ghOpen" href="#" target="_blank" rel="noopener">Crea un issue su GitHub ↗</a>
     </div>
     <p class="hint" id="composeMsg"></p>
   </div>
@@ -295,11 +284,10 @@
       <li><strong>Screenshot</strong> — condividi un'immagine.</li>
       <li><strong>Documento · e-book</strong> — PDF, EPUB, testo, Markdown (fino a 1,8 MB, o link esterno).</li>
       <li><strong>Linea argomentativa</strong> — premesse e conclusione, mostrate come una linea chiara.</li>
-      <li><strong>Proposta GitHub</strong> — apre direttamente un issue nel repository.</li>
     </ul>
     <p class="note"><strong>Come funziona la pubblicazione:</strong> i post restano prima nel tuo browser (local-first).
-    Per mostrarli, premi «Pubblica su GitHub»: il contenuto diventa un vero issue del repository.
-    Quindi decidi tu se qualcosa è pubblico.</p>
+    Per mostrarli, premi «Pubblica nella piazza»: il contenuto va al server sajon.shop
+    e diventa visibile agli altri dopo la moderazione. Quindi decidi tu se qualcosa è pubblico.</p>
     <p class="hint">Questa pagina è un unico file statico. Nessun server, nessun database.
     Con «Esporta» salvi i post in JSON, con «Importa» li porti su un altro dispositivo.</p>
   </div>
@@ -321,6 +309,9 @@
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
   function save(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); return true; }catch(e){ return false; } }
   let posts = load();
+  let remotePosts = [];
+  let remoteLoaded = false;
+
 
   // ---------- tabs ----------
   const tabMap = {feed:'tab-feed', compose:'tab-compose', inquiry:'tab-inquiry', about:'tab-about'};
@@ -333,24 +324,13 @@
   });
 
   // ---------- kind switching ----------
-  const kindFields = {link:'linkFields', image:'imageFields', doc:'docFields', arg:'argFields', gh:'ghFields'};
+  const kindFields = {link:'linkFields', image:'imageFields', doc:'docFields', arg:'argFields'};
   $('pkind').onchange = () => {
     Object.values(kindFields).forEach(id => $(id).classList.add('hidden'));
     const f = kindFields[$('pkind').value];
     if(f) $(f).classList.remove('hidden');
-    $('ghOpen').classList.toggle('hidden', $('pkind').value !== 'gh');
   };
-  $('ghOpen').classList.add('hidden');
-  function refreshGhOpen(){
-    if($('pkind').value !== 'gh') return;
-    const t = $('ghTitle').value.trim() || 'Sajon Commons post';
-    const body = $('ptext').value.trim();
-    $('ghOpen').href = 'https://github.com/' + $('ghRepo').value.trim() + '/issues/new?title=' + encodeURIComponent(t) + '&body=' + encodeURIComponent(body);
-  }
-  $('ghTitle').oninput = refreshGhOpen; $('ptext').oninput = refreshGhOpen; $('ghRepo').oninput = refreshGhOpen;
-  $('pkind').addEventListener('change', refreshGhOpen);
-
-  // ---------- mini markdown ----------
+    // ---------- mini markdown ----------
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function md(s){
     let t = esc(s);
@@ -373,7 +353,7 @@
 
   // ---------- render ----------
   function kindLabel(k){
-    return {text:'Testo', link:'Link', image:'Screenshot', doc:'Documento', md:'Markdown', arg:'Linea argomentativa', gh:'Proposta GitHub'}[k] || k;
+    return {text:'Testo', link:'Link', image:'Screenshot', doc:'Documento', md:'Markdown', arg:'Linea argomentativa'}[k] || k;
   }
   function render(){
     const q = $('q').value.trim().toLowerCase();
@@ -382,7 +362,7 @@
     let n = 0;
     posts.slice().reverse().forEach(p => {
       if(kf && p.kind !== kf) return;
-      if(q && !(p.text + ' ' + (p.name||'') + ' ' + (p.link||'') + ' ' + (p.ghTitle||'')).toLowerCase().includes(q)) return;
+      if(q && !(p.text + ' ' + (p.name||'') + ' ' + (p.link||'') + ' ').toLowerCase().includes(q)) return;
       n++;
       const d = document.createElement('article'); d.className = 'post';
       const dt = new Date(p.ts).toLocaleString('it-IT');
@@ -423,13 +403,9 @@
         if(p.argConcl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a5e2a;display:block">Conclusione</b>${esc(p.argConcl)}</div>`;
         html += '</div>';
       }
-      if(p.kind === 'gh'){
-        html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#2dba4e">⌥</span>
-          <span><span class="t">${esc(p.ghTitle||'(senza titolo)')}</span><span class="d">${esc(p.ghRepo||'')}</span></span></div>`;
-      }
       html += `<div class="actions">
         <button data-copy="${p.ts}">Copia il testo</button>
-        <button data-gh="${p.ts}">Pubblica su GitHub</button>
+        <button data-pub="${p.ts}">Pubblica nella piazza</button>
         <button data-del="${p.ts}">Elimina</button></div>`;
       d.innerHTML = html;
       feed.appendChild(d);
@@ -439,6 +415,41 @@
         if(holder){ const a = document.createElement('a'); a.href=p.doc; a.download=p.docName; a.className='btn'; a.textContent='Scarica'; a.style.marginTop='10px'; holder.appendChild(a); }
       }
     });
+
+    // ----- public feed from sajon.shop (approved posts) -----
+    if(remoteLoaded){
+      remotePosts.forEach(r => {
+        if(kf && r.kind !== kf) return;
+        if(q && !((r.text||'') + ' ' + (r.name||'') + ' ' + (r.link||'')).toLowerCase().includes(q)) return;
+        n++;
+        const d = document.createElement('article'); d.className = 'post';
+        const dt = new Date(r.date).toLocaleString('ja-JP');
+        let html = `<div class="head"><span class="chip k">${kindLabel(r.kind)}</span>
+          <span class="chip">${esc(r.lang||'ja')}</span>
+          <span class="chip">dalla piazza</span>
+          <span>${esc(r.name||'匿名')} · ${dt}</span></div>`;
+        if(r.text && r.kind !== 'arg') html += `<div class="body">${md(r.text)}</div>`;
+        if(r.kind === 'link' && r.link){
+          const hh = hostOf(r.link);
+          html += `<a class="lp" href="${esc(r.link)}" target="_blank" rel="noopener">
+            <span class="thumb" style="background:hsl(${hue(hh)} 55% 55%)">${initialOf(r.link)}</span>
+            <span><span class="t">${esc(r.link_title||hh)}</span><span class="u">${esc(r.link)}</span></span></a>`;
+        }
+        if(r.kind === 'arg'){
+          const steps = (r.arg_steps||'').split('\n').filter(x=>x.trim());
+          html += '<div class="chain">';
+          steps.forEach((s,i) => { html += `<div class="step"><b>前提 ${i+1}</b>${esc(s)}</div>${i<steps.length-1?'<div class="arrow">↓</div>':''}`; });
+          if(r.arg_concl) html += `<div class="concl"><b style="font-size:.74rem;letter-spacing:.1em;color:#7a6024;display:block">結論</b>${esc(r.arg_concl)}</div>`;
+          html += '</div>';
+        }
+        if(r.file_url && r.kind === 'image') html += `<img class="shot" src="${esc(r.file_url)}" alt="screenshot">`;
+        if(r.file_url && r.kind === 'doc') html += `<div class="lp" style="cursor:default"><span class="thumb" style="background:#c9a24a">📄</span>
+            <span><span class="t">${esc(r.file_name||'document')}</span></span></div>`;
+        html += `<div class="actions"><a href="${esc(r.url)}" target="_blank" rel="noopener">vedi su sajon.shop</a></div>`;
+        d.innerHTML = html;
+        feed.appendChild(d);
+      });
+    }
     $('emptyMsg').style.display = n ? 'none' : 'block';
   }
 
@@ -472,7 +483,6 @@
       if(!p.link){ msg.textContent = 'Inserisci un URL.'; return; } }
     if(kind === 'arg'){ p.argSteps = $('argSteps').value.trim(); p.argConcl = $('argConcl').value.trim();
       if(!p.argSteps && !p.argConcl){ msg.textContent = 'Inserisci una premessa o una conclusione.'; return; } }
-    if(kind === 'gh'){ p.ghRepo = $('ghRepo').value.trim(); p.ghTitle = $('ghTitle').value.trim(); }
     if(kind === 'doc'){ p.docUrl = $('pdocurl').value.trim(); }
 
     const finish = () => {
@@ -480,7 +490,7 @@
       if(!save(posts)){ alert('Salvataggio non riuscito (spazio forse esaurito). Usa immagini o allegati più piccoli.'); posts.pop(); return; }
       msg.textContent = 'Salvato. Vedi la scheda «Leggi i post».';
       $('ptext').value = ''; $('plink').value=''; $('plinktitle').value=''; $('plinkdesc').value='';
-      $('argSteps').value=''; $('argConcl').value=''; $('ghTitle').value='';
+      $('argSteps').value=''; $('argConcl').value='';
       $('pimg').value=''; $('pdoc').value='';
       render();
     };
@@ -503,20 +513,67 @@
     finish();
   };
 
-  // ---------- GitHub issue URL for a post ----------
-  function issueUrl(p){
-    const repo = p.ghRepo || 'jonason92/whitehead-concept-of-nature';
-    let body = '';
-    if(p.text) body += p.text + '\n\n';
-    if(p.kind === 'arg'){
-      (p.argSteps||'').split('\n').filter(x=>x.trim()).forEach((s,i)=> body += `- Premessa ${i+1}: ${s}\n`);
-      body += '\n**Conclusione:** ' + (p.argConcl||'') + '\n\n';
+
+  // ---------- Sajon Commons API (sajon.shop) ----------
+  const SC_API = 'https://sajon.shop/wp-json/sajon-commons/v1';
+
+  async function scSubmit(p){
+    const body = {
+      kind: p.kind, lang: p.lang || 'ja', name: p.name || '', text: p.text || '',
+      link: p.link || '', link_title: p.linkTitle || '', link_desc: p.linkDesc || '',
+      arg_steps: p.argSteps || '', arg_concl: p.argConcl || ''
+    };
+    const r = await fetch(SC_API + '/submit', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+    });
+    if(!r.ok) throw new Error('submit ' + r.status);
+    return await r.json();
+  }
+
+  async function scUpload(postId, blob, filename){
+    const fd = new FormData();
+    fd.append('post_id', postId);
+    fd.append('file', blob, filename || 'upload.bin');
+    const r = await fetch(SC_API + '/upload', { method: 'POST', body: fd });
+    if(!r.ok) throw new Error('upload ' + r.status);
+    return await r.json();
+  }
+
+  async function scLoadFeed(){
+    try{
+      const r = await fetch(SC_API + '/feed');
+      if(!r.ok) return [];
+      const d = await r.json();
+      return Array.isArray(d.items) ? d.items : [];
+    }catch(e){ return []; }
+  }
+
+  async function publishPost(p, btn){
+    const old = btn ? btn.textContent : '';
+    if(btn){ btn.textContent = 'Invio…'; btn.disabled = true; }
+    try{
+      const res = await scSubmit(p);
+      if((p.kind === 'image' && p.img) || (p.kind === 'doc' && p.doc)){
+        try{
+          const blob = await (await fetch(p.img || p.doc)).blob();
+          await scUpload(res.id, blob, p.docName || 'screenshot.jpg');
+        }catch(e){ console.warn(e); }
+      }
+      p.published = res.id;
+      save(posts);
+      if(btn){ btn.textContent = '✓ ' + 'Pubblica nella piazza'; btn.disabled = true; }
+      alert('Inviato. Apparirà dopo la moderazione.');
+    }catch(e){
+      console.warn(e);
+      alert('Invio non riuscito (riprova più tardi).');
+      if(btn){ btn.textContent = old; btn.disabled = false; }
     }
-    if(p.link) body += `\nLink: ${p.link}\n`;
-    if(p.docUrl) body += `\nDoc: ${p.docUrl}\n`;
-    body += `\n— ${p.name||'anonimo'} via Sajon Commons (${new Date(p.ts).toLocaleString('it-IT')})`;
-    const title = p.ghTitle || (p.text||'').split('\n')[0].slice(0,80) || 'Sajon Commons post';
-    return `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  }
+
+  async function loadRemote(){
+    remotePosts = await scLoadFeed();
+    remoteLoaded = true;
+    render();
   }
 
   // ---------- feed actions ----------
@@ -526,9 +583,9 @@
       const p = posts.find(x => x.ts == t.dataset.copy);
       if(p){ navigator.clipboard.writeText(p.text || p.argConcl || p.link || ''); t.textContent = 'Copiato'; setTimeout(()=>t.textContent='Copia il testo', 1500); }
     }
-    if(t.dataset.gh){
-      const p = posts.find(x => x.ts == t.dataset.gh);
-      if(p) window.open(issueUrl(p), '_blank', 'noopener');
+    if(t.dataset.pub){
+      const p = posts.find(x => x.ts == t.dataset.pub);
+      if(p) publishPost(p, t);
     }
     if(t.dataset.del){
       if(confirm('Eliminare questo post da questo dispositivo?')){ posts = posts.filter(x => x.ts != t.dataset.del); save(posts); render(); }
@@ -567,6 +624,7 @@
   $('kf').onchange = render;
 
   render();
+  loadRemote();
 })();
 </script>
 </body>
