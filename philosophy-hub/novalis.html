@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ノヴァーリスにおける「自然」 — 中井章子 · Sajon Philosophy Hub</title>
+<meta name="description" content="中井章子「ノヴァーリスにおける『自然』」（ドイツ文學 60, 1978）— 精神科学的ノヴァーリス研究のための視覚的読解.">
+<style>
+  :root{
+    --sun:#ffcf8b; --dawn:#e07a5f; --paper:#fff9f0; --paper2:#fff3e4;
+    --ink:#2a1d1a; --deep:#3d241e; --brown:#7a4632; --gold:#b8860b; --cream:#fff9f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,'Times New Roman',serif;
+       background:var(--paper);color:var(--ink);line-height:1.95}
+  a{color:#a13a1f}
+  .hero{background:radial-gradient(ellipse at 50% 120%,#ffd7a6 0%,#e07a5f 40%,#3d241e 100%);
+        color:#fff7ee;text-align:center;padding:70px 24px 56px}
+  .hero .kanji{font-size:.8rem;letter-spacing:.4em;color:#ffe3d1;margin-bottom:14px}
+  .hero h1{font-size:clamp(1.7rem,4.4vw,2.8rem);font-weight:normal;letter-spacing:.05em;margin-bottom:8px}
+  .hero .de{font-style:italic;color:#ffe3d1;font-size:1.02rem}
+  .hero .by{margin-top:18px;font-size:.95rem;letter-spacing:.12em;color:#ffd9c4}
+  .hero .by b{font-weight:normal;font-size:1.1rem}
+  nav.top{position:sticky;top:0;z-index:30;background:rgba(61,36,30,.96);color:#ffd9c4;
+          display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:10px 14px;
+          border-bottom:1px solid rgba(184,134,11,.5)}
+  nav.top a{color:inherit;text-decoration:none;font-size:.82rem;padding:4px 11px;border-radius:999px}
+  nav.top a:hover{background:rgba(255,207,139,.3);color:#fff}
+  main{max-width:880px;margin:0 auto;padding:10px 24px 70px}
+  h2.sec{font-weight:normal;font-size:clamp(1.4rem,3.2vw,2rem);color:var(--deep);margin:64px 0 8px;letter-spacing:.04em}
+  .secline{height:2px;background:linear-gradient(90deg,var(--dawn),var(--sun),transparent);margin-bottom:18px}
+  p{margin:14px 0;text-align:justify;line-height:1.95}
+  .bib{border:2px solid var(--ink);border-radius:14px;background:#fffaf4;padding:24px 26px;
+       box-shadow:8px 8px 0 rgba(61,36,30,.18);margin:30px 0 10px}
+  .bib table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .bib th{text-align:left;width:9.5em;color:var(--brown);font-weight:normal;vertical-align:top;padding:5px 0}
+  .bib td{padding:5px 0}
+  .bib .doi{font-family:monospace;font-size:.86rem}
+  .quote{border-left:3px solid var(--gold);background:rgba(224,122,95,.07);padding:14px 20px;margin:20px 0;
+         font-style:italic;color:#5d3a2c;border-radius:0 8px 8px 0}
+  .quote .ref{display:block;font-style:normal;font-size:.78rem;letter-spacing:.08em;color:var(--brown);margin-top:6px;font-family:monospace}
+  .infog{border:1.5px solid var(--ink);border-radius:12px;background:#fffaf4;padding:16px 16px 10px;
+         box-shadow:5px 5px 0 rgba(61,36,30,.15);margin:22px 0}
+  .infog svg{display:block;width:100%;height:auto}
+  .infog figcaption{font-size:.82rem;color:var(--brown);font-style:italic;margin-top:8px;text-align:center}
+  ul,ol{margin:14px 0 14px 24px}
+  li{margin:8px 0}
+  h3{color:var(--deep);font-weight:normal;font-size:1.22rem;margin:40px 0 12px;padding-bottom:8px;
+     border-bottom:1px solid #f0dccb;letter-spacing:.03em}
+  .kw{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
+  .kw div{border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;background:linear-gradient(180deg,#fffdf9,#fff1e0);
+         box-shadow:3px 3px 0 rgba(61,36,30,.18)}
+  .kw b{display:block;font-weight:normal;font-size:1.02rem;color:var(--deep)}
+  .kw small{display:block;font-size:.82rem;color:var(--brown);line-height:1.7}
+  .step{counter-reset:s;list-style:none;margin-left:0}
+  .step li{position:relative;padding-left:46px;margin:14px 0}
+  .step li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;
+                   border:1.5px solid var(--dawn);color:var(--dawn);border-radius:50%;display:flex;
+                   align-items:center;justify-content:center;font-size:.9rem}
+  footer{background:var(--deep);color:#ffd9c4;padding:40px 24px 50px;text-align:center;font-size:.9rem}
+  footer a{color:#ffcf8b}
+  .btn{display:inline-block;margin-top:8px;text-decoration:none;border:1.5px solid var(--ink);border-radius:10px;
+       padding:8px 16px;background:linear-gradient(180deg,#fffdf9,#ffe9cf);color:var(--ink);
+       box-shadow:4px 4px 0 rgba(61,36,30,.2);font-size:.9rem}
+  @media(max-width:600px){p{text-align:left}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kanji">SAJON PHILOSOPHY HUB · ノヴァーリス研究</div>
+  <h1>ノヴァーリスにおける「自然」</h1>
+  <p class="de">Die „Natur“ bei Novalis — Ayako Nakai</p>
+  <p class="by">中井 章子 <b>著</b> · ドイツ文學 第60巻 (1978) 64–74頁</p>
+</header>
+
+<nav class="top">
+  <a href="#bib">書誌</a>
+  <a href="#these">主題</a>
+  <a href="#weg">読解の道</a>
+  <a href="#kapitel">三章の要約</a>
+  <a href="#begriffe">鍵となる語</a>
+  <a href="index.html">← 哲学ハブ</a>
+</nav>
+
+<main>
+
+<section id="bib">
+  <h2 class="sec">書誌情報</h2>
+  <div class="secline"></div>
+  <div class="bib">
+    <table>
+      <tr><th>題名</th><td>ノヴァーリスにおける「自然」</td></tr>
+      <tr><th>著者</th><td>中井 章子（Ayako Nakai）</td></tr>
+      <tr><th>掲載誌</th><td>ドイツ文學 (Die deutsche Literatur) 第60巻</td></tr>
+      <tr><th>発行</th><td>日本独文学会 · 1978年 · 64–74頁</td></tr>
+      <tr><th>ISSN</th><td>0387-2831</td></tr>
+      <tr><th>DOI</th><td class="doi"><a href="https://doi.org/10.11282/dokubun1947.60.64">10.11282/dokubun1947.60.64</a></td></tr>
+      <tr><th>言語</th><td>日本語（ドイツ語要旨あり）</td></tr>
+    </table>
+    <p style="margin-top:14px"><a class="btn" href="https://doi.org/10.11282/dokubun1947.60.64">J-STAGE で原文を開く ↗</a></p>
+  </div>
+</section>
+
+<section id="these">
+  <h2 class="sec">主題 — 思想とその表現</h2>
+  <div class="secline"></div>
+  <p>中井の論文は、ノヴァーリスの「自然」概念を論じる際には<strong>「思想とその表現」の密接な関係</strong>を見落としてはならない、という指摘から始まる。ノヴァーリスにとって表現は二次的な関心事ではなく、本質的かつ中心的な問題である。自然を思索の対象としつつ、その思索をいかに表現するか——彼はこれを繰り返し問うた。</p>
+  <p>出発点は『フィヒテ研究』である。ここで「自然」はフィヒテの「非我」の置き換えであり、あくまで哲学的・抽象的な概念である。ノヴァーリスはフィヒテから自然を哲学的に抽象化する方法を学んだ。しかし彼はフィヒテを批判もした。批判の一点が<strong>表現の問題</strong>だった。</p>
+  <div class="quote">
+    「ことばは自然について、なんらかの思考像を与えうるのだろうか。それゆえ、すべての哲学は必然的に一面的たらざるをえないというのか」
+    <span class="ref">H.K.A. II, 189 — 中井の引用による</span>
+  </div>
+  <p>概念の代わりに、断章集にみられる哲学的かつ詩的なことばが、ノヴァーリス自身の表現となる。『ヘムステルホイス研究』では「ポエジー」が哲学に対置され、『カント研究』ではカントの「実践的」が「ポエティッシュ」と解釈される。ノヴァーリスにとってポエジーとは、<strong>「つくる」ことと「知る」ことを同時に行う活動</strong>である。このポエジーの理念が、のちに「魔術的観念論」と呼ばれる。</p>
+</section>
+
+<section id="weg">
+  <h2 class="sec">読解の道 — 論文の骨組み</h2>
+  <div class="secline"></div>
+  <figure class="infog">
+    <svg viewBox="0 0 800 300" role="img" aria-label="論文の骨組み">
+      <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#3d241e"/></marker></defs>
+      <rect x="16" y="30" width="180" height="82" rx="10" fill="#ffcf8b" stroke="#3d241e" stroke-width="1.6"/>
+      <text x="106" y="58" text-anchor="middle" font-size="13">1 · 思想と表現</text>
+      <text x="106" y="78" text-anchor="middle" font-size="11">フィヒテ研究</text>
+      <text x="106" y="94" text-anchor="middle" font-size="11">ヘムステルホイス・カント</text>
+      <line x1="196" y1="71" x2="256" y2="71" stroke="#3d241e" stroke-width="1.6" marker-end="url(#ar)"/>
+      <rect x="262" y="30" width="180" height="82" rx="10" fill="#e07a5f" stroke="#3d241e" stroke-width="1.6"/>
+      <text x="352" y="58" text-anchor="middle" font-size="13">2 · 魔術的観念論</text>
+      <text x="352" y="78" text-anchor="middle" font-size="11">世界＝ガイストの顕現</text>
+      <text x="352" y="94" text-anchor="middle" font-size="11">ロマン化・具象化</text>
+      <line x1="442" y1="71" x2="502" y2="71" stroke="#3d241e" stroke-width="1.6" marker-end="url(#ar)"/>
+      <rect x="508" y="30" width="180" height="82" rx="10" fill="#fff9f0" stroke="#3d241e" stroke-width="1.6"/>
+      <text x="598" y="58" text-anchor="middle" font-size="13">3 · 断章集・小説・メルヘン</text>
+      <text x="598" y="78" text-anchor="middle" font-size="11">表現形式の階段</text>
+      <text x="598" y="94" text-anchor="middle" font-size="11">クリンクスオールのメルヘン</text>
+      <text x="400" y="160" text-anchor="middle" font-size="12">表現形式は思想の複雑さに応じて段階的に進む</text>
+      <line x1="106" y1="190" x2="690" y2="190" stroke="#3d241e" stroke-width="1.4"/>
+      <line x1="106" y1="182" x2="106" y2="198" stroke="#3d241e" stroke-width="1.4"/>
+      <line x1="352" y1="182" x2="352" y2="198" stroke="#3d241e" stroke-width="1.4"/>
+      <line x1="598" y1="182" x2="598" y2="198" stroke="#3d241e" stroke-width="1.4"/>
+      <text x="106" y="222" text-anchor="middle" font-size="11">断章 (Fragmentsammlung)</text>
+      <text x="352" y="222" text-anchor="middle" font-size="11">小説 (Roman)</text>
+      <text x="598" y="222" text-anchor="middle" font-size="11">メルヘン (Märchen)</text>
+      <text x="400" y="266" text-anchor="middle" font-size="12">「世界のポエジー化」＝「メルヘンの世界をつくり出すこと」</text>
+    </svg>
+    <figcaption>第一章から第三章へ。論文は表現形式の階段を登りながら、「自然」の意味を明らかにする。</figcaption>
+  </figure>
+</section>
+
+<section id="kapitel">
+  <h2 class="sec">三章の要約</h2>
+  <div class="secline"></div>
+
+  <h3>第一章 思想とその表現</h3>
+  <p>ノヴァーリスの思索の出発点は『フィヒテ研究』にある。自然は「非我」の抽象概念として始まるが、ノヴァーリスはフィヒテ流の哲学的ことばの<strong>一面性</strong>を批判する。概念体系の代わりに断章集が選ばれ、「体系化された自由と無限」「体系化された無体系性」——「自由の羅針盤」——が哲学本来の体系と語られる。やがて『ヘムステルホイス研究』で「ポエジー」が哲学に代わる表現として明確化し、『カント研究』で実践的なものがポエティッシュなものと解釈される。感覚できる現象的自然は自然の表面にすぎず、感覚を超えた「絶対的なもの」としての自然こそが問題である。その認識は、自然をつくり出す行為とともに初めて可能になる。</p>
+
+  <h3>第二章 「魔術的観念論」</h3>
+  <p>「魔術的観念論」の概念は、テプリッツ滞在中（1798年夏）にまとめられた断章集に初めて現れ、経験主義者からカントを経てフィヒテに至る段階の最後に、フィヒテを乗り越えた哲学として位置づけられる。その世界像の核心は「<strong>世界はガイストの顕現である</strong>」という断章にある。神は「0」「∞」「無」であって直接とらえることはできないが、神性は自己をあらわし出し、それが「ガイスト」と呼ばれる。自然と人間はともにガイストの顕現であり、等価である。しかし人間は「自由な」「言葉する」「創る」存在、神の似姿として特別な位置を占め、「世界の意味」を再び見出す使命——「自然のメシア」——をもつ。</p>
+  <p>その操作は「ロマン化」と呼ばれる。「抽象的なものは具象化され、感覚的なものは抽象化されるべきである」。両方を完全に行いうる人が「魔術的観念論者」である。フィヒテには抽象化の操作はあるが具象化の理解が欠けている——ここに魔術的観念論がフィヒテを乗り越えるゆえんがある。フライベルクでの自然科学研究、ゲーテの観察法、プロティノスの「自然学」、そしてヤーコブ・ベーメの詩的な言葉による世界創造が、この形成に重層的にかかわる。</p>
+
+  <h3>第三章 断章集 ― 小説 ― メルヘン</h3>
+  <p>ノヴァーリスの作品を文学的作品と哲学的作品に分ける従来の分類は、彼のポエジー概念に異質である。断章集・対話・講演も広義の文学作品であり、小説やメルヘンもまた「ポエジーとなった哲学・自然学」そのものである。断章は「思考の課題」「思索のためのテキスト」と呼ばれ、読者にショックと刺激を与え、読者自身が能動的に考えはじめることを目ざす。思想がより多様で複雑になると、より複雑な構造をもつ「小説」が選ばれる。やがて「メルヘン」が「ポエジーのカノン」と呼ばれ、「世界のポエジー化」は「メルヘンの世界をつくり出すこと」と同義となる。『クリンクスオールのメルヘン』はその試みである。</p>
+
+  <h3>論文の結び</h3>
+  <p>中井は、ノヴァーリスにおいて哲学・自然学・文学を切り離すことはできない、と結論する。断章集は広義の文学作品に属するが、自然についての思想の最終的な表現ではない。小説、そしてメルヘンへと表現形式は進み、「内的自然」(ベーメ) を描く「真に象徴的な自然小説」の構想へと至る。</p>
+</section>
+
+<section id="begriffe">
+  <h2 class="sec">鍵となる語</h2>
+  <div class="secline"></div>
+  <div class="kw">
+    <div><b>魔術的観念論</b><small>magischer Idealismus — フィヒテを乗り越え、抽象化と具象化の双方を完全に行う立場。</small></div>
+    <div><b>ガイスト</b><small>Geist — 精神・霊・精霊の意味が渾然一体となった語。世界はガイストの顕現。</small></div>
+    <div><b>ロマン化</b><small>Romantisierung — 抽象的なものを具象化し、感覚的なものを抽象化する操作。</small></div>
+    <div><b>ポエジー</b><small>Poesie — 「つくる」ことと「知る」ことを同時に行う活動。ギリシア語の意味を保つ。</small></div>
+    <div><b>自然のメシア</b><small>人間は世界の意味を再び見出す使命をもつ存在。</small></div>
+    <div><b>内的自然</b><small>ベーメに由来。感覚できる抽象の次元、ガイストと物質の中間領域。</small></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">このページについて</h2>
+  <div class="secline"></div>
+  <p>本ページは、中井章子「ノヴァーリスにおける『自然』」（『ドイツ文學』第60巻、1978年、64–74頁）の内容を、精神科学的ノヴァーリス研究のための読解の入口として視覚的に構成した紹介である。引用はすべて原著の頁（H.K.A. = Novalis Schriften, Historisch-kritische Ausgabe）に基づく。原文は J-STAGE の DOI から直接参照されたい。</p>
+  <p style="margin-top:18px"><a class="btn" href="index.html">← 自由連合図書館の憲章（日本語版・主ページ）へ戻る</a></p>
+</section>
+
+</main>
+
+<footer>
+  <p>Sajon Philosophy Hub · ノヴァーリス研究 · 色 No.22 暁光 Morgenglanz</p>
+  <p style="margin-top:8px">参考文献：中井章子「ノヴァーリスにおける「自然」」『ドイツ文學』60 (1978), 64–74. DOI: <a href="https://doi.org/10.11282/dokubun1947.60.64">10.11282/dokubun1947.60.64</a></p>
+</footer>
+
+</body>
+</html>
